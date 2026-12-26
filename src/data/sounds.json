@@ -1,7 +1,7 @@
 {
   "pt-PT": {
     "title": "European Portuguese sounds",
-    "intro": "Tap a card to hear a native example. These sounds show up as soon as you start reading Portuguese.",
+    "intro": "A reading guide for English speakers. Tap a card to hear ç, lh, nh, ão, and the European final s.",
     "cards": [
       {
         "id": "sound-licenca",
@@ -47,7 +47,7 @@
   },
   "es-ES": {
     "title": "Castilian Spanish sounds",
-    "intro": "Spain Spanish has a few sounds English speakers mix up. Tap each example to hear it.",
+    "intro": "A reading guide for English speakers. Tap a card to hear ñ, ll as y in paella, and the Castilian c and z.",
     "cards": [
       {
         "id": "sound-senor",
@@ -163,7 +163,7 @@
   },
   "fr-FR": {
     "title": "French sounds",
-    "intro": "Metropolitan French hides letters and nasal vowels. Tap each example and listen for what is silent.",
+    "intro": "A reading guide for English speakers. Tap a card to hear nasal vowels and silent endings.",
     "cards": [
       {
         "id": "sound-anglais",

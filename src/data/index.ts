@@ -1,34 +1,52 @@
-import lessonsJson from './lessons.json';
-import phrasesJson from './phrases.json';
+import curriculumJson from './curriculum.json';
 import soundsJson from './sounds.json';
-import type { Drill, LanguageId, LanguageMeta, Phrase } from './types';
+import type { LanguageId, LanguageMeta, LessonRecord, Phrase } from './types';
+
+type Curriculum = Record<LanguageId, Record<string, { lessons: LessonRecord[] }>>;
+
+const CURRICULUM = curriculumJson as Curriculum;
 
 export const LANGUAGES: LanguageMeta[] = [
-  { id: 'pt-PT', label: 'European Portuguese', short: 'Portuguese', badge: 'PT' },
-  { id: 'es-ES', label: 'Castilian Spanish', short: 'Spanish', badge: 'ES' },
-  { id: 'ja-JP', label: 'Japanese', short: 'Japanese', badge: 'JA' },
-  { id: 'fr-FR', label: 'French', short: 'French', badge: 'FR' },
+  { id: 'pt-PT', label: 'European Portuguese', short: 'Portuguese', badge: 'PT', levels: [1, 2] },
+  { id: 'es-ES', label: 'Castilian Spanish', short: 'Spanish', badge: 'ES', levels: [1, 2, 3, 4, 5] },
+  { id: 'ja-JP', label: 'Japanese', short: 'Japanese', badge: 'JA', levels: [1, 2, 3, 4, 5] },
+  { id: 'fr-FR', label: 'French', short: 'French', badge: 'FR', levels: [1, 2, 3, 4, 5] },
 ];
 
 export function languageMeta(id: LanguageId): LanguageMeta {
   return LANGUAGES.find((item) => item.id === id) ?? LANGUAGES[0];
 }
 
-export function phrasesFor(lang: LanguageId): Record<string, Phrase> {
-  return (phrasesJson as Record<LanguageId, Record<string, Phrase>>)[lang];
+export function clampLevel(lang: LanguageId, level: number): number {
+  const levels = languageMeta(lang).levels;
+  return levels.includes(level) ? level : levels[0];
 }
 
-export function phraseFor(lang: LanguageId, id: string): Phrase {
-  const phrase = phrasesFor(lang)[id];
-  if (!phrase) {
-    throw new Error(`Missing phrase ${lang} ${id}`);
-  }
+export function lessonsFor(lang: LanguageId, level: number): LessonRecord[] {
+  const safe = clampLevel(lang, level);
+  return CURRICULUM[lang]?.[String(safe)]?.lessons ?? [];
+}
+
+export function lessonFor(lang: LanguageId, level: number, n: number): LessonRecord | null {
+  return lessonsFor(lang, level).find((lesson) => lesson.n === n) ?? null;
+}
+
+export function phraseIn(lesson: LessonRecord, id: string): Phrase {
+  const phrase = lesson.items.find((item) => item.id === id) ?? lesson.reading.find((item) => item.id === id);
+  if (!phrase) throw new Error(`Missing phrase ${id}`);
   return phrase;
 }
 
-export function lessonSteps(lang: LanguageId): Drill[] {
-  const pack = (lessonsJson as Record<LanguageId, { lesson: Drill[]; mastery: Drill[] }>)[lang];
-  return [...pack.lesson, ...pack.mastery];
+export function curriculumItemCount(): number {
+  let total = 0;
+  for (const lang of Object.keys(CURRICULUM) as LanguageId[]) {
+    for (const pack of Object.values(CURRICULUM[lang])) {
+      for (const lesson of pack.lessons) {
+        total += lesson.kind === 'full' ? lesson.items.length + lesson.reading.length : lesson.items.length;
+      }
+    }
+  }
+  return total;
 }
 
 export function soundsFor(lang: LanguageId) {
@@ -48,4 +66,19 @@ export function shuffle<T>(items: T[], seed: number): T[] {
     [next[i], next[j]] = [next[j], next[i]];
   }
   return next;
+}
+
+export function progressKey(lang: LanguageId, level: number, n: number): string {
+  return `${lang}:${level}:${n}`;
+}
+
+export function playableLessons(lang: LanguageId, level: number): LessonRecord[] {
+  return lessonsFor(lang, level).filter((lesson) => lesson.kind !== 'soon');
+}
+
+export function previousPlayable(lang: LanguageId, level: number, n: number): LessonRecord | null {
+  const playable = playableLessons(lang, level);
+  const index = playable.findIndex((lesson) => lesson.n === n);
+  if (index <= 0) return null;
+  return playable[index - 1];
 }

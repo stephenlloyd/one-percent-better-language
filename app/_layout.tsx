@@ -4,8 +4,14 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
-import { StoreProvider } from '../src/state/store';
+import { StoreProvider, useStore } from '../src/state/store';
 import { colors } from '../src/theme';
+
+function ReadyGate({ children }: { children: React.ReactNode }) {
+  const store = useStore();
+  if (!store.ready) return <View style={{ flex: 1, backgroundColor: colors.white }} />;
+  return <>{children}</>;
+}
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -25,11 +31,13 @@ export default function RootLayout() {
 
   return (
     <StoreProvider>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="lesson" options={{ animation: 'slide_from_bottom' }} />
-      </Stack>
+      <ReadyGate>
+        <StatusBar style="dark" />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="lesson" options={{ animation: 'slide_from_bottom' }} />
+        </Stack>
+      </ReadyGate>
     </StoreProvider>
   );
 }

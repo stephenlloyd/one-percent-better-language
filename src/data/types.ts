@@ -1,11 +1,22 @@
 export type LanguageId = 'pt-PT' | 'es-ES' | 'ja-JP' | 'fr-FR';
 export type VoiceId = 'female' | 'male';
 export type MasteryGate = 85 | 90 | 100;
+export type ScriptMode = 'romaji' | 'both' | 'kana';
+export type LessonKind = 'full' | 'reading' | 'soon';
 
 export type Phrase = {
+  id: string;
   target: string;
   en: string;
   romaji?: string;
+};
+
+export type LessonRecord = {
+  n: number;
+  kind: LessonKind;
+  focus: string;
+  items: Phrase[];
+  reading: Phrase[];
 };
 
 export type ListenPick = {
@@ -22,6 +33,8 @@ export type BuildStep = {
   phraseId: string;
   tokens: string[];
   extras: string[];
+  joiner: string;
+  chips?: { id: string; kana: string; romaji: string }[];
 };
 
 export type ClozeStep = {
@@ -31,6 +44,7 @@ export type ClozeStep = {
   after: string;
   answer: string;
   choices: string[];
+  chips?: { id: string; kana: string; romaji: string }[];
 };
 
 export type MatchStep = {
@@ -45,11 +59,24 @@ export type RecallStep = {
   answer: string;
 };
 
-export type Drill = ListenPick | BuildStep | ClozeStep | MatchStep | RecallStep;
+export type ReadStep = {
+  type: 'read';
+  phraseId: string;
+  choices: string[];
+  answer: string;
+};
+
+export type SpeakStep = {
+  type: 'speak';
+  phraseId: string;
+};
+
+export type Drill = ListenPick | BuildStep | ClozeStep | MatchStep | RecallStep | ReadStep | SpeakStep;
 
 export type LanguageMeta = {
   id: LanguageId;
   label: string;
   short: string;
   badge: string;
+  levels: number[];
 };

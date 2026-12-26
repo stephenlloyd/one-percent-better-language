@@ -1,8 +1,9 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LANGUAGES } from '../../src/data';
-import type { MasteryGate } from '../../src/data/types';
+import { LANGUAGES, playableLessons, progressKey } from '../../src/data';
+import { SCRIPT_LABEL } from '../../src/components/ScriptToggle';
+import type { MasteryGate, ScriptMode } from '../../src/data/types';
 import { useStore } from '../../src/state/store';
 import { colors, radius } from '../../src/theme';
 
@@ -11,6 +12,14 @@ const GATES: MasteryGate[] = [85, 90, 100];
 export default function SettingsScreen() {
   const store = useStore();
   const insets = useSafeAreaInsets();
+  const completed = LANGUAGES.reduce((sum, lang) => {
+    return (
+      sum +
+      lang.levels.reduce((levelSum, level) => {
+        return levelSum + playableLessons(lang.id, level).filter((lesson) => store.progress[progressKey(lang.id, level, lesson.n)]?.passed).length;
+      }, 0)
+    );
+  }, 0);
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]} testID="settings-screen">
@@ -18,6 +27,16 @@ export default function SettingsScreen() {
         <Text style={styles.headerTitle}>Settings</Text>
       </View>
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+        <View style={styles.progressCard} testID="progress-card">
+          <Text style={styles.toggleTitle}>Your progress</Text>
+          <Text style={styles.help} testID="settings-xp">XP {store.xp}</Text>
+          <Text style={styles.help} testID="settings-streak">Streak {store.streak}</Text>
+          <Text style={styles.help} testID="settings-completed">Lessons passed {completed}</Text>
+          <Text style={styles.help} testID="settings-week">
+            Weekly goal: {Math.min(store.weekLessons, 1)} / 1 lesson
+          </Text>
+        </View>
+
         <Text style={styles.section}>Language</Text>
         <View style={styles.group}>
           {LANGUAGES.map((lang) => {
@@ -38,6 +57,26 @@ export default function SettingsScreen() {
           })}
         </View>
 
+        <Text style={styles.section}>Japanese script</Text>
+        <View style={styles.segment}>
+          {(['romaji', 'both', 'kana'] as ScriptMode[]).map((mode) => {
+            const on = store.scriptMode === mode;
+            return (
+              <Pressable
+                key={mode}
+                testID={`script-${mode}`}
+                accessibilityRole="button"
+                accessibilityLabel={SCRIPT_LABEL[mode]}
+                onPress={() => store.setScriptMode(mode)}
+                style={[styles.segmentItem, on && styles.segmentOn]}
+              >
+                <Text style={[styles.segmentText, on && styles.segmentTextOn]}>{SCRIPT_LABEL[mode]}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={styles.help}>Romaji stays clearly readable for beginners. Kana + Romaji is the default.</Text>
+
         <Text style={styles.section}>Voice</Text>
         <View style={styles.segment}>
           {(['female', 'male'] as const).map((voice) => {
@@ -51,9 +90,7 @@ export default function SettingsScreen() {
                 onPress={() => store.setVoice(voice)}
                 style={[styles.segmentItem, on && styles.segmentOn]}
               >
-                <Text style={[styles.segmentText, on && styles.segmentTextOn]}>
-                  {voice === 'female' ? 'Female' : 'Male'}
-                </Text>
+                <Text style={[styles.segmentText, on && styles.segmentTextOn]}>{voice === 'female' ? 'Female' : 'Male'}</Text>
               </Pressable>
             );
           })}
@@ -62,32 +99,58 @@ export default function SettingsScreen() {
         <Text style={styles.section}>Mastery Gate</Text>
         <View style={styles.segment}>
           {GATES.map((gate) => {
-            const on = store.mastery === gate;
+            const on = !store.freeBrowse && store.mastery === gate;
             return (
               <Pressable
                 key={gate}
                 testID={`gate-${gate}`}
                 accessibilityRole="button"
                 accessibilityLabel={`${gate}%`}
-                onPress={() => store.setMastery(gate)}
+                onPress={() => {
+                  store.setFreeBrowse(false);
+                  store.setMastery(gate);
+                }}
                 style={[styles.segmentItem, on && styles.segmentOn]}
               >
                 <Text style={[styles.segmentText, on && styles.segmentTextOn]}>{gate}%</Text>
               </Pressable>
             );
           })}
+          <Pressable
+            testID="gate-free"
+            accessibilityRole="button"
+            accessibilityLabel="Free Browse"
+            onPress={() => store.setFreeBrowse(true)}
+            style={[styles.segmentItem, store.freeBrowse && styles.segmentOn]}
+          >
+            <Text style={[styles.segmentText, store.freeBrowse && styles.segmentTextOn]}>Free</Text>
+          </Pressable>
         </View>
-        <Text style={styles.help}>Lesson 1 must reach this accuracy before later lessons unlock.</Text>
+        <Text style={styles.help}>A lesson counts as passed when accuracy reaches this gate. Free Browse opens every verified lesson.</Text>
 
         <View style={styles.toggleRow}>
           <View style={{ flex: 1 }}>
             <Text style={styles.toggleTitle}>Free Browse</Text>
-            <Text style={styles.help}>Open Lessons 2–5 without passing the mastery gate.</Text>
+            <Text style={styles.help}>Open later lessons without passing the mastery gate.</Text>
           </View>
           <Switch
             testID="free-browse"
             value={store.freeBrowse}
             onValueChange={store.setFreeBrowse}
+            trackColor={{ false: colors.gray, true: colors.green }}
+            thumbColor={colors.white}
+          />
+        </View>
+
+        <View style={styles.toggleRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.toggleTitle}>Quiet mode</Text>
+            <Text style={styles.help}>Skip Speak & Check in spoken lessons when you cannot use the microphone.</Text>
+          </View>
+          <Switch
+            testID="quiet-mode"
+            value={store.quietMode}
+            onValueChange={store.setQuietMode}
             trackColor={{ false: colors.gray, true: colors.green }}
             thumbColor={colors.white}
           />
@@ -109,6 +172,15 @@ const styles = StyleSheet.create({
   },
   headerTitle: { fontFamily: 'Nunito_800ExtraBold', fontSize: 22, color: colors.ink },
   body: { padding: 16, paddingBottom: 32 },
+  progressCard: {
+    backgroundColor: colors.white,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.line,
+    padding: 16,
+    marginBottom: 8,
+    gap: 4,
+  },
   section: {
     fontFamily: 'Nunito_800ExtraBold',
     fontSize: 14,
@@ -156,7 +228,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   segmentOn: { backgroundColor: colors.green },
-  segmentText: { fontFamily: 'Nunito_800ExtraBold', fontSize: 15, color: colors.ink },
+  segmentText: { fontFamily: 'Nunito_800ExtraBold', fontSize: 13, color: colors.ink },
   segmentTextOn: { color: colors.white },
   help: { fontFamily: 'Nunito_700Bold', fontSize: 13, lineHeight: 18, color: colors.muted, marginBottom: 8 },
   toggleRow: {

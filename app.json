@@ -4,7 +4,7 @@
     "slug": "one-percent-better",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/mascot/quokka-happy.png",
+    "icon": "./assets/app-icon.png",
     "userInterfaceStyle": "light",
     "scheme": "onepercentbetter",
     "splash": {
@@ -19,23 +19,23 @@
     "android": {
       "package": "com.onepercentbetter.language",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/mascot/quokka-happy.png",
-        "backgroundColor": "#FFFFFF"
+        "foregroundImage": "./assets/app-icon.png",
+        "backgroundColor": "#16A34A"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "bundler": "metro",
       "output": "single",
-      "favicon": "./assets/mascot/quokka-happy.png"
+      "favicon": "./assets/app-icon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-audio",
         {
-          "microphonePermission": false,
-          "recordAudioAndroid": false,
+          "microphonePermission": "Allow 1% Better to use the microphone for Speak and Check.",
+          "recordAudioAndroid": true,
           "enableBackgroundPlayback": false
         }
       ],

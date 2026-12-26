@@ -8,10 +8,12 @@ export function AudioButtons({
   lang,
   voice,
   phraseId,
+  text,
 }: {
   lang: LanguageId;
   voice: VoiceId;
   phraseId: string;
+  text: string;
 }) {
   return (
     <View style={styles.row}>
@@ -22,7 +24,7 @@ export function AudioButtons({
           tone="blue"
           compact
           onPress={() => {
-            playClip(lang, voice, phraseId, 1).catch(() => undefined);
+            playClip(lang, voice, phraseId, 1, text).catch(() => undefined);
           }}
         />
       </View>
@@ -33,7 +35,7 @@ export function AudioButtons({
           tone="blue"
           compact
           onPress={() => {
-            playClip(lang, voice, phraseId, 0.72).catch(() => undefined);
+            playClip(lang, voice, phraseId, 0.72, text).catch(() => undefined);
           }}
         />
       </View>

@@ -61,7 +61,7 @@ export function Chiclet({
           },
         ]}
       >
-        <Text style={[styles.label, compact && styles.compactLabel, { color: palette.text }]} numberOfLines={3}>
+        <Text style={[styles.label, compact && styles.compactLabel, { color: palette.text }]} numberOfLines={6}>
           {label}
         </Text>
       </View>

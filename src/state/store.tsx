@@ -1,39 +1,80 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import type { LanguageId, MasteryGate, VoiceId } from '../data/types';
+import { clampLevel } from '../data';
+import type { LanguageId, MasteryGate, ScriptMode, VoiceId } from '../data/types';
 
-const KEY = 'opb-state-v1';
+const KEY = 'opb-state-v2';
+
+export type LessonProgress = {
+  bestAccuracy: number;
+  passed: boolean;
+  completedAt: string;
+};
 
 export type AppState = {
   language: LanguageId;
+  level: number;
   voice: VoiceId;
   mastery: MasteryGate;
   freeBrowse: boolean;
+  quietMode: boolean;
+  scriptMode: ScriptMode;
+  kanaMarks: Record<string, 'practice' | 'got'>;
+  kanaSets: Record<string, boolean>;
   xp: number;
   streak: number;
   hearts: number;
-  passed: Record<LanguageId, boolean>;
+  lastStudyDay: string | null;
+  weekId: string;
+  weekLessons: number;
+  progress: Record<string, LessonProgress>;
 };
+
+function weekIdFor(date = new Date()): string {
+  const utc = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = utc.getUTCDay() || 7;
+  utc.setUTCDate(utc.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((utc.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${utc.getUTCFullYear()}-W${String(week).padStart(2, '0')}`;
+}
+
+function dayId(date = new Date()): string {
+  return date.toISOString().slice(0, 10);
+}
 
 const DEFAULTS: AppState = {
   language: 'pt-PT',
+  level: 1,
   voice: 'female',
   mastery: 90,
   freeBrowse: false,
+  quietMode: false,
+  scriptMode: 'both',
+  kanaMarks: {},
+  kanaSets: {},
   xp: 0,
   streak: 0,
   hearts: 5,
-  passed: { 'pt-PT': false, 'es-ES': false, 'ja-JP': false, 'fr-FR': false },
+  lastStudyDay: null,
+  weekId: weekIdFor(),
+  weekLessons: 0,
+  progress: {},
 };
 
 type Store = AppState & {
   ready: boolean;
   setLanguage: (language: LanguageId) => void;
+  setLevel: (level: number) => void;
   setVoice: (voice: VoiceId) => void;
   setMastery: (mastery: MasteryGate) => void;
   setFreeBrowse: (freeBrowse: boolean) => void;
+  setQuietMode: (quietMode: boolean) => void;
+  setScriptMode: (scriptMode: ScriptMode) => void;
+  markKana: (id: string, mark: 'practice' | 'got') => void;
+  markKanaSet: (id: string) => void;
   setHearts: (hearts: number) => void;
-  recordResult: (input: { passed: boolean; xpGain: number }) => void;
+  recordLesson: (input: { key: string; accuracy: number; passed: boolean; xpGain: number }) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -48,7 +89,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       .then((raw) => {
         if (!alive || !raw) return;
         const parsed = JSON.parse(raw) as Partial<AppState>;
-        setState({ ...DEFAULTS, ...parsed, passed: { ...DEFAULTS.passed, ...parsed.passed } });
+        const language = parsed.language ?? DEFAULTS.language;
+        const currentWeek = weekIdFor();
+        setState({
+          ...DEFAULTS,
+          ...parsed,
+          language,
+          level: clampLevel(language, parsed.level ?? 1),
+          weekId: currentWeek,
+          weekLessons: parsed.weekId === currentWeek ? parsed.weekLessons ?? 0 : 0,
+          scriptMode: parsed.scriptMode === 'romaji' || parsed.scriptMode === 'kana' || parsed.scriptMode === 'both' ? parsed.scriptMode : 'both',
+          kanaMarks: parsed.kanaMarks ?? {},
+          kanaSets: parsed.kanaSets ?? {},
+          progress: parsed.progress ?? {},
+        });
       })
       .catch(() => undefined)
       .finally(() => {
@@ -68,19 +122,46 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     () => ({
       ...state,
       ready,
-      setLanguage: (language) => setState((prev) => ({ ...prev, language })),
+      setLanguage: (language) =>
+        setState((prev) => ({ ...prev, language, level: clampLevel(language, prev.level) })),
+      setLevel: (level) => setState((prev) => ({ ...prev, level: clampLevel(prev.language, level) })),
       setVoice: (voice) => setState((prev) => ({ ...prev, voice })),
       setMastery: (mastery) => setState((prev) => ({ ...prev, mastery })),
       setFreeBrowse: (freeBrowse) => setState((prev) => ({ ...prev, freeBrowse })),
+      setQuietMode: (quietMode) => setState((prev) => ({ ...prev, quietMode })),
+      setScriptMode: (scriptMode) => setState((prev) => ({ ...prev, scriptMode })),
+      markKana: (id, mark) => setState((prev) => ({ ...prev, kanaMarks: { ...prev.kanaMarks, [id]: mark } })),
+      markKanaSet: (id) => setState((prev) => ({ ...prev, kanaSets: { ...prev.kanaSets, [id]: true } })),
       setHearts: (hearts) => setState((prev) => ({ ...prev, hearts })),
-      recordResult: ({ passed, xpGain }) =>
-        setState((prev) => ({
-          ...prev,
-          xp: prev.xp + xpGain,
-          streak: passed ? prev.streak + 1 : prev.streak,
-          hearts: 5,
-          passed: passed ? { ...prev.passed, [prev.language]: true } : prev.passed,
-        })),
+      recordLesson: ({ key, accuracy, passed, xpGain }) =>
+        setState((prev) => {
+          const previous = prev.progress[key];
+          const today = dayId();
+          const yesterday = dayId(new Date(Date.now() - 86400000));
+          let streak = prev.streak;
+          if (passed && prev.lastStudyDay !== today) {
+            streak = prev.lastStudyDay === yesterday ? prev.streak + 1 : 1;
+          }
+          const currentWeek = weekIdFor();
+          const weekLessons = (prev.weekId === currentWeek ? prev.weekLessons : 0) + (passed ? 1 : 0);
+          return {
+            ...prev,
+            xp: prev.xp + xpGain,
+            streak,
+            hearts: 5,
+            lastStudyDay: passed ? today : prev.lastStudyDay,
+            weekId: currentWeek,
+            weekLessons,
+            progress: {
+              ...prev.progress,
+              [key]: {
+                bestAccuracy: Math.max(previous?.bestAccuracy ?? 0, accuracy),
+                passed: Boolean(previous?.passed || passed),
+                completedAt: new Date().toISOString(),
+              },
+            },
+          };
+        }),
     }),
     [ready, state],
   );
