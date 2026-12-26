@@ -196,6 +196,7 @@ export function KanaCourse() {
         onDone={() => {
           store.markKanaSet(quiz.id);
           setQuizSet(null);
+          setOpenSet(null);
         }}
       />
     );

@@ -63,7 +63,7 @@ export default function LessonScreen() {
 
   useEffect(() => {
     const host = globalThis as typeof globalThis & { __opbLesson?: Record<string, unknown> | null };
-    host.__opbLesson = step
+    host.__opbLesson = step && !done
       ? {
           type: step.type,
           answer: answerFor(step),
@@ -74,7 +74,7 @@ export default function LessonScreen() {
           phrase: phrase?.target ?? '',
         }
       : null;
-  }, [phrase, step]);
+  }, [done, phrase, step]);
 
   useEffect(() => {
     if (!step || !phrase || done) return;

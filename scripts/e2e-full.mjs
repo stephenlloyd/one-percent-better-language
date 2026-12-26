@@ -161,6 +161,7 @@ async function main() {
   await vis(page, 'home-learn').waitFor();
 
   await chooseLanguage(page, 'ja-JP');
+  await vis(page, 'level-1').click();
   await vis(page, 'script-toggle').waitFor();
   assert((await vis(page, 'script-toggle').innerText()).includes('Kana + Romaji'), 'Default script mode should be Kana + Romaji');
 
@@ -185,7 +186,7 @@ async function main() {
   let sawCloze = false;
   let sawMatch = false;
   let sawRecall = false;
-  let sawSpeak = false;
+  let sawJaSpeak = false;
   for (let guard = 0; guard < 16; guard += 1) {
     const step = await currentStep(page);
     if (step.type === 'build') {
@@ -209,7 +210,7 @@ async function main() {
       assert(/[ぁ-んァ-ン]/.test(recallText) && /[A-Za-z]/.test(recallText), `Audio recall ignored Kana + Romaji: ${recallText}`);
     }
     if (step.type === 'speak') {
-      sawSpeak = true;
+      sawJaSpeak = true;
       const speakText = await vis(page, 'speak-target').innerText();
       assert(/[ぁ-んァ-ン]/.test(speakText) && /[A-Za-z]/.test(speakText), `Speak & Check ignored Kana + Romaji: ${speakText}`);
       break;
@@ -218,7 +219,7 @@ async function main() {
     await vis(page, 'continue-button').click();
     await page.waitForTimeout(120);
   }
-  assert(sawBuild && sawCloze && sawMatch && sawRecall && sawSpeak, `Japanese drills missing: build=${sawBuild} cloze=${sawCloze} match=${sawMatch} recall=${sawRecall} speak=${sawSpeak}`);
+  assert(sawBuild && sawCloze && sawMatch && sawRecall && sawJaSpeak, `Japanese drills missing: build=${sawBuild} cloze=${sawCloze} match=${sawMatch} recall=${sawRecall} speak=${sawJaSpeak}`);
   await vis(page, 'lesson-close').click();
   await vis(page, 'home-learn').waitFor();
 
@@ -253,7 +254,7 @@ async function main() {
   await vis(page, 'kana-card-a-hiragana').waitFor();
   const kanaText = await vis(page, 'sounds-screen').innerText();
   assert(!KANJI.test(kanaText), 'Kanji appeared on the Japanese Sounds tab');
-  assert(kanaText.includes('Shape cue') && /[A-Za-z]/.test(kanaText), 'Kana lesson missing shape cue or Romaji');
+  assert(/shape cue/i.test(kanaText) && kanaText.includes('asa'), 'Kana lesson missing shape cue or Romaji');
   await vis(page, 'kana-hear-female').first().click();
   await vis(page, 'kana-hear-male').first().click();
   await page.screenshot({ path: path.join(ARTIFACTS, '04-ja-kana-mnemonics.png') });
@@ -278,13 +279,14 @@ async function main() {
   await vis(page, 'flash-set-hiragana-vowels').click();
   await vis(page, 'kana-flashcard').click();
   const flashBack = await vis(page, 'kana-flashcard').innerText();
-  assert(/[A-Za-z]/.test(flashBack) && flashBack.includes('Shape cue'), `Flashcard back missing Romaji or mnemonic: ${flashBack}`);
+  assert(/[A-Za-z]/.test(flashBack) && /shape cue/i.test(flashBack), `Flashcard back missing Romaji or mnemonic: ${flashBack}`);
   await vis(page, 'kana-got-it').click();
   await vis(page, 'kana-need-practice').click();
   const saved = await page.evaluate(() => localStorage.getItem('opb-state-v2'));
   assert(saved && saved.includes('"got"') && saved.includes('"practice"'), 'Flashcard marks were not persisted');
 
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await vis(page, 'tab-learn').click();
   await vis(page, 'home-learn').waitFor({ timeout: 30000 });
   assert((await vis(page, 'script-toggle').innerText()).includes('Kana + Romaji'), 'Script mode did not persist');
   const savedAfter = await page.evaluate(() => localStorage.getItem('opb-state-v2'));
