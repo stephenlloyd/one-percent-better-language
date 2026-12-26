@@ -14,7 +14,13 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.onepercentbetter.language"
+      "bundleIdentifier": "com.onepercentbetter.language",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMicrophoneUsageDescription": "1% Better Language App uses your microphone for optional pronunciation practice.",
+        "NSSpeechRecognitionUsageDescription": "1% Better Language App uses speech recognition to check your spoken phrases."
+      }
     },
     "android": {
       "package": "com.onepercentbetter.language",
@@ -34,7 +40,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Allow 1% Better to use the microphone for Speak and Check.",
+          "microphonePermission": "1% Better Language App uses your microphone for optional pronunciation practice.",
           "recordAudioAndroid": true,
           "enableBackgroundPlayback": false
         }
