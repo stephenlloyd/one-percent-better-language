@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "1% Better",
+    "slug": "one-percent-better",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/mascot/quokka-happy.png",
+    "userInterfaceStyle": "light",
+    "scheme": "onepercentbetter",
+    "splash": {
+      "image": "./assets/mascot/quokka-happy.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.onepercentbetter.language"
+    },
+    "android": {
+      "package": "com.onepercentbetter.language",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/mascot/quokka-happy.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/mascot/quokka-happy.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/mascot/quokka-happy.png",
+          "imageWidth": 180
+        }
+      ]
+    ]
+  }
+}

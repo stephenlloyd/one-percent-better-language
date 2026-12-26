@@ -1,0 +1,218 @@
+{
+  "pt-PT": {
+    "title": "European Portuguese sounds",
+    "intro": "Tap a card to hear a native example. These sounds show up as soon as you start reading Portuguese.",
+    "cards": [
+      {
+        "id": "sound-licenca",
+        "symbol": "ç",
+        "title": "Cedilha",
+        "tip": "ç is always an s sound, never a k. Hear it in licença.",
+        "example": "licença",
+        "gloss": "licence / leave"
+      },
+      {
+        "id": "sound-filho",
+        "symbol": "lh",
+        "title": "lh",
+        "tip": "lh is a soft ly sound, close to the ll in million.",
+        "example": "filho",
+        "gloss": "son"
+      },
+      {
+        "id": "sound-senhor",
+        "symbol": "nh",
+        "title": "nh",
+        "tip": "nh is like ny in canyon. You will hear it in senhor and senhora.",
+        "example": "senhor",
+        "gloss": "sir"
+      },
+      {
+        "id": "sound-nao",
+        "symbol": "ão",
+        "title": "Nasal ão",
+        "tip": "ão is a nasal vowel, not an English ow. Let the sound stay in the nose.",
+        "example": "não",
+        "gloss": "no"
+      },
+      {
+        "id": "sound-portugues",
+        "symbol": "s",
+        "title": "Final s",
+        "tip": "In European Portuguese, a final s often sounds like sh. Hear português.",
+        "example": "português",
+        "gloss": "Portuguese"
+      }
+    ]
+  },
+  "es-ES": {
+    "title": "Castilian Spanish sounds",
+    "intro": "Spain Spanish has a few sounds English speakers mix up. Tap each example to hear it.",
+    "cards": [
+      {
+        "id": "sound-senor",
+        "symbol": "ñ",
+        "title": "eñe",
+        "tip": "ñ is ny, as in canyon. señor is seh-NYOR.",
+        "example": "señor",
+        "gloss": "sir"
+      },
+      {
+        "id": "sound-paella",
+        "symbol": "ll",
+        "title": "ll as y",
+        "tip": "In most of Spain, ll sounds like y. paella is pah-EH-yah.",
+        "example": "paella",
+        "gloss": "paella"
+      },
+      {
+        "id": "sound-castellano",
+        "symbol": "ll",
+        "title": "ll in castellano",
+        "tip": "castellano keeps that same y sound in the middle: cas-teh-YAH-no.",
+        "example": "castellano",
+        "gloss": "Castilian Spanish"
+      },
+      {
+        "id": "sound-cinco",
+        "symbol": "c",
+        "title": "Soft c",
+        "tip": "Before e or i, c is soft. In Spain it is often a th sound, as in cinco.",
+        "example": "cinco",
+        "gloss": "five"
+      },
+      {
+        "id": "sound-plaza",
+        "symbol": "z",
+        "title": "Soft z",
+        "tip": "In Castilian Spanish, z is the same soft sound as c before e or i.",
+        "example": "plaza",
+        "gloss": "square"
+      }
+    ]
+  },
+  "ja-JP": {
+    "title": "Lesson 1 hiragana",
+    "intro": "These are the Lesson 1 reading characters. Each card shows the shape, a memory cue, and a word you can already say.",
+    "cards": [
+      {
+        "id": "sound-ha",
+        "symbol": "は",
+        "title": "ha",
+        "tip": "は looks like a person leaning on a pole. As a particle it is read wa.",
+        "example": "はい",
+        "gloss": "yes"
+      },
+      {
+        "id": "sound-i",
+        "symbol": "い",
+        "title": "i",
+        "tip": "い is two short strokes, like a pair of eels standing up.",
+        "example": "いいえ",
+        "gloss": "no"
+      },
+      {
+        "id": "sound-e",
+        "symbol": "え",
+        "title": "e",
+        "tip": "え looks like an exotic bird with a long neck.",
+        "example": "えいご",
+        "gloss": "English"
+      },
+      {
+        "id": "sound-ko",
+        "symbol": "こ",
+        "title": "ko",
+        "tip": "こ is two short lines, like a pair of coins.",
+        "example": "はこ",
+        "gloss": "box"
+      },
+      {
+        "id": "sound-go",
+        "symbol": "ご",
+        "title": "go",
+        "tip": "ご is こ plus a small mark on the top right.",
+        "example": "にほんご",
+        "gloss": "Japanese"
+      },
+      {
+        "id": "sound-ni",
+        "symbol": "に",
+        "title": "ni",
+        "tip": "に looks like a needle beside a bent hook.",
+        "example": "にほん",
+        "gloss": "Japan"
+      },
+      {
+        "id": "sound-ho",
+        "symbol": "ほ",
+        "title": "ho",
+        "tip": "ほ is は with an extra bar. Do not mix it up with は.",
+        "example": "ほん",
+        "gloss": "book"
+      },
+      {
+        "id": "sound-n",
+        "symbol": "ん",
+        "title": "n",
+        "tip": "ん is the only hiragana that is just a nasal n. It never starts a word.",
+        "example": "ほん",
+        "gloss": "book"
+      }
+    ]
+  },
+  "fr-FR": {
+    "title": "French sounds",
+    "intro": "Metropolitan French hides letters and nasal vowels. Tap each example and listen for what is silent.",
+    "cards": [
+      {
+        "id": "sound-anglais",
+        "symbol": "s",
+        "title": "Silent final s",
+        "tip": "The final s in anglais is silent. You hear ahn-GLEH.",
+        "example": "anglais",
+        "gloss": "English"
+      },
+      {
+        "id": "sound-francais",
+        "symbol": "s",
+        "title": "Silent ending",
+        "tip": "français ends with a silent s. The ç keeps the s sound in the middle.",
+        "example": "français",
+        "gloss": "French"
+      },
+      {
+        "id": "sound-comprends",
+        "symbol": "en",
+        "title": "Nasal en",
+        "tip": "en in comprends is a nasal vowel. Do not pronounce a hard n.",
+        "example": "comprends",
+        "gloss": "understand"
+      },
+      {
+        "id": "sound-non",
+        "symbol": "on",
+        "title": "Nasal on",
+        "tip": "on in non is nasal, closer to oh through the nose than to English on.",
+        "example": "non",
+        "gloss": "no"
+      },
+      {
+        "id": "sound-un",
+        "symbol": "un",
+        "title": "Nasal un",
+        "tip": "un is a separate nasal vowel. Keep the lips rounded and the sound in the nose.",
+        "example": "un",
+        "gloss": "a / one"
+      },
+      {
+        "id": "sound-pardon",
+        "symbol": "on",
+        "title": "pardon",
+        "tip": "The final n in pardon is not a full English n. The vowel is nasal.",
+        "example": "pardon",
+        "gloss": "excuse me"
+      }
+    ]
+  }
+}
