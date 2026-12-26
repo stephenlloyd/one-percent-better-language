@@ -2,6 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { clampLevel } from '../data';
 import type { LanguageId, MasteryGate, ScriptMode, VoiceId } from '../data/types';
+import { schedule, type Grade, type SrsState } from '../srs/sm2';
+
+export type FlashDirection = 'target-en' | 'en-target';
 
 const KEY = 'opb-state-v2';
 
@@ -28,6 +31,8 @@ export type AppState = {
   weekId: string;
   weekLessons: number;
   progress: Record<string, LessonProgress>;
+  srs: Record<string, SrsState>;
+  flashDirection: FlashDirection;
 };
 
 function weekIdFor(date = new Date()): string {
@@ -60,6 +65,8 @@ const DEFAULTS: AppState = {
   weekId: weekIdFor(),
   weekLessons: 0,
   progress: {},
+  srs: {},
+  flashDirection: 'target-en',
 };
 
 type Store = AppState & {
@@ -75,6 +82,8 @@ type Store = AppState & {
   markKanaSet: (id: string) => void;
   setHearts: (hearts: number) => void;
   recordLesson: (input: { key: string; accuracy: number; passed: boolean; xpGain: number }) => void;
+  gradeCard: (id: string, grade: Grade) => void;
+  setFlashDirection: (flashDirection: FlashDirection) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -102,6 +111,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           kanaMarks: parsed.kanaMarks ?? {},
           kanaSets: parsed.kanaSets ?? {},
           progress: parsed.progress ?? {},
+          srs: parsed.srs ?? {},
+          flashDirection: parsed.flashDirection === 'en-target' ? 'en-target' : 'target-en',
         });
       })
       .catch(() => undefined)
@@ -133,6 +144,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       markKana: (id, mark) => setState((prev) => ({ ...prev, kanaMarks: { ...prev.kanaMarks, [id]: mark } })),
       markKanaSet: (id) => setState((prev) => ({ ...prev, kanaSets: { ...prev.kanaSets, [id]: true } })),
       setHearts: (hearts) => setState((prev) => ({ ...prev, hearts })),
+      gradeCard: (id, grade) =>
+        setState((prev) => ({
+          ...prev,
+          srs: { ...prev.srs, [id]: schedule(prev.srs[id] ?? null, grade) },
+        })),
+      setFlashDirection: (flashDirection) => setState((prev) => ({ ...prev, flashDirection })),
       recordLesson: ({ key, accuracy, passed, xpGain }) =>
         setState((prev) => {
           const previous = prev.progress[key];

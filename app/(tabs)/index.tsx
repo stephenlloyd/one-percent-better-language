@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Chiclet } from '../../src/components/Chiclet';
 import { ScriptToggle } from '../../src/components/ScriptToggle';
 import { languageMeta, lessonsFor, playableLessons, previousPlayable, progressKey } from '../../src/data';
+import { dueForLanguage } from '../../src/srs/deck';
 import type { LessonRecord } from '../../src/data/types';
 import { useStore } from '../../src/state/store';
 import { colors, radius } from '../../src/theme';
@@ -28,6 +29,7 @@ export default function LearnScreen() {
 
   const passedCount = playable.filter((lesson) => store.progress[progressKey(store.language, store.level, lesson.n)]?.passed).length;
   const nextLesson = playable.find((lesson) => !store.progress[progressKey(store.language, store.level, lesson.n)]?.passed) ?? playable[0];
+  const dueCards = dueForLanguage(store.language, store.progress, store.srs).length;
 
   const unlocked = useMemo(() => {
     const open = new Set<number>();
@@ -128,6 +130,23 @@ export default function LearnScreen() {
             ) : null}
           </View>
         </View>
+
+        <Pressable
+          testID="home-flashcards"
+          accessibilityRole="button"
+          accessibilityLabel="Open flashcards"
+          onPress={() => router.push('/cards')}
+          style={styles.flashCard}
+        >
+          <View style={{ flex: 1 }}>
+            <Text style={styles.flashKicker}>Flashcards</Text>
+            <Text style={styles.flashTitle}>Review {meta.short} phrases</Text>
+            <Text style={styles.flashSub} testID="home-due-count">
+              {dueCards ? `${dueCards} due now` : 'Lesson 1 deck is ready'}
+            </Text>
+          </View>
+          <Text style={styles.flashGo}>Open</Text>
+        </Pressable>
 
         <View style={styles.path}>
           {lessons.map((lesson, index) => {
@@ -240,6 +259,23 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: 'Nunito_800ExtraBold', color: colors.greenShadow, fontSize: 13 },
   title: { fontFamily: 'Nunito_800ExtraBold', color: colors.ink, fontSize: 20, marginTop: 2 },
   sub: { fontFamily: 'Nunito_700Bold', color: colors.muted, fontSize: 13, marginTop: 4 },
+  flashCard: {
+    backgroundColor: colors.white,
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderColor: colors.gold,
+    borderBottomWidth: 4,
+    borderBottomColor: colors.goldShadow,
+    padding: 14,
+    marginBottom: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  flashKicker: { fontFamily: 'Nunito_800ExtraBold', color: colors.goldShadow, fontSize: 12 },
+  flashTitle: { fontFamily: 'Nunito_800ExtraBold', color: colors.ink, fontSize: 16, marginTop: 2 },
+  flashSub: { fontFamily: 'Nunito_700Bold', color: colors.muted, fontSize: 13, marginTop: 2 },
+  flashGo: { fontFamily: 'Nunito_800ExtraBold', color: colors.greenShadow, fontSize: 15 },
   path: { alignItems: 'center', gap: 16, paddingVertical: 8 },
   nodeRow: { alignItems: 'center', gap: 6 },
   node: {

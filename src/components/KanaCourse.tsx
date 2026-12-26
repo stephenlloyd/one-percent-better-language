@@ -104,6 +104,10 @@ function SetQuiz({ set, onDone }: { set: KanaSet; onDone: () => void }) {
   );
 }
 
+export function KanaFlashcardDeck({ filter = 'all', setId = null }: { filter?: Filter; setId?: string | null }) {
+  return <Flashcards filter={filter} setId={setId} />;
+}
+
 function Flashcards({ filter, setId }: { filter: Filter; setId: string | null }) {
   const store = useStore();
   const cards = KANA_DECK.filter((card) => {
