@@ -10,7 +10,7 @@ import { scriptLabel } from '../../src/data/script';
 import type { LanguageId } from '../../src/data/types';
 import { cardsForLanguage, cardsForLesson, deckLessons, dueForLanguage, DUE_CAP, studiedCount } from '../../src/srs/deck';
 import type { FlashCard } from '../../src/srs/cards';
-import { reviewedOn, type Grade } from '../../src/srs/sm2';
+import { isDue, reviewedOn, type Grade } from '../../src/srs/sm2';
 import { useStore } from '../../src/state/store';
 import { colors, radius } from '../../src/theme';
 
@@ -47,10 +47,12 @@ export default function CardsScreen() {
     setMode('lesson');
   }, [store.language, store.level]);
 
-  const dueCards = useMemo(
-    () => dueForLanguage(store.language, store.progress, store.srs),
-    [store.language, store.progress, store.srs],
-  );
+  const bookCards = store.bookCards.filter((card) => card.lang === store.language);
+  const dueCards = useMemo(() => {
+    const lessonDue = dueForLanguage(store.language, store.progress, store.srs);
+    const bookDue = bookCards.filter((card) => isDue(store.srs[card.id]));
+    return [...bookDue, ...lessonDue].slice(0, DUE_CAP);
+  }, [bookCards, store.language, store.progress, store.srs]);
   const lessons = deckLessons(store.language, level);
   const reviewedToday = cardsForLanguage(store.language).filter((card) =>
     reviewedOn(store.srs[card.id], new Date().toISOString().slice(0, 10)),
@@ -126,6 +128,27 @@ export default function CardsScreen() {
                 <Text style={styles.statLabel}>Lessons studied</Text>
               </View>
             </View>
+
+            {bookCards.length ? (
+              <View style={styles.panel} testID="book-flashcards">
+                <Text style={styles.title}>From your books</Text>
+                <Text style={styles.intro}>{bookCards.length} {bookCards.length === 1 ? 'word' : 'words'} saved from reading.</Text>
+                {bookCards.map((card) => (
+                  <View key={card.id} style={styles.lessonRow} testID={`book-flashcard-${card.lemma || card.target}`}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.lessonTitle}>{card.target}</Text>
+                      <Text style={styles.lessonMeta}>{card.en}</Text>
+                    </View>
+                  </View>
+                ))}
+                <Chiclet
+                  testID="study-book-cards"
+                  label="STUDY BOOK WORDS"
+                  tone="gold"
+                  onPress={() => setSession({ title: 'From your books', cards: bookCards, due: false })}
+                />
+              </View>
+            ) : null}
 
             <View style={styles.segment}>
               <Pressable

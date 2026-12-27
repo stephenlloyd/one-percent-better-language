@@ -36,6 +36,7 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="lesson" options={{ animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="book" options={{ animation: 'slide_from_right' }} />
         </Stack>
       </ReadyGate>
     </StoreProvider>

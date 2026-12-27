@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "pt-o-tesouro",
+      "language": "pt-PT",
+      "title": "O Tesouro",
+      "englishTitle": "The Treasure",
+      "author": "Eça de Queirós",
+      "authorDeathYear": 1900,
+      "yearPublished": 1902,
+      "source": "Project Gutenberg (Contos, modernised to 1990 Portugal PT-PT orthography)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 8,
+      "wordCount": 2279,
+      "chapterCount": 3,
+      "baselineCoveragePct": 62.13,
+      "postBridgeCoveragePct": 82.01,
+      "bridgeLessonIds": [
+        "bridge-pt-o-tesouro-1",
+        "bridge-pt-o-tesouro-2",
+        "bridge-pt-o-tesouro-3",
+        "bridge-pt-o-tesouro-4",
+        "bridge-pt-o-tesouro-5",
+        "bridge-pt-o-tesouro-6",
+        "bridge-pt-o-tesouro-7",
+        "bridge-pt-o-tesouro-8",
+        "bridge-pt-o-tesouro-9",
+        "bridge-pt-o-tesouro-10"
+      ],
+      "coverAccentColor": "#1E6B52",
+      "summary": "Three impoverished Asturian brothers stumble upon a locked chest of medieval gold in the forest—and greed soon tests their bond. Classic European Portuguese storytelling by Eça de Queirós."
+    },
+    {
+      "id": "pt-a-aia",
+      "language": "pt-PT",
+      "title": "A Aia",
+      "englishTitle": "The Nursemaid",
+      "author": "Eça de Queirós",
+      "authorDeathYear": 1900,
+      "yearPublished": 1902,
+      "source": "Project Gutenberg (Contos, modernised to 1990 Portugal PT-PT orthography)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 7,
+      "wordCount": 1842,
+      "chapterCount": 1,
+      "baselineCoveragePct": 60.75,
+      "postBridgeCoveragePct": 82.03,
+      "bridgeLessonIds": [
+        "bridge-pt-a-aia-1",
+        "bridge-pt-a-aia-2",
+        "bridge-pt-a-aia-3",
+        "bridge-pt-a-aia-4",
+        "bridge-pt-a-aia-5",
+        "bridge-pt-a-aia-6",
+        "bridge-pt-a-aia-7",
+        "bridge-pt-a-aia-8"
+      ],
+      "coverAccentColor": "#7A3B2E",
+      "summary": "When a rebel prince storms the royal palace to seize the throne, a devoted nursemaid makes an unforgettable sacrifice to save the infant heir."
+    },
+    {
+      "id": "es-capitan-veneno",
+      "language": "es-ES",
+      "title": "El Capitán Veneno",
+      "englishTitle": "Captain Venom",
+      "author": "Pedro Antonio de Alarcón",
+      "authorDeathYear": 1891,
+      "yearPublished": 1881,
+      "source": "Project Gutenberg (original Castilian Spanish novella)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 77,
+      "wordCount": 21077,
+      "chapterCount": 27,
+      "baselineCoveragePct": 79.71,
+      "postBridgeCoveragePct": 82.02,
+      "bridgeLessonIds": [
+        "bridge-es-capitan-veneno-1",
+        "bridge-es-capitan-veneno-2",
+        "bridge-es-capitan-veneno-3"
+      ],
+      "coverAccentColor": "#B83A2D",
+      "summary": "Wounded in the streets of 1848 Madrid, a notoriously prickly, woman-hating army captain is nursed back to health by a spirited young woman and her mother in this sparkling Castilian comic novella."
+    },
+    {
+      "id": "fr-un-coeur-simple",
+      "language": "fr-FR",
+      "title": "Un cœur simple",
+      "englishTitle": "A Simple Heart",
+      "author": "Gustave Flaubert",
+      "authorDeathYear": 1880,
+      "yearPublished": 1877,
+      "source": "Project Gutenberg (Trois Contes, BnF/Gallica edition)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 42,
+      "wordCount": 11683,
+      "chapterCount": 5,
+      "baselineCoveragePct": 79.47,
+      "postBridgeCoveragePct": 82.04,
+      "bridgeLessonIds": [
+        "bridge-fr-un-coeur-simple-1",
+        "bridge-fr-un-coeur-simple-2"
+      ],
+      "coverAccentColor": "#2D4F7C",
+      "summary": "Flaubert's luminous Normandy masterpiece following Félicité, a devoted housemaid in Pont-l'Évêque whose quiet capacity for love endures through a lifetime of loss."
+    },
+    {
+      "id": "ja-chumon",
+      "language": "ja-JP",
+      "title": "注文の多い料理店",
+      "englishTitle": "The Restaurant of Many Orders",
+      "author": "宮沢賢治 (Kenji Miyazawa)",
+      "authorDeathYear": 1933,
+      "yearPublished": 1924,
+      "source": "Aozora Bunko",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 7,
+      "wordCount": 2795,
+      "chapterCount": 1,
+      "baselineCoveragePct": 79.57,
+      "postBridgeCoveragePct": 85.8,
+      "bridgeLessonIds": [
+        "bridge-ja-chumon-1",
+        "bridge-ja-chumon-2"
+      ],
+      "coverAccentColor": "#4B3B6B",
+      "summary": "Two proud city hunters lost deep in the mountains discover a mysterious Western-style restaurant whose doors keep issuing stranger and stranger instructions."
+    },
+    {
+      "id": "ja-gongitsune",
+      "language": "ja-JP",
+      "title": "ごん狐",
+      "englishTitle": "Gon, the Little Fox",
+      "author": "新美南吉 (Nankichi Niimi)",
+      "authorDeathYear": 1943,
+      "yearPublished": 1932,
+      "source": "Aozora Bunko",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 6,
+      "wordCount": 2608,
+      "chapterCount": 6,
+      "baselineCoveragePct": 77.11,
+      "postBridgeCoveragePct": 86.54,
+      "bridgeLessonIds": [
+        "bridge-ja-gongitsune-1",
+        "bridge-ja-gongitsune-2"
+      ],
+      "coverAccentColor": "#B55D1C",
+      "summary": "A lonely, mischievous young fox tries to make quiet amends to a grieving villager named Hyōjū in one of Japan's most beloved modern folk tales."
+    }
+  ]
+}

@@ -13,6 +13,8 @@ npx expo start --web
 
 The app loads 17 verified levels: Portuguese 1–2, and Spanish, Japanese, and French 1–5. Lessons with spoken lines run a full drill. Lessons with reading lines only are marked Reading & Listening. Lessons with no verified lines yet are marked Coming Soon.
 
+The Books tab opens public-domain books for the active language. Each book shows how much of its vocabulary you already know, bridge lessons that prepare you to read, and a reader with known and new word highlights, tap-to-learn cards, translations, and sentence read-along.
+
 Flashcards are available for every language from the Cards tab and the Learn screen. Each deck is built from the verified lesson phrases. Due for Review uses spaced repetition and stays capped at 20 cards. By Level & Lesson opens any verified deck, including Lesson 1. Japanese phrase cards follow the Romaji, Kana + Romaji, and Kana setting, and the Kana flashcards stay on the same screen.
 
 Japanese practice uses Hiragana, Katakana, and Romaji. A script toggle switches Romaji, Kana + Romaji, and Kana, and the default is Kana + Romaji. The Sounds tab includes the 4-Hour Kana Course for all 46 Hiragana and 46 Katakana, with shape stories, audio, flashcards, and a short quiz after each row.

@@ -13,6 +13,7 @@ export type FlashCard = {
   target: string;
   en: string;
   romaji?: string;
+  lemma?: string;
 };
 
 export type LessonProgressMap = Record<string, { passed?: boolean; completedAt?: string } | undefined>;

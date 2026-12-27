@@ -39,7 +39,7 @@
     "web": "expo start --web",
     "build": "expo export --platform web",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --experimental-loader ./scripts/ts-loader.mjs --test scripts/test-flashcards.mjs",
+    "test": "node --experimental-strip-types --experimental-loader ./scripts/ts-loader.mjs --test scripts/test-flashcards.mjs scripts/test-books.mjs",
     "lint": "expo lint"
   },
   "private": true

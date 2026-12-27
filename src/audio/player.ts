@@ -105,6 +105,90 @@ async function speakFallback(lang: LanguageId, voice: VoiceId, text: string, rat
   });
 }
 
+let speechGeneration = 0;
+
+export function stopPlayback() {
+  speechGeneration += 1;
+  Speech.stop();
+  try {
+    player?.pause();
+  } catch {
+    // The player may already be released.
+  }
+}
+
+let cachedVoices: Speech.Voice[] | null = null;
+
+export async function speakUntilDone(
+  lang: LanguageId,
+  voice: VoiceId,
+  text: string,
+  rate: number,
+): Promise<'done' | 'stopped'> {
+  const spoken = text.trim();
+  if (!spoken) return 'done';
+  stopPlayback();
+  const generation = speechGeneration;
+  mark(true, { lang, voice, id: 'read-along', rate, source: 'speech', text: spoken.slice(0, 80) });
+  if (!cachedVoices) {
+    cachedVoices = await Promise.race([
+      Speech.getAvailableVoicesAsync().catch(() => []),
+      new Promise<Speech.Voice[]>((resolve) => setTimeout(() => resolve([]), 800)),
+    ]);
+  }
+  if (generation !== speechGeneration) return 'stopped';
+  const voices = cachedVoices;
+  const wantFemale = voice === 'female';
+  const named = voices.find((item) => {
+    const name = `${item.name} ${item.identifier}`.toLowerCase();
+    const female = /female|woman|raquel|elvira|nanami|denise|samantha|karen/.test(name);
+    const male = /male|man|duarte|alvaro|keita|henri|daniel|thomas/.test(name);
+    return item.language?.toLowerCase().startsWith(lang.toLowerCase()) && (wantFemale ? female : male);
+  });
+  const local = voices.find((item) => item.language?.toLowerCase() === lang.toLowerCase());
+  return await new Promise<'done' | 'stopped'>((resolve) => {
+    let settled = false;
+    const started = Date.now();
+    const estimate = Math.min(120000, Math.max(1600, spoken.length * (rate < 1 ? 95 : 58)));
+    const finish = (status: 'done' | 'stopped') => {
+      if (settled) return;
+      settled = true;
+      resolve(status);
+    };
+    const complete = () => {
+      if (generation !== speechGeneration) {
+        finish('stopped');
+        return;
+      }
+      const elapsed = Date.now() - started;
+      if (elapsed < Math.min(700, estimate * 0.35)) {
+        setTimeout(() => finish(generation === speechGeneration ? 'done' : 'stopped'), Math.max(0, estimate - elapsed));
+        return;
+      }
+      finish('done');
+    };
+    const timeout = setTimeout(() => finish(generation === speechGeneration ? 'done' : 'stopped'), estimate + 4000);
+    Speech.speak(spoken, {
+      language: lang,
+      rate,
+      pitch: wantFemale ? 1.05 : 0.92,
+      voice: named?.identifier ?? local?.identifier,
+      onDone: () => {
+        clearTimeout(timeout);
+        complete();
+      },
+      onStopped: () => {
+        clearTimeout(timeout);
+        finish('stopped');
+      },
+      onError: () => {
+        clearTimeout(timeout);
+        complete();
+      },
+    });
+  });
+}
+
 export async function playClip(
   lang: LanguageId,
   voice: VoiceId,

@@ -8,6 +8,7 @@ import { Chiclet } from '../src/components/Chiclet';
 import { ScriptToggle } from '../src/components/ScriptToggle';
 import { SpeakCheck } from '../src/components/SpeakCheck';
 import { clampLevel, phraseIn, progressKey, shuffle } from '../src/data';
+import { bridgeLesson, bridgeProgressKey } from '../src/data/books/catalog';
 import { buildDrills } from '../src/data/drills';
 import { chipLabel, findPhrase, japaneseChips, scriptLabel } from '../src/data/script';
 import type { Drill } from '../src/data/types';
@@ -33,10 +34,15 @@ export default function LessonScreen() {
   const store = useStore();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ level?: string; n?: string }>();
+  const params = useLocalSearchParams<{ level?: string; n?: string; bridge?: string }>();
+  const bridge = params.bridge ? bridgeLesson(String(params.bridge)) : null;
   const level = clampLevel(store.language, Number(params.level ?? store.level) || store.level);
   const lessonNumber = Number(params.n ?? 1) || 1;
-  const builtLesson = useMemo(() => buildDrills(store.language, level, lessonNumber), [store.language, level, lessonNumber]);
+  const builtLesson = useMemo(
+    () => buildDrills(store.language, level, lessonNumber, bridge && bridge.language === store.language ? bridge : null),
+    [bridge, store.language, level, lessonNumber],
+  );
+  const exitHref = bridge ? `/book?id=${bridge.bookId}&view=prep` : '/';
   const steps = useMemo(() => {
     const all = builtLesson?.steps ?? [];
     return store.quietMode ? all.filter((step) => step.type !== 'speak') : all;
@@ -149,11 +155,12 @@ export default function LessonScreen() {
     const passed = !outOfHearts && accuracy >= store.mastery;
     const xpGain = finalCorrect * 10 + (passed ? 20 : 0);
     store.recordLesson({
-      key: progressKey(store.language, level, lesson.n),
+      key: bridge ? bridgeProgressKey(bridge.id) : progressKey(store.language, level, lesson.n),
       accuracy,
       passed,
       xpGain,
     });
+    if (bridge && passed) store.learnLemmas(bridge.language, bridge.lemmas);
     setDone(true);
   }
 
@@ -178,13 +185,23 @@ export default function LessonScreen() {
     setFeedback({ ok: result.ok, text: result.skipped ? 'Mic skipped' : result.ok ? 'Nice!' : 'Keep practicing the sound.' });
   }
 
+  if (params.bridge && (!bridge || bridge.language !== store.language)) {
+    return (
+      <View style={[styles.screen, styles.complete, { paddingTop: insets.top }]} testID="lesson-unavailable">
+        <Text style={styles.completeTitle}>Bridge lesson unavailable</Text>
+        <Text style={styles.completeSub}>This prep lesson belongs to another language.</Text>
+        <Chiclet testID="complete-continue" label="BACK" tone="green" onPress={() => router.replace('/books')} />
+      </View>
+    );
+  }
+
   if (!lesson || steps.length === 0) {
     return (
       <View style={[styles.screen, styles.complete, { paddingTop: insets.top }]} testID="lesson-unavailable">
         <Image source={require('../assets/mascot/quokka-encourage.png')} style={styles.completeMascot} />
         <Text style={styles.completeTitle}>Coming Soon</Text>
         <Text style={styles.completeSub}>No verified transcript is loaded for this lesson yet.</Text>
-        <Chiclet testID="complete-continue" label="BACK" tone="green" onPress={() => router.replace('/')} />
+        <Chiclet testID="complete-continue" label="BACK" tone="green" onPress={() => router.replace(exitHref)} />
       </View>
     );
   }
@@ -218,7 +235,7 @@ export default function LessonScreen() {
             label={passed ? 'CONTINUE' : 'RETRY'}
             tone={passed ? 'green' : 'gold'}
             onPress={() => {
-              if (passed) router.replace('/');
+              if (passed) router.replace(exitHref);
               else {
                 recorded.current = false;
                 setIndex(0);
@@ -290,7 +307,7 @@ export default function LessonScreen() {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]} testID="lesson-screen">
       <View style={styles.top}>
-        <Pressable testID="lesson-close" accessibilityLabel="Close" onPress={() => router.back()} style={styles.close}>
+        <Pressable testID="lesson-close" accessibilityLabel="Close" onPress={() => router.replace(exitHref)} style={styles.close}>
           <Text style={styles.closeText}>✕</Text>
         </Pressable>
         <View style={styles.track}>
@@ -308,7 +325,7 @@ export default function LessonScreen() {
 
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <Text style={styles.masteryTag} testID="lesson-kind-badge">
-          {lesson.kind === 'reading' ? 'Reading & Listening' : `Level ${level} · Lesson ${lesson.n}`}
+          {bridge ? `Book Prep · Lesson ${lesson.n}` : lesson.kind === 'reading' ? 'Reading & Listening' : `Level ${level} · Lesson ${lesson.n}`}
         </Text>
 
         {(step.type === 'listen-pick' || step.type === 'recall' || step.type === 'read') && (

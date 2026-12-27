@@ -13,7 +13,15 @@ function TabBar({ state, descriptors }: any) {
         const focused = state.index === index;
         const label = descriptors[route.key].options.title ?? route.name;
         const testID =
-          route.name === 'index' ? 'tab-learn' : route.name === 'cards' ? 'tab-cards' : route.name === 'sounds' ? 'tab-sounds' : 'tab-settings';
+          route.name === 'index'
+            ? 'tab-learn'
+            : route.name === 'cards'
+              ? 'tab-cards'
+              : route.name === 'books'
+                ? 'tab-books'
+                : route.name === 'sounds'
+                  ? 'tab-sounds'
+                  : 'tab-settings';
         return (
           <Pressable
             key={route.key}
@@ -38,6 +46,7 @@ export default function TabsLayout() {
     <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tabs.Screen name="index" options={{ title: 'Learn' }} />
       <Tabs.Screen name="cards" options={{ title: 'Cards' }} />
+      <Tabs.Screen name="books" options={{ title: 'Books' }} />
       <Tabs.Screen name="sounds" options={{ title: 'Sounds' }} />
       <Tabs.Screen name="settings" options={{ title: 'Settings' }} />
     </Tabs>
@@ -58,19 +67,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   pill: {
-    minWidth: 72,
+    minWidth: 0,
     minHeight: 44,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 6,
   },
   pillOn: {
     backgroundColor: '#EAF9D8',
   },
   label: {
     fontFamily: 'Nunito_800ExtraBold',
-    fontSize: 14,
+    fontSize: 12,
     color: colors.muted,
   },
   labelOn: {

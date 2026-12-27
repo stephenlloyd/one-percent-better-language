@@ -3,6 +3,10 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { clampLevel } from '../data';
 import type { LanguageId, MasteryGate, ScriptMode, VoiceId } from '../data/types';
 import { schedule, type Grade, type SrsState } from '../srs/sm2';
+import type { FlashCard } from '../srs/cards';
+import { lemmaKey } from '../books/text';
+import { upsertBookCard } from '../books/deck';
+import type { HighlightMode, ReaderFont, ReaderScript, ReadingPosition } from '../books/types';
 
 export type FlashDirection = 'target-en' | 'en-target';
 
@@ -33,6 +37,13 @@ export type AppState = {
   progress: Record<string, LessonProgress>;
   srs: Record<string, SrsState>;
   flashDirection: FlashDirection;
+  knownLemmas: Record<string, boolean>;
+  bookCards: FlashCard[];
+  bookProgress: Record<string, ReadingPosition>;
+  highlightMode: HighlightMode;
+  readerScript: ReaderScript;
+  readerFont: ReaderFont;
+  showTranslations: boolean;
 };
 
 function weekIdFor(date = new Date()): string {
@@ -67,6 +78,13 @@ const DEFAULTS: AppState = {
   progress: {},
   srs: {},
   flashDirection: 'target-en',
+  knownLemmas: {},
+  bookCards: [],
+  bookProgress: {},
+  highlightMode: 'all',
+  readerScript: 'furigana',
+  readerFont: 'm',
+  showTranslations: false,
 };
 
 type Store = AppState & {
@@ -84,6 +102,14 @@ type Store = AppState & {
   recordLesson: (input: { key: string; accuracy: number; passed: boolean; xpGain: number }) => void;
   gradeCard: (id: string, grade: Grade) => void;
   setFlashDirection: (flashDirection: FlashDirection) => void;
+  markLemma: (lang: LanguageId, lemma: string, known: boolean) => void;
+  learnLemmas: (lang: LanguageId, lemmas: string[]) => void;
+  addBookCard: (card: FlashCard) => void;
+  setBookProgress: (bookId: string, position: ReadingPosition) => void;
+  setHighlightMode: (highlightMode: HighlightMode) => void;
+  setReaderScript: (readerScript: ReaderScript) => void;
+  setReaderFont: (readerFont: ReaderFont) => void;
+  setShowTranslations: (showTranslations: boolean) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -113,6 +139,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           progress: parsed.progress ?? {},
           srs: parsed.srs ?? {},
           flashDirection: parsed.flashDirection === 'en-target' ? 'en-target' : 'target-en',
+          knownLemmas: parsed.knownLemmas ?? {},
+          bookCards: Array.isArray(parsed.bookCards) ? parsed.bookCards : [],
+          bookProgress: parsed.bookProgress ?? {},
+          highlightMode: parsed.highlightMode === 'new' || parsed.highlightMode === 'clean' ? parsed.highlightMode : 'all',
+          readerScript:
+            parsed.readerScript === 'romaji' || parsed.readerScript === 'kana' || parsed.readerScript === 'both' || parsed.readerScript === 'furigana'
+              ? parsed.readerScript
+              : 'furigana',
+          readerFont: parsed.readerFont === 's' || parsed.readerFont === 'l' ? parsed.readerFont : 'm',
+          showTranslations: Boolean(parsed.showTranslations),
         });
       })
       .catch(() => undefined)
@@ -145,11 +181,39 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       markKanaSet: (id) => setState((prev) => ({ ...prev, kanaSets: { ...prev.kanaSets, [id]: true } })),
       setHearts: (hearts) => setState((prev) => ({ ...prev, hearts })),
       gradeCard: (id, grade) =>
+        setState((prev) => {
+          const next = schedule(prev.srs[id] ?? null, grade);
+          const card = prev.bookCards.find((item) => item.id === id);
+          const knownLemmas = { ...prev.knownLemmas };
+          if (card && (grade === 'good' || grade === 'easy') && next.repetitions >= 1) {
+            knownLemmas[lemmaKey(card.lang, card.lemma || card.target)] = true;
+          }
+          return { ...prev, srs: { ...prev.srs, [id]: next }, knownLemmas };
+        }),
+      setFlashDirection: (flashDirection) => setState((prev) => ({ ...prev, flashDirection })),
+      markLemma: (lang, lemma, known) =>
         setState((prev) => ({
           ...prev,
-          srs: { ...prev.srs, [id]: schedule(prev.srs[id] ?? null, grade) },
+          knownLemmas: { ...prev.knownLemmas, [lemmaKey(lang, lemma)]: known },
         })),
-      setFlashDirection: (flashDirection) => setState((prev) => ({ ...prev, flashDirection })),
+      learnLemmas: (lang, lemmas) =>
+        setState((prev) => {
+          const next = { ...prev.knownLemmas };
+          for (const lemma of lemmas) next[lemmaKey(lang, lemma)] = true;
+          return { ...prev, knownLemmas: next };
+        }),
+      addBookCard: (card) =>
+        setState((prev) => {
+          const bookCards = upsertBookCard(prev.bookCards, card);
+          if (bookCards === prev.bookCards) return prev;
+          return { ...prev, bookCards };
+        }),
+      setBookProgress: (bookId, position) =>
+        setState((prev) => ({ ...prev, bookProgress: { ...prev.bookProgress, [bookId]: position } })),
+      setHighlightMode: (highlightMode) => setState((prev) => ({ ...prev, highlightMode })),
+      setReaderScript: (readerScript) => setState((prev) => ({ ...prev, readerScript })),
+      setReaderFont: (readerFont) => setState((prev) => ({ ...prev, readerFont })),
+      setShowTranslations: (showTranslations) => setState((prev) => ({ ...prev, showTranslations })),
       recordLesson: ({ key, accuracy, passed, xpGain }) =>
         setState((prev) => {
           const previous = prev.progress[key];

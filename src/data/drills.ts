@@ -169,8 +169,13 @@ function readStep(item: Phrase, pool: Phrase[], seed: number): Drill {
   };
 }
 
-export function buildDrills(lang: LanguageId, level: number, n: number): { lesson: LessonRecord; steps: Drill[] } | null {
-  const lesson = lessonFor(lang, level, n);
+export function buildDrills(
+  lang: LanguageId,
+  level: number,
+  n: number,
+  lessonOverride?: LessonRecord | null,
+): { lesson: LessonRecord; steps: Drill[] } | null {
+  const lesson = lessonOverride ?? lessonFor(lang, level, n);
   if (!lesson || lesson.kind === 'soon') return null;
   const pool = unique(lesson.items);
   if (pool.length === 0) return null;
