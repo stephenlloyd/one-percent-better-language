@@ -1,6 +1,9 @@
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAccess } from '../../src/billing/AccessProvider';
+import { Chiclet } from '../../src/components/Chiclet';
 import { LANGUAGES, playableLessons, progressKey } from '../../src/data';
 import { SCRIPT_LABEL } from '../../src/components/ScriptToggle';
 import type { MasteryGate, ScriptMode } from '../../src/data/types';
@@ -11,6 +14,8 @@ const GATES: MasteryGate[] = [85, 90, 100];
 
 export default function SettingsScreen() {
   const store = useStore();
+  const access = useAccess();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const completed = LANGUAGES.reduce((sum, lang) => {
     return (
@@ -27,6 +32,35 @@ export default function SettingsScreen() {
         <Text style={styles.headerTitle}>Settings</Text>
       </View>
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+        <View style={styles.progressCard} testID="access-card">
+          <Text style={styles.toggleTitle}>Access</Text>
+          {access.lifetime ? (
+            <Text style={styles.lifetime} testID="lifetime-badge">Lifetime Member ✓</Text>
+          ) : (
+            <>
+              <Text style={styles.trialPill} testID="trial-status">{access.statusLabel}</Text>
+              <Text style={styles.help}>Every language, lesson, book, and flashcard stays open during your free month.</Text>
+              <Chiclet
+                testID="settings-unlock"
+                label={`Unlock Forever — ${access.priceString}`}
+                tone="gold"
+                disabled={access.busy}
+                onPress={() => router.push('/unlock')}
+              />
+              <Chiclet
+                testID="settings-restore"
+                label="Restore Purchase"
+                tone="white"
+                disabled={access.busy}
+                onPress={() => {
+                  access.restore().catch(() => undefined);
+                }}
+              />
+              {access.feedback ? <Text style={styles.help} testID="settings-access-feedback">{access.feedback}</Text> : null}
+            </>
+          )}
+        </View>
+
         <View style={styles.progressCard} testID="progress-card">
           <Text style={styles.toggleTitle}>Your progress</Text>
           <Text style={styles.help} testID="settings-xp">XP {store.xp}</Text>
@@ -243,4 +277,17 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   toggleTitle: { fontFamily: 'Nunito_800ExtraBold', fontSize: 16, color: colors.ink, marginBottom: 4 },
+  trialPill: {
+    alignSelf: 'flex-start',
+    fontFamily: 'Nunito_800ExtraBold',
+    fontSize: 14,
+    color: colors.greenShadow,
+    backgroundColor: '#EAF9D8',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginBottom: 8,
+    overflow: 'hidden',
+  },
+  lifetime: { fontFamily: 'Nunito_800ExtraBold', fontSize: 18, color: colors.greenShadow, marginBottom: 4 },
 });

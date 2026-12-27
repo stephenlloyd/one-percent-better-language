@@ -2,6 +2,7 @@ import { Tabs, useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { TrialBanner } from '../../src/components/TrialBanner';
 import { colors } from '../../src/theme';
 
 function TabBar({ state, descriptors }: any) {
@@ -43,13 +44,16 @@ function TabBar({ state, descriptors }: any) {
 
 export default function TabsLayout() {
   return (
-    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
-      <Tabs.Screen name="index" options={{ title: 'Learn' }} />
-      <Tabs.Screen name="cards" options={{ title: 'Cards' }} />
-      <Tabs.Screen name="books" options={{ title: 'Books' }} />
-      <Tabs.Screen name="sounds" options={{ title: 'Sounds' }} />
-      <Tabs.Screen name="settings" options={{ title: 'Settings' }} />
-    </Tabs>
+    <View style={{ flex: 1 }}>
+      <TrialBanner />
+      <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
+        <Tabs.Screen name="index" options={{ title: 'Learn' }} />
+        <Tabs.Screen name="cards" options={{ title: 'Cards' }} />
+        <Tabs.Screen name="books" options={{ title: 'Books' }} />
+        <Tabs.Screen name="sounds" options={{ title: 'Sounds' }} />
+        <Tabs.Screen name="settings" options={{ title: 'Settings' }} />
+      </Tabs>
+    </View>
   );
 }
 

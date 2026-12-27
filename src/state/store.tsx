@@ -44,6 +44,9 @@ export type AppState = {
   readerScript: ReaderScript;
   readerFont: ReaderFont;
   showTranslations: boolean;
+  trialStartedAt: string | null;
+  bestStreak: number;
+  lifetimeUnlocked: boolean;
 };
 
 function weekIdFor(date = new Date()): string {
@@ -85,6 +88,9 @@ const DEFAULTS: AppState = {
   readerScript: 'furigana',
   readerFont: 'm',
   showTranslations: false,
+  trialStartedAt: null,
+  bestStreak: 0,
+  lifetimeUnlocked: false,
 };
 
 type Store = AppState & {
@@ -110,6 +116,8 @@ type Store = AppState & {
   setReaderScript: (readerScript: ReaderScript) => void;
   setReaderFont: (readerFont: ReaderFont) => void;
   setShowTranslations: (showTranslations: boolean) => void;
+  startTrial: (trialStartedAt: string) => void;
+  setLifetimeUnlocked: (lifetimeUnlocked: boolean) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -149,6 +157,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
               : 'furigana',
           readerFont: parsed.readerFont === 's' || parsed.readerFont === 'l' ? parsed.readerFont : 'm',
           showTranslations: Boolean(parsed.showTranslations),
+          trialStartedAt: typeof parsed.trialStartedAt === 'string' ? parsed.trialStartedAt : null,
+          bestStreak: Math.max(parsed.bestStreak ?? 0, parsed.streak ?? 0),
+          lifetimeUnlocked: Boolean(parsed.lifetimeUnlocked),
         });
       })
       .catch(() => undefined)
@@ -214,6 +225,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setReaderScript: (readerScript) => setState((prev) => ({ ...prev, readerScript })),
       setReaderFont: (readerFont) => setState((prev) => ({ ...prev, readerFont })),
       setShowTranslations: (showTranslations) => setState((prev) => ({ ...prev, showTranslations })),
+      startTrial: (trialStartedAt) =>
+        setState((prev) => {
+          const next = Date.parse(trialStartedAt);
+          const current = prev.trialStartedAt ? Date.parse(prev.trialStartedAt) : NaN;
+          if (!Number.isFinite(next)) return prev;
+          if (Number.isFinite(current) && current <= next) return prev;
+          return { ...prev, trialStartedAt: new Date(next).toISOString() };
+        }),
+      setLifetimeUnlocked: (lifetimeUnlocked) => setState((prev) => ({ ...prev, lifetimeUnlocked })),
       recordLesson: ({ key, accuracy, passed, xpGain }) =>
         setState((prev) => {
           const previous = prev.progress[key];
@@ -229,6 +249,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             ...prev,
             xp: prev.xp + xpGain,
             streak,
+            bestStreak: Math.max(prev.bestStreak, streak),
             hearts: 5,
             lastStudyDay: passed ? today : prev.lastStudyDay,
             weekId: currentWeek,
