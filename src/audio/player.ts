@@ -9,7 +9,7 @@ import type { LanguageId, VoiceId } from '../data/types';
 let player: AudioPlayer | null = null;
 let modeReady = false;
 
-const TEXT_INDEX = bundledText as Record<LanguageId, Record<string, string>>;
+const TEXT_INDEX = bundledText as Partial<Record<LanguageId, Record<string, string>>>;
 
 function mark(ok: boolean, detail: Record<string, unknown>) {
   const g = globalThis as typeof globalThis & {
@@ -91,8 +91,8 @@ async function speakFallback(lang: LanguageId, voice: VoiceId, text: string, rat
   const wantFemale = voice === 'female';
   const named = gendered.find((item) => {
     const name = `${item.name} ${item.identifier}`.toLowerCase();
-    const female = /female|woman|raquel|elvira|nanami|denise|samantha|karen/.test(name);
-    const male = /male|man|duarte|alvaro|keita|henri|daniel|thomas/.test(name);
+    const female = /female|woman|raquel|elvira|nanami|denise|alice|elsa|anna|hedda|katja|samantha|karen/.test(name);
+    const male = /male|man|duarte|alvaro|keita|henri|luca|giorgio|markus|stefan|daniel|thomas/.test(name);
     return item.language?.toLowerCase().startsWith(lang.toLowerCase()) && (wantFemale ? female : male);
   });
   const local = gendered.find((item) => item.language?.toLowerCase() === lang.toLowerCase());
@@ -141,8 +141,8 @@ export async function speakUntilDone(
   const wantFemale = voice === 'female';
   const named = voices.find((item) => {
     const name = `${item.name} ${item.identifier}`.toLowerCase();
-    const female = /female|woman|raquel|elvira|nanami|denise|samantha|karen/.test(name);
-    const male = /male|man|duarte|alvaro|keita|henri|daniel|thomas/.test(name);
+    const female = /female|woman|raquel|elvira|nanami|denise|alice|elsa|anna|hedda|katja|samantha|karen/.test(name);
+    const male = /male|man|duarte|alvaro|keita|henri|luca|giorgio|markus|stefan|daniel|thomas/.test(name);
     return item.language?.toLowerCase().startsWith(lang.toLowerCase()) && (wantFemale ? female : male);
   });
   const local = voices.find((item) => item.language?.toLowerCase() === lang.toLowerCase());

@@ -1,16 +1,26 @@
 import curriculumJson from './curriculum.json';
+import curriculumItDeJson from './curriculum-it-de.json';
 import soundsJson from './sounds.json';
+import soundsItDeJson from './sounds-it-de.json';
 import type { LanguageId, LanguageMeta, LessonRecord, Phrase } from './types';
 
 type Curriculum = Record<LanguageId, Record<string, { lessons: LessonRecord[] }>>;
+type SoundPack = {
+  title: string;
+  intro: string;
+  cards: { id: string; symbol: string; title: string; tip: string; example: string; gloss: string }[];
+};
 
-const CURRICULUM = curriculumJson as Curriculum;
+const CURRICULUM = { ...(curriculumJson as unknown as Curriculum), ...(curriculumItDeJson as unknown as Curriculum) };
+const SOUNDS = { ...(soundsJson as Record<string, SoundPack>), ...(soundsItDeJson as Record<string, SoundPack>) };
 
 export const LANGUAGES: LanguageMeta[] = [
   { id: 'pt-PT', label: 'European Portuguese', short: 'Portuguese', badge: 'PT', levels: [1, 2] },
   { id: 'es-ES', label: 'Castilian Spanish', short: 'Spanish', badge: 'ES', levels: [1, 2, 3, 4, 5] },
   { id: 'ja-JP', label: 'Japanese', short: 'Japanese', badge: 'JA', levels: [1, 2, 3, 4, 5] },
   { id: 'fr-FR', label: 'French', short: 'French', badge: 'FR', levels: [1, 2, 3, 4, 5] },
+  { id: 'it-IT', label: 'Italian (Italy)', short: 'Italian', badge: 'IT', levels: [1, 2, 3, 4] },
+  { id: 'de-DE', label: 'German (Germany)', short: 'German', badge: 'DE', levels: [1, 2, 3, 4] },
 ];
 
 export function languageMeta(id: LanguageId): LanguageMeta {
@@ -50,11 +60,7 @@ export function curriculumItemCount(): number {
 }
 
 export function soundsFor(lang: LanguageId) {
-  return (soundsJson as Record<LanguageId, {
-    title: string;
-    intro: string;
-    cards: { id: string; symbol: string; title: string; tip: string; example: string; gloss: string }[];
-  }>)[lang];
+  return SOUNDS[lang];
 }
 
 export function shuffle<T>(items: T[], seed: number): T[] {

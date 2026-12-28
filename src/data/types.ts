@@ -1,4 +1,4 @@
-export type LanguageId = 'pt-PT' | 'es-ES' | 'ja-JP' | 'fr-FR';
+export type LanguageId = 'pt-PT' | 'es-ES' | 'ja-JP' | 'fr-FR' | 'it-IT' | 'de-DE';
 export type VoiceId = 'female' | 'male';
 export type MasteryGate = 85 | 90 | 100;
 export type ScriptMode = 'romaji' | 'both' | 'kana';

@@ -1,6 +1,6 @@
 # 1% Better Language
 
-A Duolingo-style practice app for European Portuguese, Castilian Spanish, Japanese, and French.
+A Duolingo-style practice app for European Portuguese, Castilian Spanish, Japanese, French, Italian, and German.
 
 ## Run
 
@@ -11,7 +11,7 @@ npx expo start --web
 
 ## Curriculum
 
-The app loads 17 verified levels: Portuguese 1–2, and Spanish, Japanese, and French 1–5. Lessons with spoken lines run a full drill. Lessons with reading lines only are marked Reading & Listening. Lessons with no verified lines yet are marked Coming Soon.
+The app loads 25 verified levels: Portuguese 1–2, Spanish, Japanese, and French 1–5, and Italian and German 1–4. Lessons with spoken lines run a full drill. Lessons with reading lines only are marked Reading & Listening. Lessons with no verified lines yet are marked Coming Soon.
 
 Every new learner gets a card-free 30-day full-access month. After that, one lifetime unlock keeps every language, lesson, flashcard, and book open, with no subscription. Settings shows the days left, and the final week adds a quiet reminder.
 

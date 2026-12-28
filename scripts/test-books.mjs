@@ -11,10 +11,13 @@ import { schedule } from '../src/srs/sm2.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
-const manifest = read('src/data/books/books-manifest.json');
-const bridges = read('src/data/books/bridge-lessons.json').lessons;
-const vocab = read('src/data/books/vocab-index.json');
-const curriculum = read('src/data/curriculum.json');
+const manifest = {
+  books: [...read('src/data/books/books-manifest.json').books, ...read('src/data/books/books-manifest-it-de.json').books],
+};
+const bridges = [...read('src/data/books/bridge-lessons.json').lessons, ...read('src/data/books/bridge-lessons-it-de.json').lessons];
+const vocab = { ...read('src/data/books/vocab-index.json'), ...read('src/data/books/vocab-index-it-de.json') };
+const curriculum = { ...read('src/data/curriculum.json'), ...read('src/data/curriculum-it-de.json') };
+const sounds = { ...read('src/data/sounds.json'), ...read('src/data/sounds-it-de.json') };
 
 function loadBook(id) {
   return read(`src/data/books/books/${id}.json`);
@@ -29,7 +32,8 @@ function completedCurriculum(lang) {
 }
 
 test('bridge lessons match the lesson record shape', () => {
-  assert.equal(bridges.length, 27);
+  assert.equal(bridges.length, 46);
+  assert.equal(manifest.books.length, 10);
   for (const lesson of bridges) {
     assert.ok(lesson.id && lesson.bookId && lesson.language);
     assert.equal(lesson.kind, 'full');
@@ -128,7 +132,7 @@ test('Japanese reader renders all four script modes', () => {
 });
 
 test('existing lesson and flashcard decks still build', () => {
-  for (const lang of ['pt-PT', 'es-ES', 'ja-JP', 'fr-FR']) {
+  for (const lang of ['pt-PT', 'es-ES', 'ja-JP', 'fr-FR', 'it-IT', 'de-DE']) {
     const lesson = curriculum[lang]['1'].lessons.find((item) => item.n === 1);
     const cards = cardsFromLesson(lang, 1, lesson);
     assert.ok(cards.length > 0, `${lang} lesson 1 deck is empty`);
@@ -136,4 +140,30 @@ test('existing lesson and flashcard decks still build', () => {
   const good = schedule(null, 'good', new Date('2026-12-26T12:00:00.000Z'));
   assert.equal(good.interval, 1);
   assert.ok(fullCurriculumKnown(vocab['fr-FR']).size > 100);
+});
+
+test('Italian and German curriculum, sounds, and books load cleanly', () => {
+  for (const lang of ['it-IT', 'de-DE']) {
+    assert.deepEqual(Object.keys(curriculum[lang]), ['1', '2', '3', '4']);
+    for (const level of ['1', '2', '3', '4']) {
+      const lessons = curriculum[lang][level].lessons;
+      assert.equal(lessons.length, 10, `${lang} level ${level} lesson count`);
+      assert.equal(lessons[0].n, 1);
+      assert.ok(lessons[0].items.length > 0, `${lang} level ${level} lesson 1 is empty`);
+    }
+    assert.ok(sounds[lang].cards.length >= 8, `${lang} sounds guide is incomplete`);
+    assert.ok(vocab[lang].lemmas && Object.keys(vocab[lang].lemmas).length > 100);
+    const books = manifest.books.filter((book) => book.language === lang);
+    assert.equal(books.length, 2, `${lang} should ship two books`);
+    for (const book of books) {
+      const file = loadBook(book.id);
+      assert.equal(file.language, lang);
+      assert.ok(file.chapters.length > 0, `${book.id} has no chapters`);
+      assert.ok(book.postBridgeCoveragePct >= 80, `${book.id} manifest coverage ${book.postBridgeCoveragePct}`);
+    }
+  }
+  assert.equal(curriculum['it-IT']['1'].lessons[0].items[0].target, 'Buongiorno');
+  assert.equal(curriculum['de-DE']['1'].lessons[0].items[0].target, 'Guten Morgen');
+  assert.ok(sounds['it-IT'].cards.some((card) => card.symbol === 'gli'));
+  assert.ok(sounds['de-DE'].cards.some((card) => card.symbol === 'ß'));
 });

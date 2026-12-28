@@ -7,14 +7,19 @@ import { cardsFromLesson, DUE_CAP, dueQueue, lessonKey, studiedLessonKeys } from
 import { isDue, schedule } from '../src/srs/sm2.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'src/data/curriculum.json'), 'utf8'));
+const curriculum = {
+  ...JSON.parse(fs.readFileSync(path.join(root, 'src/data/curriculum.json'), 'utf8')),
+  ...JSON.parse(fs.readFileSync(path.join(root, 'src/data/curriculum-it-de.json'), 'utf8')),
+};
 
-const LANGS = ['pt-PT', 'es-ES', 'ja-JP', 'fr-FR'];
+const LANGS = ['pt-PT', 'es-ES', 'ja-JP', 'fr-FR', 'it-IT', 'de-DE'];
 const LEVELS = {
   'pt-PT': [1, 2],
   'es-ES': [1, 2, 3, 4, 5],
   'ja-JP': [1, 2, 3, 4, 5],
   'fr-FR': [1, 2, 3, 4, 5],
+  'it-IT': [1, 2, 3, 4],
+  'de-DE': [1, 2, 3, 4],
 };
 const KANJI = /[\u4E00-\u9FFF]/;
 
@@ -61,7 +66,7 @@ test('SM-2 schedules Again, Hard, Good, and Easy', () => {
   assert.equal(state.ease, 1.3);
 });
 
-test('deck generation uses verified curriculum for all four languages', () => {
+test('deck generation uses verified curriculum for all six languages', () => {
   for (const lang of LANGS) {
     const rows = lessonsOf(lang);
     const lesson1 = rows.find((row) => row.level === 1 && row.lesson.n === 1);

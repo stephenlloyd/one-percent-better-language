@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "it-un-cavallo-nella-luna",
+      "language": "it-IT",
+      "title": "Un cavallo nella luna",
+      "englishTitle": "A Horse in the Moon",
+      "author": "Luigi Pirandello",
+      "authorDeathYear": 1936,
+      "yearPublished": 1918,
+      "source": "Project Gutenberg (#56775, Un cavallo nella luna: Novelle)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 7,
+      "wordCount": 2034,
+      "chapterCount": 1,
+      "baselineCoveragePct": 66.86,
+      "postBridgeCoveragePct": 81.96,
+      "bridgeLessonIds": [
+        "bridge-it-un-cavallo-nella-luna-1",
+        "bridge-it-un-cavallo-nella-luna-2",
+        "bridge-it-un-cavallo-nella-luna-3",
+        "bridge-it-un-cavallo-nella-luna-4",
+        "bridge-it-un-cavallo-nella-luna-5",
+        "bridge-it-un-cavallo-nella-luna-6"
+      ],
+      "coverAccentColor": "#2E6F40",
+      "summary": "On a radiant Sicilian moonlit night, a newlywed bride discovers an unforgettable contrast between romantic illusion and earthly reality in Pirandello's crisp, lyrical short story."
+    },
+    {
+      "id": "it-donna-mimma",
+      "language": "it-IT",
+      "title": "Donna Mimma",
+      "englishTitle": "Donna Mimma",
+      "author": "Luigi Pirandello",
+      "authorDeathYear": 1936,
+      "yearPublished": 1918,
+      "source": "Project Gutenberg (#56775, Un cavallo nella luna: Novelle)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 30,
+      "wordCount": 8376,
+      "chapterCount": 3,
+      "baselineCoveragePct": 72.91,
+      "postBridgeCoveragePct": 82.13,
+      "bridgeLessonIds": [
+        "bridge-it-donna-mimma-1",
+        "bridge-it-donna-mimma-2",
+        "bridge-it-donna-mimma-3",
+        "bridge-it-donna-mimma-4"
+      ],
+      "coverAccentColor": "#9B3D26",
+      "summary": "When a young certified midwife arrives from the mainland, a beloved Sicilian village midwife refuses to give up her calling—and heads to university in Palermo in Pirandello's warm, witty novella."
+    },
+    {
+      "id": "de-vier-maerchen",
+      "language": "de-DE",
+      "title": "Vier Deutsche Märchen",
+      "englishTitle": "Four Classic German Fairy Tales",
+      "author": "Ludwig Bechstein",
+      "authorDeathYear": 1860,
+      "yearPublished": 1845,
+      "source": "Project Gutenberg (#63465, Deutsches Märchenbuch)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 26,
+      "wordCount": 7276,
+      "chapterCount": 4,
+      "baselineCoveragePct": 74.24,
+      "postBridgeCoveragePct": 82.06,
+      "bridgeLessonIds": [
+        "bridge-de-vier-maerchen-1",
+        "bridge-de-vier-maerchen-2",
+        "bridge-de-vier-maerchen-3",
+        "bridge-de-vier-maerchen-4"
+      ],
+      "coverAccentColor": "#2C5E4F",
+      "summary": "Four beloved German folk tales—Hänsel und Gretel, Das Rotkäppchen, Schneeweißchen, and Das Dornröschen—in clear, vivid 19th-century German storytelling by Ludwig Bechstein."
+    },
+    {
+      "id": "de-die-verwandlung",
+      "language": "de-DE",
+      "title": "Die Verwandlung",
+      "englishTitle": "The Metamorphosis",
+      "author": "Franz Kafka",
+      "authorDeathYear": 1924,
+      "yearPublished": 1915,
+      "source": "Project Gutenberg (#22367, original German novella)",
+      "licenseNote": "Public Domain (UK/EU & US)",
+      "estimatedPages": 70,
+      "wordCount": 19148,
+      "chapterCount": 3,
+      "baselineCoveragePct": 74.83,
+      "postBridgeCoveragePct": 82.01,
+      "bridgeLessonIds": [
+        "bridge-de-die-verwandlung-1",
+        "bridge-de-die-verwandlung-2",
+        "bridge-de-die-verwandlung-3",
+        "bridge-de-die-verwandlung-4",
+        "bridge-de-die-verwandlung-5"
+      ],
+      "coverAccentColor": "#4A3F55",
+      "summary": "Travelling salesman Gregor Samsa wakes one morning to find himself transformed into a monstrous insect in Franz Kafka's unforgettable, crystal-clear German masterpiece."
+    }
+  ]
+}

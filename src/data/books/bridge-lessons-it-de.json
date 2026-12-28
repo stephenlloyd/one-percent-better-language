@@ -1,0 +1,3504 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "bridge-it-un-cavallo-nella-luna-1",
+      "bookId": "it-un-cavallo-nella-luna",
+      "language": "it-IT",
+      "n": 1,
+      "kind": "full",
+      "focus": "Un cavallo nella luna · Prep 1/6 (16 key words)",
+      "lemmas": [
+        "là",
+        "lui",
+        "su",
+        "sposo",
+        "qua",
+        "oh",
+        "dio",
+        "quasi",
+        "stoppia",
+        "egli",
+        "core vi",
+        "sedere",
+        "colonnello",
+        "ella",
+        "gridare",
+        "morire"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i1",
+          "target": "là",
+          "en": "there",
+          "lemma": "là",
+          "pos": "ADV",
+          "bookFreq": 17
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i2",
+          "target": "lui",
+          "en": "he",
+          "lemma": "lui",
+          "pos": "PRON",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i3",
+          "target": "su",
+          "en": "on / upon",
+          "lemma": "su",
+          "pos": "ADP",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i4",
+          "target": "sposo",
+          "en": "married",
+          "lemma": "sposo",
+          "pos": "NOUN",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i5",
+          "target": "qua",
+          "en": "here",
+          "lemma": "qua",
+          "pos": "ADV",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i6",
+          "target": "oh",
+          "en": "Oh!",
+          "lemma": "oh",
+          "pos": "INTJ",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i7",
+          "target": "dio",
+          "en": "God",
+          "lemma": "dio",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i8",
+          "target": "quasi",
+          "en": "almost almost",
+          "lemma": "quasi",
+          "pos": "ADV",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i9",
+          "target": "stoppia",
+          "en": "Stop",
+          "lemma": "stoppia",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i10",
+          "target": "egli",
+          "en": "he",
+          "lemma": "egli",
+          "pos": "PRON",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i11",
+          "target": "core vi",
+          "en": "you will come",
+          "lemma": "core vi",
+          "pos": "VERB",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i12",
+          "target": "sedere",
+          "en": "Sit down",
+          "lemma": "sedere",
+          "pos": "VERB",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i13",
+          "target": "colonnello",
+          "en": "Colonel",
+          "lemma": "colonnello",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i14",
+          "target": "ella",
+          "en": "she",
+          "lemma": "ella",
+          "pos": "PRON",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i15",
+          "target": "gridare",
+          "en": "screaming",
+          "lemma": "gridare",
+          "pos": "VERB",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-i16",
+          "target": "morire",
+          "en": "die",
+          "lemma": "morire",
+          "pos": "VERB",
+          "bookFreq": 5
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-r1",
+          "target": "Addio, Ida, — rise di là la madre dello sposo;",
+          "en": "Goodbye, Ida, — there resides the mother of the groom;"
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-r2",
+          "target": "Era necessario, in considerazione dello stato di lui, dello sposo.",
+          "en": "It was necessary, in view of the status of him, of the groom."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-r3",
+          "target": "Gli posò lievemente le mani su le tempie e gli soffiò sugli occhi.",
+          "en": "He lightly put his hands on his temples and breathed on his eyes."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-1-r4",
+          "target": "E tuttavia fu stabilito che i due sposi vi passassero almeno i primi giorni della luna di miele.",
+          "en": "And yet it was established that the two spouses spent at least the first days of the honeymoon."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-un-cavallo-nella-luna-2",
+      "bookId": "it-un-cavallo-nella-luna",
+      "language": "it-IT",
+      "n": 2,
+      "kind": "full",
+      "focus": "Un cavallo nella luna · Prep 2/6 (17 key words)",
+      "lemmas": [
+        "bestia",
+        "qualche",
+        "convitato",
+        "davanti",
+        "vivo",
+        "casale",
+        "villa",
+        "esso",
+        "grasso",
+        "parere",
+        "certo",
+        "perchè",
+        "tratto",
+        "stradone",
+        "ida",
+        "io",
+        "trascinare"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i1",
+          "target": "bestia",
+          "en": "beast",
+          "lemma": "bestia",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i2",
+          "target": "qualche",
+          "en": "Some of them",
+          "lemma": "qualche",
+          "pos": "DET",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i3",
+          "target": "convitato",
+          "en": "convitated",
+          "lemma": "convitato",
+          "pos": "NOUN",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i4",
+          "target": "davanti",
+          "en": "front front",
+          "lemma": "davanti",
+          "pos": "ADV",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i5",
+          "target": "vivo",
+          "en": "I live",
+          "lemma": "vivo",
+          "pos": "ADJ",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i6",
+          "target": "casale",
+          "en": "Household",
+          "lemma": "casale",
+          "pos": "NOUN",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i7",
+          "target": "villa",
+          "en": "villa villa",
+          "lemma": "villa",
+          "pos": "NOUN",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i8",
+          "target": "esso",
+          "en": "they",
+          "lemma": "esso",
+          "pos": "PRON",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i9",
+          "target": "grasso",
+          "en": "fat fat fat",
+          "lemma": "grasso",
+          "pos": "NOUN",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i10",
+          "target": "parere",
+          "en": "Opinion",
+          "lemma": "parere",
+          "pos": "VERB",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i11",
+          "target": "certo",
+          "en": "Of course",
+          "lemma": "certo",
+          "pos": "DET",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i12",
+          "target": "perchè",
+          "en": "because",
+          "lemma": "perchè",
+          "pos": "ADV",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i13",
+          "target": "tratto",
+          "en": "tract",
+          "lemma": "tratto",
+          "pos": "NOUN",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i14",
+          "target": "stradone",
+          "en": "stradone",
+          "lemma": "stradone",
+          "pos": "NOUN",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i15",
+          "target": "ida",
+          "en": "I'm sorry",
+          "lemma": "ida",
+          "pos": "NOUN",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i16",
+          "target": "io",
+          "en": "I",
+          "lemma": "io",
+          "pos": "PRON",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-i17",
+          "target": "trascinare",
+          "en": "drag",
+          "lemma": "trascinare",
+          "pos": "VERB",
+          "bookFreq": 3
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-r1",
+          "target": "Scusami, — diss'egli, alterandosi, — tu senti tanta pietà per una bestia....",
+          "en": "I'm sorry, — say, altering, — you feel so much pity for a beast...."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-r2",
+          "target": "Si udivano da lontano i sonaglioli di qualche carro che passava laggiù per lo stradone.",
+          "en": "They heard from afar the rattles of some wagons that passed over there for the stradone."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-r3",
+          "target": "Lo sbigottimento per l'aspetto e il contegno dello sposo cresceva nei convitati, quanto più essi avvertivano il contrasto con l'aria della giovanissima sposa.",
+          "en": "The dismay for the appearance and the count of the groom grew up in the invited, as more they felt the contrast with the air of the young bride."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-2-r4",
+          "target": "Le si era levato davanti uno stormo di corvi, gracchiando.",
+          "en": "She had stood up in front of a flock of crows, grabbing."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-un-cavallo-nella-luna-3",
+      "bookId": "it-un-cavallo-nella-luna",
+      "language": "it-IT",
+      "n": 3,
+      "kind": "full",
+      "focus": "Un cavallo nella luna · Prep 3/6 (17 key words)",
+      "lemmas": [
+        "laggiù",
+        "olivo",
+        "sbigottimento",
+        "aspetto",
+        "contegno",
+        "volto",
+        "lustro",
+        "pazzo",
+        "tentare",
+        "nozza",
+        "figliuola",
+        "scottano",
+        "indietro",
+        "seguire lo",
+        "chinare",
+        "capo",
+        "li"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i1",
+          "target": "laggiù",
+          "en": "Down there",
+          "lemma": "laggiù",
+          "pos": "ADV",
+          "bookFreq": 3
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i2",
+          "target": "olivo",
+          "en": "olive oil",
+          "lemma": "olivo",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i3",
+          "target": "sbigottimento",
+          "en": "Sliding",
+          "lemma": "sbigottimento",
+          "pos": "ADJ",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i4",
+          "target": "aspetto",
+          "en": "appearance",
+          "lemma": "aspetto",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i5",
+          "target": "contegno",
+          "en": "Count",
+          "lemma": "contegno",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i6",
+          "target": "volto",
+          "en": "face face",
+          "lemma": "volto",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i7",
+          "target": "lustro",
+          "en": "lust",
+          "lemma": "lustro",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i8",
+          "target": "pazzo",
+          "en": "Crazy fool",
+          "lemma": "pazzo",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i9",
+          "target": "tentare",
+          "en": "Try to try",
+          "lemma": "tentare",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i10",
+          "target": "nozza",
+          "en": "No",
+          "lemma": "nozza",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i11",
+          "target": "figliuola",
+          "en": "daughter!",
+          "lemma": "figliuola",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i12",
+          "target": "scottano",
+          "en": "snooze",
+          "lemma": "scottano",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i13",
+          "target": "indietro",
+          "en": "Back",
+          "lemma": "indietro",
+          "pos": "ADV",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i14",
+          "target": "seguire lo",
+          "en": "follow the",
+          "lemma": "seguire lo",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i15",
+          "target": "chinare",
+          "en": "bowing",
+          "lemma": "chinare",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i16",
+          "target": "capo",
+          "en": "Chief",
+          "lemma": "capo",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-i17",
+          "target": "li",
+          "en": "them (m.)",
+          "lemma": "li",
+          "pos": "PRON",
+          "bookFreq": 2
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-r1",
+          "target": "Laggiù laggiù, quasi all'altra riva lontana di quel vasto mare giallo, si scorgevano i tetti d'un casale tra alte pioppe nere.",
+          "en": "Over there, almost on the other side of that vast yellow sea, the roofs of a farmhouse were seen among high black pioppes."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-r2",
+          "target": "Lo sbigottimento per l'aspetto e il contegno dello sposo cresceva nei convitati, quanto più essi avvertivano il contrasto con l'aria della giovanissima sposa.",
+          "en": "The dismay for the appearance and the count of the groom grew up in the invited, as more they felt the contrast with the air of the young bride."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-r3",
+          "target": "— riprese ella, col volto tutto strizzato dalla compassione e dal ribrezzo.",
+          "en": "— she shoots, with her face all squeezed by compassion and rebreach."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-3-r4",
+          "target": "via da quel cavallo, via da sotto quella luna pazza, via da sotto quei corvi che gracchiavano nel cielo....",
+          "en": "away from that horse, away from under that crazy moon, away from under those crows that were grabbing in the sky...."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-un-cavallo-nella-luna-4",
+      "bookId": "it-un-cavallo-nella-luna",
+      "language": "it-IT",
+      "n": 4,
+      "kind": "full",
+      "focus": "Un cavallo nella luna · Prep 4/6 (16 key words)",
+      "lemmas": [
+        "ridere",
+        "alito",
+        "collinetto",
+        "ove",
+        "denso",
+        "tepore",
+        "fragranza",
+        "irto",
+        "sonare",
+        "fuggire",
+        "stendere",
+        "pianura",
+        "giallo",
+        "tire",
+        "sorgere",
+        "orrore"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i1",
+          "target": "ridere",
+          "en": "laugh",
+          "lemma": "ridere",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i2",
+          "target": "alito",
+          "en": "Alcohol",
+          "lemma": "alito",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i3",
+          "target": "collinetto",
+          "en": "hillside",
+          "lemma": "collinetto",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i4",
+          "target": "ove",
+          "en": "where",
+          "lemma": "ove",
+          "pos": "SCONJ",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i5",
+          "target": "denso",
+          "en": "dense",
+          "lemma": "denso",
+          "pos": "ADJ",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i6",
+          "target": "tepore",
+          "en": "therapist",
+          "lemma": "tepore",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i7",
+          "target": "fragranza",
+          "en": "fragrance",
+          "lemma": "fragranza",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i8",
+          "target": "irto",
+          "en": "Irregular",
+          "lemma": "irto",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i9",
+          "target": "sonare",
+          "en": "sleeping",
+          "lemma": "sonare",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i10",
+          "target": "fuggire",
+          "en": "Escape",
+          "lemma": "fuggire",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i11",
+          "target": "stendere",
+          "en": "lie down",
+          "lemma": "stendere",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i12",
+          "target": "pianura",
+          "en": "plain",
+          "lemma": "pianura",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i13",
+          "target": "giallo",
+          "en": "yellow",
+          "lemma": "giallo",
+          "pos": "ADJ",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i14",
+          "target": "tire",
+          "en": "tirò",
+          "lemma": "tire",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i15",
+          "target": "sorgere",
+          "en": "arise",
+          "lemma": "sorgere",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-i16",
+          "target": "orrore",
+          "en": "horror",
+          "lemma": "orrore",
+          "pos": "NOUN",
+          "bookFreq": 2
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-r1",
+          "target": "Non la finisco più, bada, se mi metto a ridere!... Aspetta, ti sveglio....",
+          "en": "I don't end it anymore, look, if I laugh!... Wait, I wake you up...."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-r2",
+          "target": "Al tocco di quelle dita, all'alito di quelle labbra, egli si sentì vacillare, fu per cadere in ginocchio;",
+          "en": "To the touch of those fingers, to the breath of those lips, he felt vacillating, it was to fall on his knees;"
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-r3",
+          "target": "aprì le mani, ove teneva alcune fave secche portate da quel casale per darle a mangiare al cavallo....",
+          "en": "He opened his hands, where he kept some dry beans brought from that house to feed them to the horse...."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-4-r4",
+          "target": "Quell'alito denso, quei grassi tepori, queste fragranze pungenti, li avvertiva lui solo.",
+          "en": "That dense breath, those fats, these pungent fragrances, he warned them only."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-un-cavallo-nella-luna-5",
+      "bookId": "it-un-cavallo-nella-luna",
+      "language": "it-IT",
+      "n": 5,
+      "kind": "full",
+      "focus": "Un cavallo nella luna · Prep 5/6 (17 key words)",
+      "lemmas": [
+        "fame",
+        "sete",
+        "ribrezzo",
+        "povero",
+        "ruota",
+        "ultimo",
+        "collo",
+        "sangue",
+        "dente",
+        "tremore",
+        "bujo",
+        "mondo",
+        "disco",
+        "rame",
+        "attendere",
+        "gracchiare",
+        "rantolare"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i1",
+          "target": "fame",
+          "en": "hunger",
+          "lemma": "fame",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i2",
+          "target": "sete",
+          "en": "thirsty",
+          "lemma": "sete",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i3",
+          "target": "ribrezzo",
+          "en": "Ribred",
+          "lemma": "ribrezzo",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i4",
+          "target": "povero",
+          "en": "poor poor",
+          "lemma": "povero",
+          "pos": "ADJ",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i5",
+          "target": "ruota",
+          "en": "wheel wheel",
+          "lemma": "ruota",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i6",
+          "target": "ultimo",
+          "en": "Last last",
+          "lemma": "ultimo",
+          "pos": "ADJ",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i7",
+          "target": "collo",
+          "en": "neck neck neck",
+          "lemma": "collo",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i8",
+          "target": "sangue",
+          "en": "blood",
+          "lemma": "sangue",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i9",
+          "target": "dente",
+          "en": "dente",
+          "lemma": "dente",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i10",
+          "target": "tremore",
+          "en": "tremble",
+          "lemma": "tremore",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i11",
+          "target": "bujo",
+          "en": "Bujo",
+          "lemma": "bujo",
+          "pos": "ADV",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i12",
+          "target": "mondo",
+          "en": "world",
+          "lemma": "mondo",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i13",
+          "target": "disco",
+          "en": "disk drive",
+          "lemma": "disco",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i14",
+          "target": "rame",
+          "en": "Copper",
+          "lemma": "rame",
+          "pos": "NOUN",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i15",
+          "target": "attendere",
+          "en": "Waiting",
+          "lemma": "attendere",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i16",
+          "target": "gracchiare",
+          "en": "knives",
+          "lemma": "gracchiare",
+          "pos": "VERB",
+          "bookFreq": 2
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-i17",
+          "target": "rantolare",
+          "en": "strategizing",
+          "lemma": "rantolare",
+          "pos": "VERB",
+          "bookFreq": 2
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-r1",
+          "target": "Che muoja qui, di fame, di sete?",
+          "en": "What are you starving here, thirsty?"
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-r2",
+          "target": "che stai morendo forse di fame e di sete, tu, buttato in mezzo alle stoppie?",
+          "en": "that you are dying of hunger and thirst, you, thrown in the midst of the stubbles?"
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-r3",
+          "target": "— riprese ella, col volto tutto strizzato dalla compassione e dal ribrezzo.",
+          "en": "— she shoots, with her face all squeezed by compassion and rebreach."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-5-r4",
+          "target": "che avrebbe atteso sempre, forse, così nero stagliato su quel disco di rame, mentre i corvi, facendo la ruota, gracchiavano alti nel cielo.",
+          "en": "that would have always waited, perhaps, so black cut on that copper disc, while the crows, making the wheel, they knelt highs in the sky."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-un-cavallo-nella-luna-6",
+      "bookId": "it-un-cavallo-nella-luna",
+      "language": "it-IT",
+      "n": 6,
+      "kind": "full",
+      "focus": "Un cavallo nella luna · Prep 6/6 (17 key words)",
+      "lemmas": [
+        "settembre",
+        "altipiano",
+        "arido",
+        "argilla",
+        "strapiombante",
+        "franoso",
+        "africano",
+        "riarsa",
+        "rabbia",
+        "estivo",
+        "triste",
+        "irta",
+        "annerito",
+        "stabilire",
+        "passassero",
+        "miele",
+        "necessario"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i1",
+          "target": "settembre",
+          "en": "September",
+          "lemma": "settembre",
+          "pos": "NOUN",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i2",
+          "target": "altipiano",
+          "en": "plateau",
+          "lemma": "altipiano",
+          "pos": "NOUN",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i3",
+          "target": "arido",
+          "en": "arido",
+          "lemma": "arido",
+          "pos": "ADJ",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i4",
+          "target": "argilla",
+          "en": "clay",
+          "lemma": "argilla",
+          "pos": "NOUN",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i5",
+          "target": "strapiombante",
+          "en": "overhanging",
+          "lemma": "strapiombante",
+          "pos": "ADV",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i6",
+          "target": "franoso",
+          "en": "phony",
+          "lemma": "franoso",
+          "pos": "ADJ",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i7",
+          "target": "africano",
+          "en": "African",
+          "lemma": "africano",
+          "pos": "ADJ",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i8",
+          "target": "riarsa",
+          "en": "Rearse",
+          "lemma": "riarsa",
+          "pos": "VERB",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i9",
+          "target": "rabbia",
+          "en": "anger",
+          "lemma": "rabbia",
+          "pos": "NOUN",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i10",
+          "target": "estivo",
+          "en": "summer summer",
+          "lemma": "estivo",
+          "pos": "NOUN",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i11",
+          "target": "triste",
+          "en": "sadly",
+          "lemma": "triste",
+          "pos": "ADJ",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i12",
+          "target": "irta",
+          "en": "irta",
+          "lemma": "irta",
+          "pos": "NOUN",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i13",
+          "target": "annerito",
+          "en": "blackened",
+          "lemma": "annerito",
+          "pos": "ADJ",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i14",
+          "target": "stabilire",
+          "en": "to establish a",
+          "lemma": "stabilire",
+          "pos": "VERB",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i15",
+          "target": "passassero",
+          "en": "I'll pass",
+          "lemma": "passassero",
+          "pos": "VERB",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i16",
+          "target": "miele",
+          "en": "honey honey",
+          "lemma": "miele",
+          "pos": "NOUN",
+          "bookFreq": 1
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-i17",
+          "target": "necessario",
+          "en": "necessary",
+          "lemma": "necessario",
+          "pos": "ADJ",
+          "bookFreq": 1
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-r1",
+          "target": "E tuttavia fu stabilito che i due sposi vi passassero almeno i primi giorni della luna di miele.",
+          "en": "And yet it was established that the two spouses spent at least the first days of the honeymoon."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-r2",
+          "target": "Era necessario, in considerazione dello stato di lui, dello sposo.",
+          "en": "It was necessary, in view of the status of him, of the groom."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-r3",
+          "target": "Di settembre, su quell'altipiano d'aride argille strapiombante franoso sul mare africano, la campagna, già riarsa dalle rabbie dei lunghi soli estivi, era triste, tutta irta di stoppie annerite.",
+          "en": "In September, on that plateau of arid overflowing franous clays on the African sea, the countryside, already re-arse by the rabbis of the long summer suns, was sad, all full of blacked stumps."
+        },
+        {
+          "id": "bridge-it-un-cavallo-nella-luna-6-r4",
+          "target": "Era la figlia unica del colonnello del reggimento venuto da un anno in Sicilia.",
+          "en": "He was the only daughter of the colonel of the regiment who had been in Sicily for a year."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-donna-mimma-1",
+      "bookId": "it-donna-mimma",
+      "language": "it-IT",
+      "n": 1,
+      "kind": "full",
+      "focus": "Donna Mimma · Prep 1/4 (17 key words)",
+      "lemmas": [
+        "loro",
+        "qua",
+        "io",
+        "su",
+        "lettiga",
+        "diploma",
+        "cui",
+        "dio",
+        "professore",
+        "fazzoletto",
+        "bimbo",
+        "ne",
+        "comperare",
+        "capo",
+        "cappello",
+        "li",
+        "scialla"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-donna-mimma-1-i1",
+          "target": "loro",
+          "en": "they / them",
+          "lemma": "loro",
+          "pos": "PRON",
+          "bookFreq": 35
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i2",
+          "target": "qua",
+          "en": "here",
+          "lemma": "qua",
+          "pos": "ADV",
+          "bookFreq": 31
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i3",
+          "target": "io",
+          "en": "I",
+          "lemma": "io",
+          "pos": "PRON",
+          "bookFreq": 23
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i4",
+          "target": "su",
+          "en": "on / upon",
+          "lemma": "su",
+          "pos": "ADP",
+          "bookFreq": 22
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i5",
+          "target": "lettiga",
+          "en": "cot",
+          "lemma": "lettiga",
+          "pos": "NOUN",
+          "bookFreq": 20
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i6",
+          "target": "diploma",
+          "en": "diplomas",
+          "lemma": "diploma",
+          "pos": "NOUN",
+          "bookFreq": 20
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i7",
+          "target": "cui",
+          "en": "which / whom",
+          "lemma": "cui",
+          "pos": "PRON",
+          "bookFreq": 19
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i8",
+          "target": "dio",
+          "en": "God",
+          "lemma": "dio",
+          "pos": "NOUN",
+          "bookFreq": 19
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i9",
+          "target": "professore",
+          "en": "Professor",
+          "lemma": "professore",
+          "pos": "NOUN",
+          "bookFreq": 19
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i10",
+          "target": "fazzoletto",
+          "en": "handkerchief",
+          "lemma": "fazzoletto",
+          "pos": "NOUN",
+          "bookFreq": 18
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i11",
+          "target": "bimbo",
+          "en": "baby boy",
+          "lemma": "bimbo",
+          "pos": "NOUN",
+          "bookFreq": 18
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i12",
+          "target": "ne",
+          "en": "of it / from there",
+          "lemma": "ne",
+          "pos": "PRON",
+          "bookFreq": 18
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i13",
+          "target": "comperare",
+          "en": "to buy",
+          "lemma": "comperare",
+          "pos": "VERB",
+          "bookFreq": 17
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i14",
+          "target": "capo",
+          "en": "Chief",
+          "lemma": "capo",
+          "pos": "NOUN",
+          "bookFreq": 17
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i15",
+          "target": "cappello",
+          "en": "hat hat",
+          "lemma": "cappello",
+          "pos": "NOUN",
+          "bookFreq": 16
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i16",
+          "target": "li",
+          "en": "them (m.)",
+          "lemma": "li",
+          "pos": "PRON",
+          "bookFreq": 15
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-i17",
+          "target": "scialla",
+          "en": "saddle",
+          "lemma": "scialla",
+          "pos": "NOUN",
+          "bookFreq": 14
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-donna-mimma-1-r1",
+          "target": "Questo mondo ella rappresenta ai bimbi quando si mette a parlare con essi e dice loro come a uno a uno ella sia andata a comperarli lontano lontano.",
+          "en": "This world she represents to children when she talks to them and tells them how to one by one she went to buy them away."
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-r2",
+          "target": "lei, questa qua, con la lettiga....",
+          "en": "She, this one, with the cot...."
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-r3",
+          "target": "Ma sapete che pure papà l'ho comperato io?",
+          "en": "But do you know Dad bought it?"
+        },
+        {
+          "id": "bridge-it-donna-mimma-1-r4",
+          "target": "il mento un po' aguzzo, su cui s'arricciano metallici alcuni peluzzi....",
+          "en": "the chin a little sharp, on which they roll some pieces metal...."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-donna-mimma-2",
+      "bookId": "it-donna-mimma",
+      "language": "it-IT",
+      "n": 2,
+      "kind": "full",
+      "focus": "Donna Mimma · Prep 2/4 (17 key words)",
+      "lemmas": [
+        "là",
+        "bambino",
+        "ah",
+        "certo",
+        "ella",
+        "lui",
+        "piangere",
+        "università",
+        "voi",
+        "paesello",
+        "mamma",
+        "allora",
+        "celeste",
+        "sè",
+        "professione",
+        "fiera",
+        "seta"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-donna-mimma-2-i1",
+          "target": "là",
+          "en": "there",
+          "lemma": "là",
+          "pos": "ADV",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i2",
+          "target": "bambino",
+          "en": "baby baby",
+          "lemma": "bambino",
+          "pos": "NOUN",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i3",
+          "target": "ah",
+          "en": "Aah!",
+          "lemma": "ah",
+          "pos": "INTJ",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i4",
+          "target": "certo",
+          "en": "Of course",
+          "lemma": "certo",
+          "pos": "ADV",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i5",
+          "target": "ella",
+          "en": "she",
+          "lemma": "ella",
+          "pos": "PRON",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i6",
+          "target": "lui",
+          "en": "he",
+          "lemma": "lui",
+          "pos": "PRON",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i7",
+          "target": "piangere",
+          "en": "cry",
+          "lemma": "piangere",
+          "pos": "VERB",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i8",
+          "target": "università",
+          "en": "University",
+          "lemma": "università",
+          "pos": "NOUN",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i9",
+          "target": "voi",
+          "en": "you (pl.)",
+          "lemma": "voi",
+          "pos": "PRON",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i10",
+          "target": "paesello",
+          "en": "Country",
+          "lemma": "paesello",
+          "pos": "NOUN",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i11",
+          "target": "mamma",
+          "en": "Mom",
+          "lemma": "mamma",
+          "pos": "NOUN",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i12",
+          "target": "allora",
+          "en": "then",
+          "lemma": "allora",
+          "pos": "ADV",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i13",
+          "target": "celeste",
+          "en": "heavenly heaven",
+          "lemma": "celeste",
+          "pos": "ADJ",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i14",
+          "target": "sè",
+          "en": "Yes, yes",
+          "lemma": "sè",
+          "pos": "PRON",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i15",
+          "target": "professione",
+          "en": "profession",
+          "lemma": "professione",
+          "pos": "NOUN",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i16",
+          "target": "fiera",
+          "en": "trade fair",
+          "lemma": "fiera",
+          "pos": "NOUN",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-i17",
+          "target": "seta",
+          "en": "Silk",
+          "lemma": "seta",
+          "pos": "NOUN",
+          "bookFreq": 8
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-donna-mimma-2-r1",
+          "target": "E poi sempre di notte s'arriva, al ritorno, con quella lettiga là:",
+          "en": "And then always at night, on the return, with that cot there:"
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-r2",
+          "target": "Ma guarda che cose possono venire in mente a un bambino!",
+          "en": "But look what things can come to mind to a child!"
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-r3",
+          "target": "Ah sì, difatti, per il diploma....",
+          "en": "Ah yes, indeed, for graduation...."
+        },
+        {
+          "id": "bridge-it-donna-mimma-2-r4",
+          "target": "Quand'era piccolo piccolo, certo!",
+          "en": "When she was little, sure."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-donna-mimma-3",
+      "bookId": "it-donna-mimma",
+      "language": "it-IT",
+      "n": 3,
+      "kind": "full",
+      "focus": "Donna Mimma · Prep 3/4 (17 key words)",
+      "lemmas": [
+        "mondo",
+        "avorio",
+        "papà",
+        "oh",
+        "innanzi",
+        "favola",
+        "precetto",
+        "regola",
+        "esso",
+        "attorno",
+        "amore",
+        "figliuolo",
+        "quasi",
+        "pianto",
+        "lezione",
+        "cappellone",
+        "cappellaccio"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-donna-mimma-3-i1",
+          "target": "mondo",
+          "en": "world",
+          "lemma": "mondo",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i2",
+          "target": "avorio",
+          "en": "ivory",
+          "lemma": "avorio",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i3",
+          "target": "papà",
+          "en": "Dad",
+          "lemma": "papà",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i4",
+          "target": "oh",
+          "en": "Oh!",
+          "lemma": "oh",
+          "pos": "INTJ",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i5",
+          "target": "innanzi",
+          "en": "the first",
+          "lemma": "innanzi",
+          "pos": "ADV",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i6",
+          "target": "favola",
+          "en": "It's not like that",
+          "lemma": "favola",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i7",
+          "target": "precetto",
+          "en": "Preception",
+          "lemma": "precetto",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i8",
+          "target": "regola",
+          "en": "rule",
+          "lemma": "regola",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i9",
+          "target": "esso",
+          "en": "they",
+          "lemma": "esso",
+          "pos": "PRON",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i10",
+          "target": "attorno",
+          "en": "around",
+          "lemma": "attorno",
+          "pos": "ADV",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i11",
+          "target": "amore",
+          "en": "love love",
+          "lemma": "amore",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i12",
+          "target": "figliuolo",
+          "en": "son of son",
+          "lemma": "figliuolo",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i13",
+          "target": "quasi",
+          "en": "almost almost",
+          "lemma": "quasi",
+          "pos": "ADV",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i14",
+          "target": "pianto",
+          "en": "I'm crying",
+          "lemma": "pianto",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i15",
+          "target": "lezione",
+          "en": "lesson lesson",
+          "lemma": "lezione",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i16",
+          "target": "cappellone",
+          "en": "Hats",
+          "lemma": "cappellone",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-i17",
+          "target": "cappellaccio",
+          "en": "chaplain",
+          "lemma": "cappellaccio",
+          "pos": "NOUN",
+          "bookFreq": 7
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-donna-mimma-3-r1",
+          "target": "È il mondo in cui donna Mimma vive agli occhi dei piccoli e anche dei grandi che ridiventano subito piccoli appena la vedono passare.",
+          "en": "It is the world in which Mimma lives in the eyes of the little ones and also of the great ones who immediately become small as they see her pass."
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-r2",
+          "target": "A Palermo, sì, con una bella lettiga bianca, d'avorio, portata da due belli cavalli bianchi, senza sonagli, per vie e vie lunghe, di notte....",
+          "en": "In Palermo, yes, with a beautiful white cot, ivory, brought by two beautiful white horses, without sonagli, by streets and long streets, at night...."
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-r3",
+          "target": "Perchè papà la volle bionda così, ricciutella così e con questi occhi grandi d'amore che mi guardano, gioja mia, non mi credi?",
+          "en": "Why did Dad want her blonde like that, so she dangles and with these big eyes of love that look at me, my yoja, don't you believe me?"
+        },
+        {
+          "id": "bridge-it-donna-mimma-3-r4",
+          "target": "— Ma dico, dico, oh Vergine Maria, per la cosa in sè....",
+          "en": "— But I say, oh Virgin Mary, for the thing in itself...."
+        }
+      ]
+    },
+    {
+      "id": "bridge-it-donna-mimma-4",
+      "bookId": "it-donna-mimma",
+      "language": "it-IT",
+      "n": 4,
+      "kind": "full",
+      "focus": "Donna Mimma · Prep 4/4 (18 key words)",
+      "lemmas": [
+        "credere",
+        "croce",
+        "davanti",
+        "denaro",
+        "perchè",
+        "manina",
+        "povero",
+        "faccia",
+        "gente",
+        "mammana",
+        "trattare",
+        "bastare",
+        "largo",
+        "grosso",
+        "giocattolo",
+        "eh",
+        "onza",
+        "scialle"
+      ],
+      "items": [
+        {
+          "id": "bridge-it-donna-mimma-4-i1",
+          "target": "credere",
+          "en": "believe me",
+          "lemma": "credere",
+          "pos": "VERB",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i2",
+          "target": "croce",
+          "en": "croce",
+          "lemma": "croce",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i3",
+          "target": "davanti",
+          "en": "front front",
+          "lemma": "davanti",
+          "pos": "ADV",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i4",
+          "target": "denaro",
+          "en": "money money",
+          "lemma": "denaro",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i5",
+          "target": "perchè",
+          "en": "because",
+          "lemma": "perchè",
+          "pos": "SCONJ",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i6",
+          "target": "manina",
+          "en": "Hands",
+          "lemma": "manina",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i7",
+          "target": "povero",
+          "en": "poor poor",
+          "lemma": "povero",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i8",
+          "target": "faccia",
+          "en": "face face",
+          "lemma": "faccia",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i9",
+          "target": "gente",
+          "en": "People",
+          "lemma": "gente",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i10",
+          "target": "mammana",
+          "en": "Momma",
+          "lemma": "mammana",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i11",
+          "target": "trattare",
+          "en": "to treat",
+          "lemma": "trattare",
+          "pos": "VERB",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i12",
+          "target": "bastare",
+          "en": "Enough",
+          "lemma": "bastare",
+          "pos": "VERB",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i13",
+          "target": "largo",
+          "en": "wide wide",
+          "lemma": "largo",
+          "pos": "ADJ",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i14",
+          "target": "grosso",
+          "en": "Biggest",
+          "lemma": "grosso",
+          "pos": "ADJ",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i15",
+          "target": "giocattolo",
+          "en": "toy toy",
+          "lemma": "giocattolo",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i16",
+          "target": "eh",
+          "en": "I'm not going",
+          "lemma": "eh",
+          "pos": "INTJ",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i17",
+          "target": "onza",
+          "en": "onze",
+          "lemma": "onza",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-i18",
+          "target": "scialle",
+          "en": "Shawl",
+          "lemma": "scialle",
+          "pos": "NOUN",
+          "bookFreq": 5
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-it-donna-mimma-4-r1",
+          "target": "Perchè papà la volle bionda così, ricciutella così e con questi occhi grandi d'amore che mi guardano, gioja mia, non mi credi?",
+          "en": "Why did Dad want her blonde like that, so she dangles and with these big eyes of love that look at me, my yoja, don't you believe me?"
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-r2",
+          "target": "le viene di farsi la croce....",
+          "en": "she comes to make herself the cross...."
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-r3",
+          "target": "Piccoli, per forza, perchè nessuno può sentirsi grande davanti a donna Mimma.",
+          "en": "Small ones, by force, because no one can feel big in front of Mimma woman."
+        },
+        {
+          "id": "bridge-it-donna-mimma-4-r4",
+          "target": "con la lettiga d'avorio e i denari di babbo.",
+          "en": "with ivory cot and babbo denari."
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-vier-maerchen-1",
+      "bookId": "de-vier-maerchen",
+      "language": "de-DE",
+      "n": 1,
+      "kind": "full",
+      "focus": "Vier Deutsche Märchen · Prep 1/4 (16 key words)",
+      "lemmas": [
+        "daß",
+        "nun",
+        "fragen",
+        "häuschen",
+        "gar",
+        "denn",
+        "böse",
+        "spieglein",
+        "heraus",
+        "zwerg",
+        "walde",
+        "treten",
+        "schönst",
+        "arm",
+        "allein",
+        "hinein"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-vier-maerchen-1-i1",
+          "target": "daß",
+          "en": "that",
+          "lemma": "daß",
+          "pos": "SCONJ",
+          "bookFreq": 41
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i2",
+          "target": "nun",
+          "en": "now",
+          "lemma": "nun",
+          "pos": "ADV",
+          "bookFreq": 25
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i3",
+          "target": "fragen",
+          "en": "Questions",
+          "lemma": "fragen",
+          "pos": "VERB",
+          "bookFreq": 20
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i4",
+          "target": "Häuschen",
+          "en": "Houses",
+          "lemma": "häuschen",
+          "pos": "NOUN",
+          "bookFreq": 20
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i5",
+          "target": "gar",
+          "en": "at all / quite",
+          "lemma": "gar",
+          "pos": "ADV",
+          "bookFreq": 20
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i6",
+          "target": "denn",
+          "en": "for / because",
+          "lemma": "denn",
+          "pos": "CCONJ",
+          "bookFreq": 17
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i7",
+          "target": "böse",
+          "en": "Evil",
+          "lemma": "böse",
+          "pos": "ADV",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i8",
+          "target": "Spieglein",
+          "en": "Springers",
+          "lemma": "spieglein",
+          "pos": "NOUN",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i9",
+          "target": "heraus",
+          "en": "Outside",
+          "lemma": "heraus",
+          "pos": "ADV",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i10",
+          "target": "Zwergen",
+          "en": "Dwarf",
+          "lemma": "zwerg",
+          "pos": "NOUN",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i11",
+          "target": "Walde",
+          "en": "Forests",
+          "lemma": "walde",
+          "pos": "NOUN",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i12",
+          "target": "treten",
+          "en": "Enter",
+          "lemma": "treten",
+          "pos": "VERB",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i13",
+          "target": "Schönst",
+          "en": "Beautiful",
+          "lemma": "schönst",
+          "pos": "NOUN",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i14",
+          "target": "arm",
+          "en": "Poor",
+          "lemma": "arm",
+          "pos": "ADJ",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i15",
+          "target": "allein",
+          "en": "alone",
+          "lemma": "allein",
+          "pos": "ADV",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-i16",
+          "target": "hinein",
+          "en": "Into",
+          "lemma": "hinein",
+          "pos": "ADV",
+          "bookFreq": 10
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-vier-maerchen-1-r1",
+          "target": "Die Kinder folgten der Alten gerne, und drinnen trug die Alte auch auf, daß es eine Lust war.",
+          "en": "The children liked to follow the old ones, and inside the old one also said that it was a pleasure."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-r2",
+          "target": "„Nun wohl, so laß es bleiben!“ fuhr die Frau böse heraus, „so kannst du eine Totenlade für uns alle viere zimmern, und die Kinder Hungers sterben sehen!“",
+          "en": "\"Well, let it stay that way,\" said the woman, \"so you can make a slay for all four of us, and see the children die of hunger.\""
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-r3",
+          "target": "fragte der Holzhauer bekümmert.",
+          "en": "The woodcutter asked in distress."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-1-r4",
+          "target": "Mit einem Male sahen sie ein kleines Häuschen, auf dessen Dach das Vöglein flog;",
+          "en": "Suddenly they saw a small house on whose roof the bird flew;"
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-vier-maerchen-2",
+      "bookId": "de-vier-maerchen",
+      "language": "de-DE",
+      "n": 2,
+      "kind": "full",
+      "focus": "Vier Deutsche Märchen · Prep 2/4 (16 key words)",
+      "lemmas": [
+        "bettchen",
+        "jäger",
+        "königssohn",
+        "ach",
+        "weinen",
+        "vöglein",
+        "ihn",
+        "tot",
+        "feuer",
+        "türe",
+        "dann",
+        "her",
+        "schloß",
+        "gott",
+        "’s",
+        "ei"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-vier-maerchen-2-i1",
+          "target": "Bettchen",
+          "en": "Beds",
+          "lemma": "bettchen",
+          "pos": "NOUN",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i2",
+          "target": "Jäger",
+          "en": "Hunters",
+          "lemma": "jäger",
+          "pos": "NOUN",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i3",
+          "target": "Königssohn",
+          "en": "King's son",
+          "lemma": "königssohn",
+          "pos": "NOUN",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i4",
+          "target": "ach",
+          "en": "Axle",
+          "lemma": "ach",
+          "pos": "INTJ",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i5",
+          "target": "weinen",
+          "en": "crying",
+          "lemma": "weinen",
+          "pos": "VERB",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i6",
+          "target": "Vöglein",
+          "en": "Piglet",
+          "lemma": "vöglein",
+          "pos": "NOUN",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i7",
+          "target": "ihn",
+          "en": "him",
+          "lemma": "ihn",
+          "pos": "PRON",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i8",
+          "target": "tot",
+          "en": "dead",
+          "lemma": "tot",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i9",
+          "target": "Feuer",
+          "en": "Fire",
+          "lemma": "feuer",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i10",
+          "target": "Türe",
+          "en": "Door",
+          "lemma": "türe",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i11",
+          "target": "dann",
+          "en": "then",
+          "lemma": "dann",
+          "pos": "ADV",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i12",
+          "target": "her",
+          "en": "her",
+          "lemma": "her",
+          "pos": "ADV",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i13",
+          "target": "Schloß",
+          "en": "Closed",
+          "lemma": "schloß",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i14",
+          "target": "Gott",
+          "en": "God",
+          "lemma": "gott",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i15",
+          "target": "’s",
+          "en": "’s",
+          "lemma": "’s",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-i16",
+          "target": "Ei",
+          "en": "Egg",
+          "lemma": "ei",
+          "pos": "NOUN",
+          "bookFreq": 7
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-vier-maerchen-2-r1",
+          "target": "Und an der Wand standen sieben Bettchen, alle blütenweiß überzogen.",
+          "en": "And on the wall were seven cots, all covered in white blossom."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-r2",
+          "target": "Zufällig kam ein Jäger vorbei, der hörte das seltsame Geräusch und dachte:",
+          "en": "Coincidentally, a hunter came by, and he heard the strange sound, and thought,"
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-r3",
+          "target": "— „So schenkt ihn mir!“ bat der Königssohn.",
+          "en": "\"Give him to me!\" asked the king's son."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-2-r4",
+          "target": "„Ach, Großmutter, was hast du so große Ohren?“ rief das Rotkäppchen.",
+          "en": "\"Oh, grandmother, what have you such big ears?\" cried the Red Riding Hood."
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-vier-maerchen-3",
+      "bookId": "de-vier-maerchen",
+      "language": "de-DE",
+      "n": 3,
+      "kind": "full",
+      "focus": "Vier Deutsche Märchen · Prep 3/4 (16 key words)",
+      "lemmas": [
+        "jung",
+        "apfel",
+        "sarg",
+        "königstochter",
+        "weis",
+        "herein",
+        "endlich",
+        "rot",
+        "falsch",
+        "schönheit",
+        "giftig",
+        "eltern",
+        "aßen",
+        "drinnen",
+        "bette",
+        "stecken"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-vier-maerchen-3-i1",
+          "target": "jung",
+          "en": "Young",
+          "lemma": "jung",
+          "pos": "ADV",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i2",
+          "target": "Apfel",
+          "en": "Apple",
+          "lemma": "apfel",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i3",
+          "target": "Sarg",
+          "en": "Coffin",
+          "lemma": "sarg",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i4",
+          "target": "Königstochter",
+          "en": "King's daughter",
+          "lemma": "königstochter",
+          "pos": "NOUN",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i5",
+          "target": "weis",
+          "en": "Wise",
+          "lemma": "weis",
+          "pos": "ADJ",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i6",
+          "target": "herein",
+          "en": "in",
+          "lemma": "herein",
+          "pos": "ADV",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i7",
+          "target": "endlich",
+          "en": "Finally",
+          "lemma": "endlich",
+          "pos": "ADV",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i8",
+          "target": "rot",
+          "en": "Red",
+          "lemma": "rot",
+          "pos": "ADJ",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i9",
+          "target": "falsch",
+          "en": "Wrong",
+          "lemma": "falsch",
+          "pos": "ADJ",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i10",
+          "target": "Schönheit",
+          "en": "Beauty",
+          "lemma": "schönheit",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i11",
+          "target": "giftig",
+          "en": "poisonous",
+          "lemma": "giftig",
+          "pos": "NOUN",
+          "bookFreq": 6
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i12",
+          "target": "Eltern",
+          "en": "Parent",
+          "lemma": "eltern",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i13",
+          "target": "aßen",
+          "en": "ate",
+          "lemma": "aßen",
+          "pos": "VERB",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i14",
+          "target": "drinnen",
+          "en": "Indoors",
+          "lemma": "drinnen",
+          "pos": "ADV",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i15",
+          "target": "Bette",
+          "en": "Beds",
+          "lemma": "bette",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-i16",
+          "target": "stecken",
+          "en": "Boxes",
+          "lemma": "stecken",
+          "pos": "VERB",
+          "bookFreq": 5
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-vier-maerchen-3-r1",
+          "target": "Und da ließ er Schneeweißchen laufen, wohin es wollte, fing ein junges Wild, stach es ab, und weidete es aus, und brachte Lunge und Leber der bösen Königin.",
+          "en": "And then he let Snow White go where it wanted, caught a young game, stabbed it, and grazed it, and brought the lung and liver of the evil queen."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-r2",
+          "target": "„Denkst wohl gar, der Apfel wäre vergiftet?",
+          "en": "Do you think the apple is poisoned?"
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-r3",
+          "target": "Und um alles Gold in der Welt geben wir den Sarg nicht her.“",
+          "en": "And for all the gold in the world we do not give the coffin."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-3-r4",
+          "target": "„In fünfzehn Jahren soll die Königstochter sich in eine Spindel stechen und tot hinfallen!“",
+          "en": "“In fifteen years the King’s daughter shall stab herself in a spindle and fall dead!”"
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-vier-maerchen-4",
+      "bookId": "de-vier-maerchen",
+      "language": "de-DE",
+      "n": 4,
+      "kind": "full",
+      "focus": "Vier Deutsche Märchen · Prep 4/4 (17 key words)",
+      "lemmas": [
+        "schieben",
+        "mägdlein",
+        "tausendmal",
+        "wild",
+        "zwerglein",
+        "kamm",
+        "spindel",
+        "seufzen",
+        "sterben",
+        "folgen",
+        "fort",
+        "fassen",
+        "dach",
+        "hungrig",
+        "schneeweiß",
+        "gesicht",
+        "setzen"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-vier-maerchen-4-i1",
+          "target": "schieben",
+          "en": "Sliding",
+          "lemma": "schieben",
+          "pos": "VERB",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i2",
+          "target": "Mägdlein",
+          "en": "Girl",
+          "lemma": "mägdlein",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i3",
+          "target": "tausendmal",
+          "en": "a thousand times",
+          "lemma": "tausendmal",
+          "pos": "ADV",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i4",
+          "target": "wild",
+          "en": "Wild game",
+          "lemma": "wild",
+          "pos": "ADJ",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i5",
+          "target": "Zwerglein",
+          "en": "Dwarf",
+          "lemma": "zwerglein",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i6",
+          "target": "Kamm",
+          "en": "Comb",
+          "lemma": "kamm",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i7",
+          "target": "Spindel",
+          "en": "spindle",
+          "lemma": "spindel",
+          "pos": "NOUN",
+          "bookFreq": 5
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i8",
+          "target": "seufzen",
+          "en": "sighs",
+          "lemma": "seufzen",
+          "pos": "VERB",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i9",
+          "target": "sterben",
+          "en": "dying",
+          "lemma": "sterben",
+          "pos": "VERB",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i10",
+          "target": "folgen",
+          "en": "Following",
+          "lemma": "folgen",
+          "pos": "VERB",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i11",
+          "target": "fort",
+          "en": "Continued",
+          "lemma": "fort",
+          "pos": "ADV",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i12",
+          "target": "fassen",
+          "en": "Collect",
+          "lemma": "fassen",
+          "pos": "VERB",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i13",
+          "target": "Dach",
+          "en": "Roof",
+          "lemma": "dach",
+          "pos": "NOUN",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i14",
+          "target": "hungrig",
+          "en": "hungry",
+          "lemma": "hungrig",
+          "pos": "ADV",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i15",
+          "target": "schneeweiß",
+          "en": "Snow-white",
+          "lemma": "schneeweiß",
+          "pos": "ADJ",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i16",
+          "target": "Gesicht",
+          "en": "Face",
+          "lemma": "gesicht",
+          "pos": "NOUN",
+          "bookFreq": 4
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-i17",
+          "target": "setzen",
+          "en": "set up",
+          "lemma": "setzen",
+          "pos": "VERB",
+          "bookFreq": 4
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-vier-maerchen-4-r1",
+          "target": "da schob sie hernach Brot hinein, damit sie frischbackenes zum Braten habe.",
+          "en": "Afterwards she pushed bread in, so that she might have fresh baked bread to fry."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-r2",
+          "target": "Und nach einer Zeit bekam diese Königin ein Kind, ein Mägdlein.",
+          "en": "And after a time this queen had a child, a girl."
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-r3",
+          "target": "„Frau Königin, Ihr seid die Schönste hier, Aber Schneeweißchen ist tausendmal schöner als Ihr.“",
+          "en": "“Mrs. Queen, you are the most beautiful here, but Snow White is a thousand times more beautiful than you.”"
+        },
+        {
+          "id": "bridge-de-vier-maerchen-4-r4",
+          "target": "Und da mußte das arme Schneeweißchen dem Jäger in den wilden Wald folgen, und im tiefsten Dickicht zog er seine Wehr und wollte das Kind durchstoßen.",
+          "en": "And then the poor snow-white had to follow the hunter into the wild forest, and in the deepest thicket he drew his defence and wanted to push the child through."
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-die-verwandlung-1",
+      "bookId": "de-die-verwandlung",
+      "language": "de-DE",
+      "n": 1,
+      "kind": "full",
+      "focus": "Die Verwandlung · Prep 1/5 (16 key words)",
+      "lemmas": [
+        "daß",
+        "ihn",
+        "nun",
+        "denn",
+        "dann",
+        "gar",
+        "prokurist",
+        "fast",
+        "eltern",
+        "bedienerin",
+        "sessel",
+        "sogar",
+        "eigentlich",
+        "also",
+        "kanapee",
+        "her"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-die-verwandlung-1-i1",
+          "target": "daß",
+          "en": "that",
+          "lemma": "daß",
+          "pos": "SCONJ",
+          "bookFreq": 135
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i2",
+          "target": "ihn",
+          "en": "him",
+          "lemma": "ihn",
+          "pos": "PRON",
+          "bookFreq": 91
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i3",
+          "target": "nun",
+          "en": "now",
+          "lemma": "nun",
+          "pos": "ADV",
+          "bookFreq": 79
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i4",
+          "target": "denn",
+          "en": "for / because",
+          "lemma": "denn",
+          "pos": "CCONJ",
+          "bookFreq": 68
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i5",
+          "target": "dann",
+          "en": "then",
+          "lemma": "dann",
+          "pos": "ADV",
+          "bookFreq": 56
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i6",
+          "target": "gar",
+          "en": "at all / quite",
+          "lemma": "gar",
+          "pos": "ADV",
+          "bookFreq": 40
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i7",
+          "target": "Prokurist",
+          "en": "Procurator",
+          "lemma": "prokurist",
+          "pos": "NOUN",
+          "bookFreq": 40
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i8",
+          "target": "fast",
+          "en": "almost almost",
+          "lemma": "fast",
+          "pos": "ADV",
+          "bookFreq": 31
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i9",
+          "target": "Eltern",
+          "en": "Parent",
+          "lemma": "eltern",
+          "pos": "NOUN",
+          "bookFreq": 27
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i10",
+          "target": "Bedienerin",
+          "en": "Operator",
+          "lemma": "bedienerin",
+          "pos": "NOUN",
+          "bookFreq": 21
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i11",
+          "target": "Sessel",
+          "en": "Chassis",
+          "lemma": "sessel",
+          "pos": "NOUN",
+          "bookFreq": 20
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i12",
+          "target": "sogar",
+          "en": "Even if",
+          "lemma": "sogar",
+          "pos": "ADV",
+          "bookFreq": 19
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i13",
+          "target": "eigentlich",
+          "en": "actually",
+          "lemma": "eigentlich",
+          "pos": "ADJ",
+          "bookFreq": 18
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i14",
+          "target": "also",
+          "en": "So",
+          "lemma": "also",
+          "pos": "ADV",
+          "bookFreq": 18
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i15",
+          "target": "Kanapee",
+          "en": "Canapea",
+          "lemma": "kanapee",
+          "pos": "NOUN",
+          "bookFreq": 18
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-i16",
+          "target": "her",
+          "en": "her",
+          "lemma": "her",
+          "pos": "ADV",
+          "bookFreq": 16
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-die-verwandlung-1-r1",
+          "target": "Man sah vom Bett aus, daß er auf vier Uhr richtig eingestellt war;",
+          "en": "It was seen from the bed that it was set correctly at four o'clock;"
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-r2",
+          "target": "man hörte Regentropfen auf das Fensterblech aufschlagen -- machte ihn ganz melancholisch.",
+          "en": "And you could hear raindrops hitting the window -- making it melancholy."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-r3",
+          "target": "Nun, ruhig hatte er ja nicht geschlafen, aber wahrscheinlich desto fester.",
+          "en": "Well, he had not slept quietly, but probably the firmer."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-1-r4",
+          "target": "und wollte mit einem Bein die Stelle betasten, zog es aber gleich zurück, denn bei der Berührung umwehten ihn Kälteschauer.",
+          "en": "He wanted to touch the spot with one leg, but drew it back immediately, for cold showers were blowing around him at the touch."
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-die-verwandlung-2",
+      "bookId": "de-die-verwandlung",
+      "language": "de-DE",
+      "n": 2,
+      "kind": "full",
+      "focus": "Die Verwandlung · Prep 2/5 (17 key words)",
+      "lemmas": [
+        "zuerst",
+        "gänzlich",
+        "chef",
+        "allerdings",
+        "tatsächlich",
+        "beinchen",
+        "vollständig",
+        "heben",
+        "kasten",
+        "gewiß",
+        "anblick",
+        "bloß",
+        "darüber",
+        "möbel",
+        "solcher",
+        "vorzimmer",
+        "türe"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-die-verwandlung-2-i1",
+          "target": "zuerst",
+          "en": "First",
+          "lemma": "zuerst",
+          "pos": "ADV",
+          "bookFreq": 16
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i2",
+          "target": "gänzlich",
+          "en": "Whole",
+          "lemma": "gänzlich",
+          "pos": "ADJ",
+          "bookFreq": 15
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i3",
+          "target": "Chef",
+          "en": "Head",
+          "lemma": "chef",
+          "pos": "NOUN",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i4",
+          "target": "allerdings",
+          "en": "However",
+          "lemma": "allerdings",
+          "pos": "ADV",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i5",
+          "target": "tatsächlich",
+          "en": "actually",
+          "lemma": "tatsächlich",
+          "pos": "ADV",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i6",
+          "target": "Beinchen",
+          "en": "Legs",
+          "lemma": "beinchen",
+          "pos": "NOUN",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i7",
+          "target": "vollständig",
+          "en": "Total",
+          "lemma": "vollständig",
+          "pos": "ADV",
+          "bookFreq": 14
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i8",
+          "target": "heben",
+          "en": "Lifting",
+          "lemma": "heben",
+          "pos": "VERB",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i9",
+          "target": "Kasten",
+          "en": "Box",
+          "lemma": "kasten",
+          "pos": "NOUN",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i10",
+          "target": "gewiß",
+          "en": "Certainly",
+          "lemma": "gewiß",
+          "pos": "ADV",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i11",
+          "target": "Anblick",
+          "en": "View",
+          "lemma": "anblick",
+          "pos": "NOUN",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i12",
+          "target": "bloß",
+          "en": "merely / only",
+          "lemma": "bloß",
+          "pos": "ADV",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i13",
+          "target": "darüber",
+          "en": "over and above",
+          "lemma": "darüber",
+          "pos": "ADV",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i14",
+          "target": "Möbel",
+          "en": "furniture",
+          "lemma": "möbel",
+          "pos": "NOUN",
+          "bookFreq": 13
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i15",
+          "target": "solcher",
+          "en": "such as",
+          "lemma": "solcher",
+          "pos": "DET",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i16",
+          "target": "Vorzimmer",
+          "en": "Anteroom",
+          "lemma": "vorzimmer",
+          "pos": "NOUN",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-i17",
+          "target": "Türe",
+          "en": "Door",
+          "lemma": "türe",
+          "pos": "NOUN",
+          "bookFreq": 12
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-die-verwandlung-2-r1",
+          "target": "Er versuchte es daher, zuerst den Oberkörper aus dem Bett zu bekommen, und drehte vorsichtig den Kopf dem Bettrand zu.",
+          "en": "He therefore tried to get the upper body out of bed first, and gently turned his head towards the edge of the bed."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-r2",
+          "target": "»Ich habe also den Schlosser nicht gebraucht,« und legte den Kopf auf die Klinke, um die Türe gänzlich zu öffnen.",
+          "en": "\"I did not use the locksmith, then,\" and laid his head on the handle to open the door entirely."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-r3",
+          "target": "Das sollte ich bei meinem Chef versuchen;",
+          "en": "I should try this with my boss;"
+        },
+        {
+          "id": "bridge-de-die-verwandlung-2-r4",
+          "target": "Vorläufig allerdings muß ich aufstehen, denn mein Zug fährt um fünf.«",
+          "en": "For the time being, however, I have to get up, because my train leaves at five."
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-die-verwandlung-3",
+      "bookId": "de-die-verwandlung",
+      "language": "de-DE",
+      "n": 3,
+      "kind": "full",
+      "focus": "Die Verwandlung · Prep 3/5 (16 key words)",
+      "lemmas": [
+        "gesicht",
+        "zustand",
+        "merken",
+        "arm",
+        "bewegung",
+        "glauben",
+        "zwar",
+        "übrigens",
+        "endlich",
+        "augenblicklich",
+        "verlieren",
+        "fragen",
+        "kriechen",
+        "zimmerherre",
+        "aufrecht",
+        "kraft"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-die-verwandlung-3-i1",
+          "target": "Gesicht",
+          "en": "Face",
+          "lemma": "gesicht",
+          "pos": "NOUN",
+          "bookFreq": 12
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i2",
+          "target": "Zustand",
+          "en": "Condition",
+          "lemma": "zustand",
+          "pos": "NOUN",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i3",
+          "target": "merken",
+          "en": "Notice",
+          "lemma": "merken",
+          "pos": "VERB",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i4",
+          "target": "Arme",
+          "en": "Poor",
+          "lemma": "arm",
+          "pos": "NOUN",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i5",
+          "target": "Bewegung",
+          "en": "Movement",
+          "lemma": "bewegung",
+          "pos": "NOUN",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i6",
+          "target": "glauben",
+          "en": "Believing",
+          "lemma": "glauben",
+          "pos": "VERB",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i7",
+          "target": "zwar",
+          "en": "it is not",
+          "lemma": "zwar",
+          "pos": "ADV",
+          "bookFreq": 11
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i8",
+          "target": "übrigens",
+          "en": "By the way",
+          "lemma": "übrigens",
+          "pos": "ADV",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i9",
+          "target": "endlich",
+          "en": "Finally",
+          "lemma": "endlich",
+          "pos": "ADV",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i10",
+          "target": "augenblicklich",
+          "en": "instantaneous",
+          "lemma": "augenblicklich",
+          "pos": "ADV",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i11",
+          "target": "verlieren",
+          "en": "Losses",
+          "lemma": "verlieren",
+          "pos": "VERB",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i12",
+          "target": "fragen",
+          "en": "Questions",
+          "lemma": "fragen",
+          "pos": "VERB",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i13",
+          "target": "kriechen",
+          "en": "Crawl",
+          "lemma": "kriechen",
+          "pos": "VERB",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i14",
+          "target": "Zimmerherren",
+          "en": "Housekeepers",
+          "lemma": "zimmerherre",
+          "pos": "NOUN",
+          "bookFreq": 10
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i15",
+          "target": "aufrecht",
+          "en": "Upright",
+          "lemma": "aufrecht",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-i16",
+          "target": "Kraft",
+          "en": "Force",
+          "lemma": "kraft",
+          "pos": "NOUN",
+          "bookFreq": 9
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-die-verwandlung-3-r1",
+          "target": "Drüben hatte die Mutter trotz des kühlen Wetters ein Fenster aufgerissen, und hinausgelehnt drückte sie ihr Gesicht weit außerhalb des Fensters in ihre Hände.",
+          "en": "Over and above, the mother had opened a window in spite of the cool weather, and leaning out, she pressed her face far outside the window into her hands."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-r2",
+          "target": "Solche in seinem gegenwärtigen Zustand ganz nutzlose Gedanken gingen ihm durch den Kopf, während er dort aufrecht an der Türe klebte und horchte.",
+          "en": "Such thoughts, wholly useless in his present state, passed through his head while he was there upright at the door and listening."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-r3",
+          "target": "Infolge der Holztür war die Veränderung in Gregors Stimme draußen wohl nicht zu merken, denn die Mutter beruhigte sich mit dieser Erklärung und schlürfte davon.",
+          "en": "As a result of the wooden door, the change in Gregor's voice was probably not noticeable outside, because the mother calmed down with this explanation and sipped away."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-3-r4",
+          "target": "Er hätte Arme und Hände gebraucht, um sich aufzurichten;",
+          "en": "He would have needed arms and hands to stand up."
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-die-verwandlung-4",
+      "bookId": "de-die-verwandlung",
+      "language": "de-DE",
+      "n": 4,
+      "kind": "full",
+      "focus": "Die Verwandlung · Prep 4/5 (17 key words)",
+      "lemmas": [
+        "besonders",
+        "überhaupt",
+        "vorsichtig",
+        "infolge",
+        "teil",
+        "schrecken",
+        "erheben",
+        "sonst",
+        "allein",
+        "treten",
+        "verlangen",
+        "eben",
+        "absicht",
+        "erfahren",
+        "werfen",
+        "schieben",
+        "grund"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-die-verwandlung-4-i1",
+          "target": "besonders",
+          "en": "Particularly",
+          "lemma": "besonders",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i2",
+          "target": "überhaupt",
+          "en": "at all",
+          "lemma": "überhaupt",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i3",
+          "target": "vorsichtig",
+          "en": "Careful",
+          "lemma": "vorsichtig",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i4",
+          "target": "infolge",
+          "en": "due to",
+          "lemma": "infolge",
+          "pos": "ADP",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i5",
+          "target": "Teil",
+          "en": "Particle",
+          "lemma": "teil",
+          "pos": "NOUN",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i6",
+          "target": "Schrecken",
+          "en": "Frightening",
+          "lemma": "schrecken",
+          "pos": "NOUN",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i7",
+          "target": "erheben",
+          "en": "Identify",
+          "lemma": "erheben",
+          "pos": "VERB",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i8",
+          "target": "sonst",
+          "en": "Other",
+          "lemma": "sonst",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i9",
+          "target": "allein",
+          "en": "alone",
+          "lemma": "allein",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i10",
+          "target": "treten",
+          "en": "Enter",
+          "lemma": "treten",
+          "pos": "VERB",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i11",
+          "target": "verlangen",
+          "en": "Requirements",
+          "lemma": "verlangen",
+          "pos": "VERB",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i12",
+          "target": "eben",
+          "en": "level",
+          "lemma": "eben",
+          "pos": "ADV",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i13",
+          "target": "Absicht",
+          "en": "Intent",
+          "lemma": "absicht",
+          "pos": "NOUN",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i14",
+          "target": "erfahren",
+          "en": "learnt",
+          "lemma": "erfahren",
+          "pos": "VERB",
+          "bookFreq": 9
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i15",
+          "target": "werfen",
+          "en": "Throws",
+          "lemma": "werfen",
+          "pos": "VERB",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i16",
+          "target": "schieben",
+          "en": "Sliding",
+          "lemma": "schieben",
+          "pos": "VERB",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-i17",
+          "target": "Grund",
+          "en": "Reason",
+          "lemma": "grund",
+          "pos": "NOUN",
+          "bookFreq": 8
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-die-verwandlung-4-r1",
+          "target": "Aber weiterhin wurde es schwierig, besonders weil er so ungemein breit war.",
+          "en": "But it continued to be difficult, especially because he was so extremely broad."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-r2",
+          "target": "aber eine Jahreszeit, um keine Geschäfte zu machen, gibt es überhaupt nicht, Herr Samsa, darf es nicht geben.",
+          "en": "But there is no season at all, Mr Samsa, so as not to do business."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-r3",
+          "target": "Er versuchte es daher, zuerst den Oberkörper aus dem Bett zu bekommen, und drehte vorsichtig den Kopf dem Bettrand zu.",
+          "en": "He therefore tried to get the upper body out of bed first, and gently turned his head towards the edge of the bed."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-4-r4",
+          "target": "Infolge der Holztür war die Veränderung in Gregors Stimme draußen wohl nicht zu merken, denn die Mutter beruhigte sich mit dieser Erklärung und schlürfte davon.",
+          "en": "As a result of the wooden door, the change in Gregor's voice was probably not noticeable outside, because the mother calmed down with this explanation and sipped away."
+        }
+      ]
+    },
+    {
+      "id": "bridge-de-die-verwandlung-5",
+      "bookId": "de-die-verwandlung",
+      "language": "de-DE",
+      "n": 5,
+      "kind": "full",
+      "focus": "Die Verwandlung · Prep 5/5 (17 key words)",
+      "lemmas": [
+        "setzen",
+        "erklärung",
+        "rücksicht",
+        "weise",
+        "völlig",
+        "gedanke",
+        "stören",
+        "rasch",
+        "irgendein",
+        "dagegen",
+        "bitten",
+        "drängen",
+        "offenbar",
+        "leintuch",
+        "zimmerherr",
+        "gegenwärtig",
+        "versuchen"
+      ],
+      "items": [
+        {
+          "id": "bridge-de-die-verwandlung-5-i1",
+          "target": "setzen",
+          "en": "set up",
+          "lemma": "setzen",
+          "pos": "VERB",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i2",
+          "target": "Erklärung",
+          "en": "Declaration",
+          "lemma": "erklärung",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i3",
+          "target": "Rücksicht",
+          "en": "Consideration",
+          "lemma": "rücksicht",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i4",
+          "target": "Weise",
+          "en": "wise",
+          "lemma": "weise",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i5",
+          "target": "völlig",
+          "en": "Total",
+          "lemma": "völlig",
+          "pos": "ADJ",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i6",
+          "target": "Gedanken",
+          "en": "Thought",
+          "lemma": "gedanke",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i7",
+          "target": "stören",
+          "en": "Disturbances",
+          "lemma": "stören",
+          "pos": "VERB",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i8",
+          "target": "rasch",
+          "en": "rapid",
+          "lemma": "rasch",
+          "pos": "ADV",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i9",
+          "target": "irgendein",
+          "en": "any",
+          "lemma": "irgendein",
+          "pos": "ADJ",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i10",
+          "target": "dagegen",
+          "en": "However",
+          "lemma": "dagegen",
+          "pos": "ADV",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i11",
+          "target": "Bitten",
+          "en": "Please",
+          "lemma": "bitten",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i12",
+          "target": "drängen",
+          "en": "Pressure",
+          "lemma": "drängen",
+          "pos": "VERB",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i13",
+          "target": "offenbar",
+          "en": "Apparently",
+          "lemma": "offenbar",
+          "pos": "ADV",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i14",
+          "target": "Leintuch",
+          "en": "Dressing cloth",
+          "lemma": "leintuch",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i15",
+          "target": "Zimmerherren",
+          "en": "Housekeeper",
+          "lemma": "zimmerherr",
+          "pos": "NOUN",
+          "bookFreq": 8
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i16",
+          "target": "gegenwärtig",
+          "en": "Presently",
+          "lemma": "gegenwärtig",
+          "pos": "ADJ",
+          "bookFreq": 7
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-i17",
+          "target": "versuchen",
+          "en": "Trying",
+          "lemma": "versuchen",
+          "pos": "VERB",
+          "bookFreq": 7
+        }
+      ],
+      "reading": [
+        {
+          "id": "bridge-de-die-verwandlung-5-r1",
+          "target": "Um sich nicht in solche Gedanken zu verlieren, setzte sich Gregor lieber in Bewegung und kroch im Zimmer auf und ab.",
+          "en": "In order not to get lost in such thoughts, Gregor preferred to move and crawled up and down in the room."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-r2",
+          "target": "Infolge der Holztür war die Veränderung in Gregors Stimme draußen wohl nicht zu merken, denn die Mutter beruhigte sich mit dieser Erklärung und schlürfte davon.",
+          "en": "As a result of the wooden door, the change in Gregor's voice was probably not noticeable outside, because the mother calmed down with this explanation and sipped away."
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-r3",
+          "target": "Er wunderte sich kaum darüber, daß er in letzter Zeit so wenig Rücksicht auf die andern nahm;",
+          "en": "He was hardly surprised that he had so little regard for others lately;"
+        },
+        {
+          "id": "bridge-de-die-verwandlung-5-r4",
+          "target": "Wenn er sich auf diese Weise aus dem Bett fallen ließ, blieb der Kopf, den er beim Fall scharf heben wollte, voraussichtlich unverletzt.",
+          "en": "If he let himself fall out of bed in this way, the head he wanted to lift sharply during the fall was probably uninjured."
+        }
+      ]
+    }
+  ]
+}

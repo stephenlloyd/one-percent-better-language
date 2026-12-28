@@ -25,7 +25,7 @@ export function tokenKnown(token: BookToken, known: Set<string>, blocked: Set<st
 }
 
 export function phraseLessonKey(phraseId: string): string | null {
-  const match = phraseId.match(/^(pt-PT|es-ES|fr-FR|ja-JP)-(\d+)-(\d+)-/);
+  const match = phraseId.match(/^(pt-PT|es-ES|fr-FR|ja-JP|it-IT|de-DE)-(\d+)-(\d+)-/);
   if (!match) return null;
   return `${match[1]}:${match[2]}:${match[3]}`;
 }

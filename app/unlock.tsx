@@ -7,7 +7,7 @@ import { Chiclet } from '../src/components/Chiclet';
 import { colors, radius } from '../src/theme';
 
 const INCLUDED = [
-  'All four languages and every spoken level',
+  'All six languages and every spoken level',
   'Full listening, speaking, and reading lessons',
   'SM-2 flashcards for every language',
   'Public-domain books with dual-colour highlighting and voice read-along',

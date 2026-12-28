@@ -1,0 +1,142 @@
+{
+  "it-IT": {
+    "title": "Italian sounds",
+    "intro": "Italian spelling is wonderfully consistent. Tap a card to master c/g, gli, gn, sc, z, and double consonants.",
+    "cards": [
+      {
+        "id": "sound-it-ci-ce",
+        "symbol": "ci / ce",
+        "title": "Soft c before i or e",
+        "tip": "Before e or i, c sounds like English ch in cheese. Before a, o, u, or h, it is a hard k.",
+        "example": "ciao",
+        "gloss": "hello / bye"
+      },
+      {
+        "id": "sound-it-ch",
+        "symbol": "ch",
+        "title": "Hard ch",
+        "tip": "Adding h after c keeps it a hard k sound before e or i — never English ch.",
+        "example": "che cosa",
+        "gloss": "what"
+      },
+      {
+        "id": "sound-it-gi-ge",
+        "symbol": "gi / ge",
+        "title": "Soft g before i or e",
+        "tip": "Before e or i, g sounds like j in gelato. Add h (gh) to keep it hard like g in go.",
+        "example": "giorno",
+        "gloss": "day"
+      },
+      {
+        "id": "sound-it-gli",
+        "symbol": "gli",
+        "title": "Palatal gli",
+        "tip": "gli is a soft ly sound, like lli in million, with the middle of the tongue against the palate.",
+        "example": "famiglia",
+        "gloss": "family"
+      },
+      {
+        "id": "sound-it-gn",
+        "symbol": "gn",
+        "title": "Nasal gn",
+        "tip": "gn sounds like ny in canyon or lasagna.",
+        "example": "ogni giorno",
+        "gloss": "every day"
+      },
+      {
+        "id": "sound-it-sc",
+        "symbol": "sci / sce",
+        "title": "Soft sc",
+        "tip": "Before e or i, sc sounds like sh in ship. Before a, o, u, or h (sch), it is sk.",
+        "example": "uscire",
+        "gloss": "to go out"
+      },
+      {
+        "id": "sound-it-z",
+        "symbol": "z / zz",
+        "title": "Crisp z",
+        "tip": "Italian z is pronounced ts (as in pizza) or dz (as in zero) — never a plain English z.",
+        "example": "grazie",
+        "gloss": "thank you"
+      },
+      {
+        "id": "sound-it-double",
+        "symbol": "ll / tt / nn",
+        "title": "Double consonants",
+        "tip": "Hold double consonants slightly longer — they change meaning (casa = house, cassa = checkout).",
+        "example": "caffè",
+        "gloss": "coffee"
+      }
+    ]
+  },
+  "de-DE": {
+    "title": "German sounds",
+    "intro": "German spelling maps cleanly to sound. Tap a card to hear ch, sch, ei/ie, umlauts (ä/ö/ü), and ß.",
+    "cards": [
+      {
+        "id": "sound-de-ch-soft",
+        "symbol": "ch (ich)",
+        "title": "Soft ch after i, e, ä, ö, ü",
+        "tip": "After front vowels (i, e, ei, ä, ö, ü), ch is a soft breathy hiss near the palate, like the h in huge.",
+        "example": "ich möchte",
+        "gloss": "I would like"
+      },
+      {
+        "id": "sound-de-ch-hard",
+        "symbol": "ch (ach)",
+        "title": "Back ch after a, o, u, au",
+        "tip": "After a, o, u, or au, ch is pronounced further back in the throat, like ch in Scottish loch.",
+        "example": "machen",
+        "gloss": "to make / do"
+      },
+      {
+        "id": "sound-de-sch",
+        "symbol": "sch",
+        "title": "sch",
+        "tip": "sch is always a clear English sh sound as in ship.",
+        "example": "schön",
+        "gloss": "beautiful / nice"
+      },
+      {
+        "id": "sound-de-ei-ie",
+        "symbol": "ei vs ie",
+        "title": "ei and ie",
+        "tip": "Always say the second letter's English name: ei sounds like eye (mein), ie sounds like ee (wie).",
+        "example": "ein Bier",
+        "gloss": "a beer"
+      },
+      {
+        "id": "sound-de-umlauts",
+        "symbol": "ä / ö / ü",
+        "title": "Umlauts ä, ö, ü",
+        "tip": "ä is like e in bed; for ö say eh with rounded lips; for ü say ee with tightly rounded lips.",
+        "example": "frühstücken",
+        "gloss": "to have breakfast"
+      },
+      {
+        "id": "sound-de-eszett",
+        "symbol": "ß",
+        "title": "Eszett (sharp s)",
+        "tip": "ß is always a sharp, unvoiced ss sound after a long vowel or diphthong (never a z sound).",
+        "example": "Straße",
+        "gloss": "street"
+      },
+      {
+        "id": "sound-de-sp-st",
+        "symbol": "sp / st",
+        "title": "Initial sp and st",
+        "tip": "At the start of a word or stem, sp sounds like shp and st sounds like sht.",
+        "example": "sprechen",
+        "gloss": "to speak"
+      },
+      {
+        "id": "sound-de-w-v-z",
+        "symbol": "w / v / z",
+        "title": "w, v, and z",
+        "tip": "w sounds like English v (Wasser), v usually sounds like f (Vater), and z is always ts (Zeit).",
+        "example": "zwei",
+        "gloss": "two"
+      }
+    ]
+  }
+}

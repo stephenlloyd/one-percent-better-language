@@ -1,12 +1,21 @@
 import bridgeJson from './bridge-lessons.json';
+import bridgeItDeJson from './bridge-lessons-it-de.json';
 import manifestJson from './books-manifest.json';
+import manifestItDeJson from './books-manifest-it-de.json';
 import vocabJson from './vocab-index.json';
+import vocabItDeJson from './vocab-index-it-de.json';
 import type { LanguageId } from '../types';
 import type { BookMeta, BridgeLesson, VocabIndex } from '../../books/types';
 
-const MANIFEST = manifestJson as { version: number; books: BookMeta[] };
-const BRIDGES = bridgeJson as { version: number; lessons: BridgeLesson[] };
-const VOCAB = vocabJson as VocabIndex;
+const MANIFEST = {
+  version: 1,
+  books: [...(manifestJson as { books: BookMeta[] }).books, ...(manifestItDeJson as { books: BookMeta[] }).books],
+};
+const BRIDGES = {
+  version: 1,
+  lessons: [...(bridgeJson as { lessons: BridgeLesson[] }).lessons, ...(bridgeItDeJson as { lessons: BridgeLesson[] }).lessons],
+};
+const VOCAB = { ...(vocabJson as unknown as VocabIndex), ...(vocabItDeJson as unknown as VocabIndex) };
 
 export function booksFor(lang: LanguageId): BookMeta[] {
   return MANIFEST.books.filter((book) => book.language === lang);

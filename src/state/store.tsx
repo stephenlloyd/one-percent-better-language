@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { clampLevel } from '../data';
+import { clampLevel, LANGUAGES } from '../data';
 import type { LanguageId, MasteryGate, ScriptMode, VoiceId } from '../data/types';
 import { schedule, type Grade, type SrsState } from '../srs/sm2';
 import type { FlashCard } from '../srs/cards';
@@ -132,7 +132,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       .then((raw) => {
         if (!alive || !raw) return;
         const parsed = JSON.parse(raw) as Partial<AppState>;
-        const language = parsed.language ?? DEFAULTS.language;
+        const language = LANGUAGES.some((item) => item.id === parsed.language) ? (parsed.language as LanguageId) : DEFAULTS.language;
         const currentWeek = weekIdFor();
         setState({
           ...DEFAULTS,
