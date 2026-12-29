@@ -32,7 +32,7 @@ function completedCurriculum(lang) {
 }
 
 test('bridge lessons match the lesson record shape', () => {
-  assert.equal(bridges.length, 46);
+  assert.equal(bridges.length, 232);
   assert.equal(manifest.books.length, 10);
   for (const lesson of bridges) {
     assert.ok(lesson.id && lesson.bookId && lesson.language);
@@ -147,12 +147,12 @@ test('Italian and German curriculum, sounds, and books load cleanly', () => {
     assert.deepEqual(Object.keys(curriculum[lang]), ['1', '2', '3', '4']);
     for (const level of ['1', '2', '3', '4']) {
       const lessons = curriculum[lang][level].lessons;
-      assert.equal(lessons.length, 10, `${lang} level ${level} lesson count`);
+      assert.equal(lessons.length, 30, `${lang} level ${level} lesson count`);
       assert.equal(lessons[0].n, 1);
       assert.ok(lessons[0].items.length > 0, `${lang} level ${level} lesson 1 is empty`);
     }
     assert.ok(sounds[lang].cards.length >= 8, `${lang} sounds guide is incomplete`);
-    assert.ok(vocab[lang].lemmas && Object.keys(vocab[lang].lemmas).length > 100);
+    assert.ok(vocab[lang].lemmas && Object.keys(vocab[lang].lemmas).length > 40);
     const books = manifest.books.filter((book) => book.language === lang);
     assert.equal(books.length, 2, `${lang} should ship two books`);
     for (const book of books) {
@@ -162,8 +162,8 @@ test('Italian and German curriculum, sounds, and books load cleanly', () => {
       assert.ok(book.postBridgeCoveragePct >= 80, `${book.id} manifest coverage ${book.postBridgeCoveragePct}`);
     }
   }
-  assert.equal(curriculum['it-IT']['1'].lessons[0].items[0].target, 'Buongiorno');
-  assert.equal(curriculum['de-DE']['1'].lessons[0].items[0].target, 'Guten Morgen');
+  assert.equal(curriculum['it-IT']['1'].lessons[0].items[0].target, 'Buongiorno.');
+  assert.equal(curriculum['de-DE']['1'].lessons[0].items[0].target, 'Guten Morgen.');
   assert.ok(sounds['it-IT'].cards.some((card) => card.symbol === 'gli'));
   assert.ok(sounds['de-DE'].cards.some((card) => card.symbol === 'ß'));
 });

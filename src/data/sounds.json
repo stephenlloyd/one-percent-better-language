@@ -92,8 +92,8 @@
     ]
   },
   "ja-JP": {
-    "title": "Lesson 1 hiragana",
-    "intro": "These are the Lesson 1 reading characters. Each card shows the shape, a memory cue, and a word you can already say.",
+    "title": "Hiragana sounds",
+    "intro": "These cards introduce hiragana shapes, a memory cue, and a short word you can say aloud.",
     "cards": [
       {
         "id": "sound-ha",

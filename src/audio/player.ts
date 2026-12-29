@@ -85,7 +85,10 @@ async function cachedUri(lang: LanguageId, voice: VoiceId, text: string): Promis
 }
 
 async function speakFallback(lang: LanguageId, voice: VoiceId, text: string, rate: number) {
-  const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
+  const voices = await Promise.race([
+    Speech.getAvailableVoicesAsync().catch(() => []),
+    new Promise<Speech.Voice[]>((resolve) => setTimeout(() => resolve([]), 400)),
+  ]);
   const locale = lang.toLowerCase();
   const gendered = voices.filter((item) => item.language?.toLowerCase().startsWith(locale.slice(0, 2)));
   const wantFemale = voice === 'female';

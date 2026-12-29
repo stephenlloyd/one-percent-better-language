@@ -100,9 +100,10 @@ async function main() {
   await freshKeep(page, '?trialDay=31');
   await vis(page, 'paywall-screen').waitFor({ timeout: 30000 });
   const paywall = await vis(page, 'paywall-screen').innerText();
-  assert(/One payment of £15\.99/.test(paywall), `Paywall price copy missing: ${paywall}`);
+  assert(/One payment of (£15\.99|€17\.99|\$16\.99)/.test(paywall), `Paywall price copy missing: ${paywall}`);
   assert(/Zero subscriptions, ever/.test(paywall), 'Paywall missing no-subscription copy');
-  assert(/Unlock Forever — £15\.99/.test(paywall), 'Paywall missing unlock CTA');
+  assert(/Unlock Forever — (£15\.99|€17\.99|\$16\.99)/.test(paywall), 'Paywall missing unlock CTA');
+  assert(/You learned \d+ words?/.test(paywall), 'Paywall missing learned-words recap');
   const words = await vis(page, 'paywall-words').innerText();
   const lessons = await vis(page, 'paywall-lessons').innerText();
   const streak = await vis(page, 'paywall-streak').innerText();

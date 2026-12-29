@@ -1,4 +1,4 @@
-import { languageMeta, lessonFor, lessonsFor } from '../data';
+import { lessonFor, lessonsFor, visibleLevels } from '../data';
 import type { LanguageId } from '../data/types';
 import { cardsFromLesson, dueQueue, studiedLessonKeys, type FlashCard, type LessonProgressMap } from './cards';
 import type { SrsState } from './sm2';
@@ -16,7 +16,7 @@ export type DeckLesson = {
 
 function languageLessons(lang: LanguageId) {
   const rows: { level: number; lesson: ReturnType<typeof lessonsFor>[number]; cards: FlashCard[] }[] = [];
-  for (const level of languageMeta(lang).levels) {
+  for (const level of visibleLevels(lang)) {
     for (const lesson of lessonsFor(lang, level)) {
       rows.push({ level, lesson, cards: cardsFromLesson(lang, level, lesson) });
     }

@@ -1,6 +1,14 @@
 import { Platform } from 'react-native';
 import Purchases, { LOG_LEVEL, PACKAGE_TYPE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
-import { FALLBACK_PRICE, LIFETIME_ENTITLEMENT, LIFETIME_PACKAGE, LIFETIME_PRODUCT } from './trial';
+import { fallbackPriceFor, FALLBACK_PRICE, LIFETIME_ENTITLEMENT, LIFETIME_PACKAGE, LIFETIME_PRODUCT } from './trial';
+
+function localFallback(): string {
+  try {
+    return fallbackPriceFor(Intl.DateTimeFormat().resolvedOptions().locale);
+  } catch {
+    return FALLBACK_PRICE;
+  }
+}
 
 export type PurchaseResult =
   | { kind: 'purchased' }
@@ -30,10 +38,10 @@ function apiKey(): string {
   return Platform.OS === 'ios' ? IOS_KEY : ANDROID_KEY;
 }
 
-function snapshotFrom(info: CustomerInfo | null, priceString = FALLBACK_PRICE): BillingSnapshot {
+function snapshotFrom(info: CustomerInfo | null, priceString = localFallback()): BillingSnapshot {
   return {
     lifetime: Boolean(info?.entitlements.active[LIFETIME_ENTITLEMENT]),
-    priceString: priceString || FALLBACK_PRICE,
+    priceString: priceString || localFallback(),
     firstSeen: info?.firstSeen ?? null,
   };
 }

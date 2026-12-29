@@ -107,8 +107,8 @@ async function main() {
   await vis(page, 'level-1').click();
   await vis(page, 'lesson-3').click();
   await vis(page, 'lesson-notice').waitFor();
-  const soon = await vis(page, 'lesson-notice').innerText();
-  assert(soon.includes('Coming Soon') || soon.toLowerCase().includes('coming soon'), 'Coming soon notice missing');
+  const locked = await vis(page, 'lesson-notice').innerText();
+  assert(/Pass the previous lesson/.test(locked), `Locked lesson notice missing: ${locked}`);
   await page.getByRole('button', { name: 'OK', exact: true }).click();
 
   await chooseLanguage(page, 'es-ES');
@@ -147,11 +147,11 @@ async function main() {
   await vis(page, 'level-4').click();
   await vis(page, 'lesson-kind-1').waitFor();
   const readingKind = await vis(page, 'lesson-kind-1').innerText();
-  assert(readingKind.includes('Reading & Listening'), `Expected reading badge, got ${readingKind}`);
+  assert(readingKind.includes('Full Lesson'), `Expected spoken badge, got ${readingKind}`);
   await vis(page, 'lesson-1').click();
   await vis(page, 'lesson-kind-badge').waitFor();
   const badge = await vis(page, 'lesson-kind-badge').innerText();
-  assert(/reading & listening/i.test(badge), `Reading lesson badge missing: ${badge}`);
+  assert(/level 4/i.test(badge), `Spoken lesson badge missing: ${badge}`);
   await finishLesson(page, {
     shotAtSpeak: false,
     shotAtStart: true,
@@ -231,7 +231,7 @@ async function main() {
   await vis(page, 'lesson-1').click();
   await vis(page, 'lesson-kind-badge').waitFor();
   const jaReading = await vis(page, 'lesson-kind-badge').innerText();
-  assert(/reading & listening/i.test(jaReading), `Expected Japanese reading lesson, got ${jaReading}`);
+  assert(/level 2/i.test(jaReading), `Expected Japanese spoken lesson, got ${jaReading}`);
   for (let guard = 0; guard < 8; guard += 1) {
     if (await page.locator('[data-testid="reading-line"]').count()) break;
     await solveStep(page);

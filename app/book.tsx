@@ -9,7 +9,7 @@ import { loadBook } from '../src/data/books/loadBook';
 import { coveragePercent, highlightSentence } from '../src/books/coverage';
 import { cardIdFor, knownSetFor } from '../src/books/known';
 import { foldLemma, isPunctuationToken, tokenDisplay } from '../src/books/text';
-import type { BookSentence, BookToken, HighlightMode, ReaderFont, ReaderScript } from '../src/books/types';
+import type { BookSentence, BookToken, ReaderFont, ReaderScript } from '../src/books/types';
 import { cardsForLanguage } from '../src/srs/deck';
 import { useStore } from '../src/state/store';
 import { colors, radius } from '../src/theme';
@@ -20,11 +20,6 @@ const SCRIPTS: { id: ReaderScript; label: string }[] = [
   { id: 'kana', label: 'Kana' },
   { id: 'both', label: 'Kana + Romaji' },
   { id: 'romaji', label: 'Romaji' },
-];
-const MODES: { id: HighlightMode; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'new', label: 'New Only' },
-  { id: 'clean', label: 'Clean' },
 ];
 
 function chapterSentences(chapter: { paragraphs: { sentences: BookSentence[] }[] }): BookSentence[] {
@@ -250,16 +245,13 @@ function BookRoute() {
       </View>
 
       <View style={styles.toolbar}>
-        {MODES.map((mode) => (
-          <Pressable
-            key={mode.id}
-            testID={`highlight-${mode.id}`}
-            onPress={() => store.setHighlightMode(mode.id)}
-            style={[styles.pill, store.highlightMode === mode.id && styles.pillOn]}
-          >
-            <Text style={[styles.pillText, store.highlightMode === mode.id && styles.pillTextOn]}>{mode.label}</Text>
-          </Pressable>
-        ))}
+        <Pressable
+          testID="highlight-known"
+          onPress={() => store.setHighlightMode(store.highlightMode === 'all' ? 'new' : 'all')}
+          style={[styles.pill, store.highlightMode === 'all' && styles.pillOn]}
+        >
+          <Text style={[styles.pillText, store.highlightMode === 'all' && styles.pillTextOn]}>Show known</Text>
+        </Pressable>
         <Pressable testID="chapter-picker" onPress={() => setPicker((value) => !value)} style={styles.pill}>
           <Text style={styles.pillText}>Chapters</Text>
         </Pressable>
@@ -536,7 +528,7 @@ const styles = StyleSheet.create({
   tokenRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 4 },
   token: { borderRadius: 8, paddingHorizontal: 3, paddingVertical: 2, alignItems: 'center' },
   known: { backgroundColor: '#D7FFB8' },
-  fresh: { backgroundColor: '#FFE08A' },
+  fresh: { borderBottomWidth: 3, borderBottomColor: '#E0A100', borderRadius: 0 },
   tokenText: { fontFamily: 'Nunito_700Bold', color: colors.ink },
   ruby: { fontFamily: 'Nunito_700Bold', fontSize: 10, color: colors.greenShadow },
   romaji: { fontFamily: 'Nunito_700Bold', fontSize: 11, color: colors.muted },

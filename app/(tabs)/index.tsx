@@ -4,7 +4,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Chiclet } from '../../src/components/Chiclet';
 import { ScriptToggle } from '../../src/components/ScriptToggle';
-import { languageMeta, lessonsFor, playableLessons, previousPlayable, progressKey } from '../../src/data';
+import { languageMeta, lessonsFor, playableLessons, previousPlayable, progressKey, visibleLevels } from '../../src/data';
 import { dueForLanguage } from '../../src/srs/deck';
 import type { LessonRecord } from '../../src/data/types';
 import { useStore } from '../../src/state/store';
@@ -14,7 +14,6 @@ const SHIFTS = [-36, 52, -20, -64, 28, 40, -48, 16];
 
 function kindLabel(lesson: LessonRecord): string {
   if (lesson.kind === 'reading') return 'Reading & Listening';
-  if (lesson.kind === 'soon') return 'Coming Soon';
   return 'Full Lesson';
 }
 
@@ -42,10 +41,6 @@ export default function LearnScreen() {
   }, [playable, store.freeBrowse, store.language, store.level, store.progress]);
 
   function openLesson(lesson: LessonRecord) {
-    if (lesson.kind === 'soon') {
-      setNotice(`Lesson ${lesson.n} is coming soon. No verified transcript is loaded for this lesson yet.`);
-      return;
-    }
     if (!unlocked.has(lesson.n)) {
       setNotice(`Pass the previous lesson to unlock Lesson ${lesson.n}, or turn on Free Browse in Settings.`);
       return;
@@ -86,7 +81,7 @@ export default function LearnScreen() {
 
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.levels} testID="level-selector">
-          {meta.levels.map((level) => {
+          {visibleLevels(store.language).map((level) => {
             const on = store.level === level;
             const levelPlayable = playableLessons(store.language, level);
             const levelPassed = levelPlayable.filter((lesson) => store.progress[progressKey(store.language, level, lesson.n)]?.passed).length;
@@ -149,11 +144,11 @@ export default function LearnScreen() {
         </Pressable>
 
         <View style={styles.path}>
-          {lessons.map((lesson, index) => {
+          {lessons.filter((lesson) => lesson.kind !== 'soon').map((lesson, index) => {
             const passed = Boolean(store.progress[progressKey(store.language, store.level, lesson.n)]?.passed);
-            const soon = lesson.kind === 'soon';
-            const locked = !soon && !unlocked.has(lesson.n);
-            const active = !soon && !locked && !passed && lesson.n === nextLesson?.n;
+            const soon = false;
+            const locked = !unlocked.has(lesson.n);
+            const active = !locked && !passed && lesson.n === nextLesson?.n;
             return (
               <View key={lesson.n} style={[styles.nodeRow, { transform: [{ translateX: SHIFTS[index % SHIFTS.length] }] }]}>
                 <Pressable

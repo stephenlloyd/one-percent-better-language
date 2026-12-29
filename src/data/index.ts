@@ -27,8 +27,18 @@ export function languageMeta(id: LanguageId): LanguageMeta {
   return LANGUAGES.find((item) => item.id === id) ?? LANGUAGES[0];
 }
 
+export function levelIsComplete(lang: LanguageId, level: number): boolean {
+  const lessons = CURRICULUM[lang]?.[String(level)]?.lessons ?? [];
+  return lessons.length === 30 && lessons.every((lesson) => lesson.kind !== 'soon' && lesson.items.length > 0);
+}
+
+export function visibleLevels(lang: LanguageId): number[] {
+  const ready = languageMeta(lang).levels.filter((level) => levelIsComplete(lang, level));
+  return ready.length ? ready : [languageMeta(lang).levels[0]];
+}
+
 export function clampLevel(lang: LanguageId, level: number): number {
-  const levels = languageMeta(lang).levels;
+  const levels = visibleLevels(lang);
   return levels.includes(level) ? level : levels[0];
 }
 

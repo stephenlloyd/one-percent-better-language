@@ -129,27 +129,29 @@ async function main() {
 
     await vis(page, `book-read-${lang.book}`).click();
     await vis(page, 'book-reader').waitFor({ timeout: 30000 });
+    const mode = await page.evaluate(() => JSON.parse(localStorage.getItem('opb-state-v2') || '{}').highlightMode);
+    if (mode === 'all') await vis(page, 'highlight-known').click();
     const marks = await page.locator('[data-testid^="token-"]:visible').evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('aria-label')),
     );
-    assert(marks.includes('known'), `${lang.id} reader missing known highlights`);
+    assert(!marks.includes('known'), `${lang.id} default reader still showed known highlights`);
     assert(marks.includes('new'), `${lang.id} reader missing new highlights`);
+    const underline = await page.locator('[data-testid^="token-"][aria-label="new"]:visible').first().evaluate((node) => getComputedStyle(node).borderBottomColor);
+    assert(underline === 'rgb(224, 161, 0)', `${lang.id} new highlight underline was ${underline}`);
+    await vis(page, 'highlight-known').click();
+    const shown = await page.locator('[data-testid^="token-"]:visible').evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('aria-label')),
+    );
+    assert(shown.includes('known'), `${lang.id} Show known did not reveal known highlights`);
     const colors = await highlightColors(page);
     assert(colors.known === 'rgb(215, 255, 184)', `${lang.id} known highlight was ${colors.known}`);
-    assert(colors.fresh === 'rgb(255, 224, 138)', `${lang.id} new highlight was ${colors.fresh}`);
     assert(!colors.punct || colors.punct === 'rgba(0, 0, 0, 0)' || colors.punct === 'transparent', `${lang.id} punctuation was highlighted: ${colors.punct}`);
 
-    await vis(page, 'highlight-new').click();
+    await vis(page, 'highlight-known').click();
     const newOnly = await page.locator('[data-testid^="token-"]:visible').evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('aria-label')),
     );
-    assert(!newOnly.includes('known'), `${lang.id} New Only still showed known highlights`);
-    await vis(page, 'highlight-clean').click();
-    const clean = await page.locator('[data-testid^="token-"]:visible').evaluateAll((nodes) =>
-      nodes.map((node) => node.getAttribute('aria-label')),
-    );
-    assert(clean.every((mark) => mark === 'plain'), `${lang.id} Clean mode still highlighted words`);
-    await vis(page, 'highlight-all').click();
+    assert(!newOnly.includes('known'), `${lang.id} hiding known words still showed known highlights`);
 
     await vis(page, 'translation-toggle').click();
     await page.locator('[data-testid^="translation-"]:visible').first().waitFor();
@@ -170,7 +172,11 @@ async function main() {
     await vis(page, 'word-mark-known').click();
     await page.waitForTimeout(250);
     const flipped = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
-    assert(flipped === 'known', `${lang.id} marked word did not flip to known`);
+    assert(flipped === 'plain', `${lang.id} marked word stayed highlighted: ${flipped}`);
+    await vis(page, 'word-close').click();
+    await vis(page, 'highlight-known').click();
+    const shownKnown = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
+    assert(shownKnown === 'known', `${lang.id} marked word did not flip to known`);
     const folded = lemma.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
     const sameLemma = await page.locator('[data-testid^="token-"]').evaluateAll((nodes, key) => {
       return nodes
@@ -179,7 +185,7 @@ async function main() {
     }, folded);
     const contentMarks = sameLemma.filter((mark) => mark !== 'plain');
     assert(contentMarks.length > 0 && contentMarks.every((mark) => mark === 'known'), `${lang.id} lemma ${folded} did not flip everywhere: ${sameLemma.join(',')}`);
-    await vis(page, 'word-close').click();
+    await vis(page, 'highlight-known').click();
 
     await vis(page, 'audio-next').click();
     const afterNext = await vis(page, 'audio-sentence').innerText();
@@ -189,6 +195,7 @@ async function main() {
     await vis(page, 'book-reader').waitFor({ timeout: 30000 });
     const resumed = await vis(page, 'audio-sentence').innerText();
     assert(/Sentence 2 /.test(resumed), `${lang.id} reader did not resume the saved sentence: ${resumed}`);
+    await vis(page, 'highlight-known').click();
     const persistedMark = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
     assert(persistedMark === 'known', `${lang.id} known mark did not persist after reload`);
     const persisted = await page.evaluate(() => localStorage.getItem('opb-state-v2'));

@@ -1,6 +1,16 @@
 export const TRIAL_DAYS = 30;
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const FALLBACK_PRICE = '£15.99';
+export const LOCAL_PRICES = { gbp: '£15.99', eur: '€17.99', usd: '$16.99' } as const;
+
+export function fallbackPriceFor(locale?: string | null): string {
+  const value = (locale ?? '').toLowerCase();
+  if (value.startsWith('en-gb') || value === 'en-gb' || value.startsWith('en_gb')) return LOCAL_PRICES.gbp;
+  if (value.startsWith('en-us') || value.startsWith('en_us')) return LOCAL_PRICES.usd;
+  if (/^(pt|es|fr|it|de|en-ie|nl|fi|el)/.test(value)) return LOCAL_PRICES.eur;
+  if (value.startsWith('ja')) return LOCAL_PRICES.usd;
+  return LOCAL_PRICES.gbp;
+}
 export const LIFETIME_ENTITLEMENT = 'lifetime_unlock';
 export const LIFETIME_PACKAGE = '$rc_lifetime';
 export const LIFETIME_PRODUCT = 'onepercentbetter_lifetime_unlock';

@@ -5,7 +5,7 @@ import { playClip } from '../../src/audio/player';
 import { Chiclet } from '../../src/components/Chiclet';
 import { KanaFlashcardDeck } from '../../src/components/KanaCourse';
 import { ScriptToggle } from '../../src/components/ScriptToggle';
-import { languageMeta } from '../../src/data';
+import { languageMeta, visibleLevels } from '../../src/data';
 import { scriptLabel } from '../../src/data/script';
 import type { LanguageId } from '../../src/data/types';
 import { cardsForLanguage, cardsForLesson, deckLessons, dueForLanguage, DUE_CAP, studiedCount } from '../../src/srs/deck';
@@ -197,9 +197,9 @@ export default function CardsScreen() {
             ) : (
               <View style={styles.panel} testID="lesson-panel">
                 <Text style={styles.title}>By Level & Lesson</Text>
-                <Text style={styles.intro}>Pick a verified lesson deck. Lesson 1 is ready immediately.</Text>
+                <Text style={styles.intro}>Pick a lesson deck. Lesson 1 is ready immediately.</Text>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.levels}>
-                  {meta.levels.map((value) => {
+                  {visibleLevels(store.language).map((value) => {
                     const on = level === value;
                     return (
                       <Pressable

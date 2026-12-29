@@ -199,8 +199,8 @@ export default function LessonScreen() {
     return (
       <View style={[styles.screen, styles.complete, { paddingTop: insets.top }]} testID="lesson-unavailable">
         <Image source={require('../assets/mascot/quokka-encourage.png')} style={styles.completeMascot} />
-        <Text style={styles.completeTitle}>Coming Soon</Text>
-        <Text style={styles.completeSub}>No verified transcript is loaded for this lesson yet.</Text>
+        <Text style={styles.completeTitle}>Lesson unavailable</Text>
+        <Text style={styles.completeSub}>This lesson is not part of the current course.</Text>
         <Chiclet testID="complete-continue" label="BACK" tone="green" onPress={() => router.replace(exitHref)} />
       </View>
     );

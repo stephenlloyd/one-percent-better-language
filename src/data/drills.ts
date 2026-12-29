@@ -199,6 +199,10 @@ export function buildDrills(
 
   steps.push(listenStep(at(0), pool, seed + 1, 'What does this mean?'));
   steps.push(listenStep(at(1), pool, seed + 2, 'What does this mean?'));
+  if (lesson.reading[0]) {
+    const readingPool = unique([...lesson.items, ...lesson.reading]);
+    steps.push(readStep(lesson.reading[0], readingPool, seed + 12));
+  }
   steps.push(buildStep(at(2), pool, lang, seed + 3) ?? listenStep(at(2), pool, seed + 3, 'What does this mean?'));
   steps.push(clozeStep(at(3), pool, lang, seed + 4) ?? recallStep(at(3), pool, seed + 4));
   const match = matchPairs(pool, seed + 5);

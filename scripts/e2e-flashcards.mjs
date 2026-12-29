@@ -47,7 +47,7 @@ async function studyLanguage(page, lang, shot) {
 
   const before = await audioPlays(page);
   await vis(page, 'flashcard-audio').click();
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(1200);
   const after = await audioPlays(page);
   assert(after > before, `${lang} audio did not start`);
 

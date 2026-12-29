@@ -160,7 +160,7 @@ export default function SettingsScreen() {
             <Text style={[styles.segmentText, store.freeBrowse && styles.segmentTextOn]}>Free</Text>
           </Pressable>
         </View>
-        <Text style={styles.help}>A lesson counts as passed when accuracy reaches this gate. Free Browse opens every verified lesson.</Text>
+        <Text style={styles.help}>A lesson counts as passed when accuracy reaches this gate. Free Browse opens every lesson.</Text>
 
         <View style={styles.toggleRow}>
           <View style={{ flex: 1 }}>

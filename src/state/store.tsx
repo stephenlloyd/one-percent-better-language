@@ -84,7 +84,7 @@ const DEFAULTS: AppState = {
   knownLemmas: {},
   bookCards: [],
   bookProgress: {},
-  highlightMode: 'all',
+  highlightMode: 'new',
   readerScript: 'furigana',
   readerFont: 'm',
   showTranslations: false,
@@ -150,7 +150,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           knownLemmas: parsed.knownLemmas ?? {},
           bookCards: Array.isArray(parsed.bookCards) ? parsed.bookCards : [],
           bookProgress: parsed.bookProgress ?? {},
-          highlightMode: parsed.highlightMode === 'new' || parsed.highlightMode === 'clean' ? parsed.highlightMode : 'all',
+          highlightMode: parsed.highlightMode === 'all' || parsed.highlightMode === 'clean' ? parsed.highlightMode : 'new',
           readerScript:
             parsed.readerScript === 'romaji' || parsed.readerScript === 'kana' || parsed.readerScript === 'both' || parsed.readerScript === 'furigana'
               ? parsed.readerScript

@@ -69,6 +69,8 @@ async function finishBridge(page) {
 async function openReaderFlow(page, lang, bookId, { full }) {
   await vis(page, `book-read-${bookId}`).click();
   await vis(page, 'book-reader').waitFor({ timeout: 60000 });
+  const mode = await page.evaluate(() => JSON.parse(localStorage.getItem('opb-state-v2') || '{}').highlightMode);
+  if (mode === 'all') await vis(page, 'highlight-known').click();
   if (full) {
     const shot = lang === 'it-IT' ? 'italian-reader.png' : lang === 'de-DE' ? 'german-reader.png' : null;
     if (shot) await page.screenshot({ path: path.join(ARTIFACTS, shot), fullPage: true });
@@ -76,7 +78,7 @@ async function openReaderFlow(page, lang, bookId, { full }) {
   const marks = await page.locator('[data-testid^="token-"]:visible').evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute('aria-label')),
   );
-  assert(marks.includes('known'), `${lang} ${bookId} reader missing known highlights`);
+  assert(!marks.includes('known'), `${lang} ${bookId} default reader still showed known highlights`);
   assert(marks.includes('new'), `${lang} ${bookId} reader missing new highlights`);
   assert(!(await overflow(page)), `${lang} ${bookId} reader overflowed`);
   if (!full) {
@@ -100,8 +102,11 @@ async function openReaderFlow(page, lang, bookId, { full }) {
   await vis(page, 'word-mark-known').click();
   await page.waitForTimeout(250);
   const flipped = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
-  assert(flipped === 'known', `${lang} marked word did not flip to known`);
+  assert(flipped === 'plain', `${lang} marked word stayed highlighted: ${flipped}`);
   await vis(page, 'word-close').click();
+  await vis(page, 'highlight-known').click();
+  const shownKnown = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
+  assert(shownKnown === 'known', `${lang} marked word did not flip to known`);
 
   await vis(page, 'audio-next').click();
   const afterNext = await vis(page, 'audio-sentence').innerText();
@@ -116,7 +121,11 @@ async function openReaderFlow(page, lang, bookId, { full }) {
   await vis(page, 'book-reader').waitFor({ timeout: 60000 });
   const resumed = await vis(page, 'audio-sentence').innerText();
   assert(/Sentence 2 /.test(resumed), `${lang} reader did not resume: ${resumed}`);
-  const persistedMark = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
+  let persistedMark = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
+  if (persistedMark !== 'known') {
+    await vis(page, 'highlight-known').click();
+    persistedMark = await page.locator(`[data-testid="${tokenId}"]`).getAttribute('aria-label');
+  }
   assert(persistedMark === 'known', `${lang} known mark did not persist after reload`);
   const persisted = await page.evaluate(() => localStorage.getItem('opb-state-v2'));
   assert(persisted && persisted.includes(lemma), `${lang} known lemma did not persist`);
@@ -186,7 +195,7 @@ async function main() {
     await vis(page, 'lesson-screen').waitFor({ timeout: 20000 });
     const lessonText = await vis(page, 'lesson-screen').innerText();
     assert(/level 1 · lesson 1/i.test(lessonText), `${lang.id} lesson 1 did not open: ${lessonText.slice(0, 160)}`);
-    assert(lessonText.includes(lang.lesson === 'Buongiorno' ? 'Good morning / Good day' : 'Good morning'), `${lang.id} lesson 1 used the wrong curriculum`);
+    assert(lessonText.includes('Good morning'), `${lang.id} lesson 1 used the wrong curriculum`);
     const opened = await page.evaluate(() => window.__opbLesson);
     assert(opened && opened.type, `${lang.id} lesson 1 did not expose a drill step`);
     await solveStep(page);
@@ -271,8 +280,8 @@ async function main() {
   await page.goto(`${BASE}/?trialDay=31`, { waitUntil: 'networkidle', timeout: 120000 });
   await vis(page, 'paywall-screen').waitFor({ timeout: 30000 });
   const paywall = await vis(page, 'paywall-screen').innerText();
-  assert(/One payment of £15\.99/.test(paywall), 'Day 31 paywall missing price copy');
-  assert(/All six languages/.test(paywall), 'Day 31 paywall still lists the old language count');
+  assert(/One payment of (£15\.99|€17\.99|\$16\.99)/.test(paywall), 'Day 31 paywall missing price copy');
+  assert(/You learned \d+ words?/.test(paywall), 'Day 31 paywall missing learned-words recap');
   assert(/Zero subscriptions, ever/.test(paywall), 'Day 31 paywall missing no-subscription copy');
   await page.screenshot({ path: path.join(ARTIFACTS, 'six-languages-day-31.png'), fullPage: true });
 
