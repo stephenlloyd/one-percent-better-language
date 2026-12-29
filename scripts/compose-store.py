@@ -33,8 +33,8 @@ CHALK = str(ROOT / "store/fonts/Caveat-Regular.ttf")
 
 # Inner chalkboard on r12-cafe-order-r12b.jpg, clockwise from top-left.
 BOARD_QUAD = [(448, 78), (688, 66), (678, 448), (442, 458)]
-# Inner tablet screen on r12-tablet-close.jpg, clockwise from top-left.
-TABLET_QUAD = [(100, 616), (454, 646), (476, 948), (112, 910)]
+# Inner tablet screen on r12-tablet-older-man.jpg, clockwise from top-left.
+TABLET_QUAD = [(272, 708), (679, 699), (588, 943), (176, 962)]
 HEADLINE_WIDTH = 1096  # ~85% of 1290
 HEADLINE_X = 72
 
@@ -285,7 +285,19 @@ def underlined_sentence(canvas: Image.Image, kicker: str, words: list[tuple[str,
         if fresh:
             draw.line((x, y + 56, x + width, y + 56), fill=GOLD, width=5)
         x += width + 14
-    draw.text((x0 + 40, y + 84), gloss, font=font(SANS, 30), fill=MUTED)
+    gloss_font = font(SANS, 30)
+    gloss_y = y + 84
+    line = ""
+    for word in gloss.split():
+        trial = word if not line else f"{line} {word}"
+        if draw.textlength(trial, font=gloss_font) <= (x1 - x0 - 80):
+            line = trial
+        else:
+            draw.text((x0 + 40, gloss_y), line, font=gloss_font, fill=MUTED)
+            gloss_y += 38
+            line = word
+    if line:
+        draw.text((x0 + 40, gloss_y), line, font=gloss_font, fill=MUTED)
     play_button(draw, x0 + 80, y + 188)
     waveform(draw, x0 + 140, y + 146, x1 - x0 - 200, 84)
     draw.text((x0 + 40, y1 - 62), footer, font=font(SANS_SEMI, 26), fill=ACCENT)
@@ -340,79 +352,79 @@ def paint_chalkboard(photo: Image.Image) -> Image.Image:
     return out.convert("RGB")
 
 
-def reader_screen(locale: str) -> Image.Image:
-    canvas = Image.new("RGB", (1170, 980), CREAM)
-    draw = ImageDraw.Draw(canvas)
-    draw.rectangle((0, 0, 1170, 148), fill=PAPER)
-    draw.line((0, 148, 1170, 148), fill=LINE, width=2)
-    draw.text((36, 22), "Books", font=font(SANS_BOLD, 30), fill=ACCENT)
-    draw.text((36, 62), "Donna Mimma", font=font(DISPLAY, 52), fill=INK)
-    known = "8% known" if locale == "en-GB" else "8% conocido"
-    draw.text((1134, 86), known, font=font(SANS_SEMI, 28), fill=MUTED, anchor="ra")
+# Passage and marks from src/data/books/books/pt-o-tesouro.json, sentence ch-3-p12-s1.
+# New words are lemmas outside the book's curriculumKnownLemmas set.
+TESOURO_ACTIVE = [
+    ("O", False),
+    ("tesouro", True),
+    ("ainda", False),
+    ("lá", True),
+    ("está,", False),
+    ("na", False),
+    ("mata", True),
+    ("de", False),
+    ("Roquelanes.", True),
+]
+TESOURO_EN = "The treasure is still there in the woods of Roquelanes."
+TESOURO_ES = "El tesoro sigue allí, en el bosque de Roquelanes."
 
-    pills = [
-        ("Show known" if locale == "en-GB" else "Mostrar conocidas", False),
-        ("Chapters" if locale == "en-GB" else "Capítulos", False),
-        ("M", True),
-        ("English" if locale == "en-GB" else "Español", False),
-    ]
-    x = 28
-    y = 168
+
+def reader_screen(locale: str) -> Image.Image:
+    # Header, pills, and coverage label follow app/book.tsx.
+    # The reader always glosses in English. baselineCoveragePct 62.13 displays as 62.1% known.
+    del locale
+    canvas = Image.new("RGB", (1324, 800), CREAM)
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((0, 0, 1324, 148), fill=PAPER)
+    draw.line((0, 148, 1324, 148), fill=LINE, width=2)
+    draw.text((28, 14), "Books", font=font(SANS_BOLD, 28), fill=ACCENT)
+    draw.text((148, 18), "O Tesouro", font=font(DISPLAY, 46), fill=INK)
+    draw.text((148, 82), "62.1% known · Capítulo III", font=font(SANS_SEMI, 28), fill=MUTED)
+
+    pills = [("Show known", False), ("Chapters", False), ("S", False), ("M", True), ("L", False), ("English", True)]
+    x = 24
+    y = 164
     for label, on in pills:
         face = font(SANS_BOLD, 26)
         tw = draw.textlength(label, font=face)
-        box = (x, y, x + tw + 32, y + 48)
-        draw.rounded_rectangle(box, radius=16, fill=ACCENT if on else PAPER, outline=ACCENT if on else LINE, width=2)
-        draw.text((x + 16, y + 8), label, font=face, fill=WHITE if on else INK)
-        x += tw + 44
+        box = (x, y, x + tw + 28, y + 48)
+        draw.rounded_rectangle(box, radius=14, fill=ACCENT if on else PAPER, outline=ACCENT if on else LINE, width=2)
+        draw.text((x + 14, y + 8), label, font=face, fill=WHITE if on else INK)
+        x += tw + 40
 
     def sentence_card(top: int, height: int, words: list[tuple[str, bool]], gloss: str, active: bool, size: int) -> None:
         fill = (251, 246, 241) if active else PAPER
-        draw.rounded_rectangle((28, top, 1142, top + height), radius=24, fill=fill, outline=GOLD if active else LINE, width=4 if active else 2)
+        draw.rounded_rectangle((24, top, 1248, top + height), radius=22, fill=fill, outline=GOLD if active else LINE, width=4 if active else 2)
         face = font(SANS_SEMI, size)
-        x = 56
+        x = 48
         y = top + 28
-        line_h = int(size * 1.35)
+        line_h = int(size * 1.38)
         for word, fresh in words:
             width = draw.textlength(word, font=face)
-            if x + width > 1110:
-                x = 56
+            if x + width > 1220:
+                x = 48
                 y += line_h
             draw.text((x, y), word, font=face, fill=INK)
             if fresh:
-                draw.line((x, y + size + 6, x + width, y + size + 6), fill=GOLD, width=7)
-            x += width + 16
-        hint = "Show English" if locale == "en-GB" else "Mostrar español"
-        hint_y = top + height - (92 if active else 56)
-        draw.text((56, hint_y), hint, font=font(SANS_SEMI, 28), fill=MUTED)
+                draw.line((x, y + size + 5, x + width, y + size + 5), fill=GOLD, width=6)
+            x += width + 14
+        hint_y = top + height - (78 if active else 46)
+        draw.text((48, hint_y), "Show English", font=font(SANS_SEMI, 24), fill=MUTED)
         if active:
-            draw.text((56, hint_y + 38), gloss, font=font(SANS_SEMI, 30), fill=INK)
+            draw.text((48, hint_y + 32), gloss, font=font(SANS_SEMI, 26), fill=INK)
 
-    sentence_card(
-        236,
-        340,
-        [("ma", False), ("c'è", True), ("pure", True), ("la", False), ("luna,", False), ("di", False), ("notte,", True), ("le", False), ("stelle.", True)],
-        "But there is also the moon, at night, the stars." if locale == "en-GB" else "También está la luna, de noche, las estrellas.",
-        True,
-        58,
-    )
-    sentence_card(
-        596,
-        200,
-        [("Il", False), ("pranzo", False), ("di", False), ("nozze,", True), ("preparato", True)],
-        "",
-        False,
-        48,
-    )
+    sentence_card(228, 438, TESOURO_ACTIVE, TESOURO_EN, True, 52)
 
-    draw.rectangle((0, 820, 1170, 980), fill=PAPER)
-    draw.line((0, 820, 1170, 820), fill=LINE, width=2)
-    draw.rounded_rectangle((36, 856, 230, 940), radius=22, fill=CREAM, outline=LINE, width=2)
-    draw.text((133, 898), "Prev", font=font(SANS_BOLD, 32), fill=INK, anchor="mm")
-    draw.rounded_rectangle((420, 850, 750, 946), radius=30, fill=ACCENT)
-    draw.text((585, 898), "Play", font=font(SANS_BOLD, 36), fill=WHITE, anchor="mm")
-    draw.rounded_rectangle((940, 856, 1134, 940), radius=22, fill=CREAM, outline=LINE, width=2)
-    draw.text((1037, 898), "Next", font=font(SANS_BOLD, 32), fill=INK, anchor="mm")
+    draw.rectangle((0, 692, 1324, 800), fill=PAPER)
+    draw.line((0, 692, 1324, 692), fill=LINE, width=2)
+    draw.rounded_rectangle((28, 716, 196, 780), radius=18, fill=CREAM, outline=LINE, width=2)
+    draw.text((112, 748), "Prev", font=font(SANS_BOLD, 28), fill=INK, anchor="mm")
+    draw.rounded_rectangle((430, 712, 700, 784), radius=26, fill=ACCENT)
+    draw.text((565, 748), "Play", font=font(SANS_BOLD, 30), fill=WHITE, anchor="mm")
+    draw.rounded_rectangle((860, 716, 1028, 780), radius=18, fill=CREAM, outline=LINE, width=2)
+    draw.text((944, 748), "Next", font=font(SANS_BOLD, 28), fill=INK, anchor="mm")
+    draw.rounded_rectangle((1060, 716, 1228, 780), radius=18, fill=CREAM, outline=LINE, width=2)
+    draw.text((1144, 748), "1.0×", font=font(SANS_BOLD, 28), fill=INK, anchor="mm")
     return canvas
 
 
@@ -450,15 +462,44 @@ def paint_bus_sign(photo: Image.Image) -> Image.Image:
     return out
 
 
+def place_tablet_photo(photo: Image.Image) -> Image.Image:
+    """Scale the recast tablet photo to the store width and leave wall above the headline."""
+    scale = W / photo.width
+    scaled = photo.resize((W, round(photo.height * scale)), Image.Resampling.LANCZOS)
+    top = 620
+    src = np.asarray(scaled).astype(np.float32)
+    canvas = np.zeros((H, W, 3), dtype=np.float32)
+    # Continue each wall column upward so the headline sits on the same plaster.
+    wall = src[:16].mean(axis=0)
+    canvas[:top] = wall
+    canvas[top : top + scaled.height] = src
+    fade = 48
+    for i in range(fade):
+        t = i / max(fade - 1, 1)
+        canvas[top + i] = wall * (1 - t) + src[i] * t
+    bottom = top + scaled.height
+    if bottom < H:
+        # Stretch the lower sweater and chair out of frame. Do not mirror, which repeats the cuffs.
+        need = H - bottom
+        band = Image.fromarray(np.clip(src[-20:], 0, 255).astype(np.uint8))
+        stretched = band.resize((W, need), Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(7))
+        canvas[bottom:] = np.asarray(stretched).astype(np.float32)
+        seam = 24
+        for i in range(min(seam, need)):
+            t = i / max(seam - 1, 1)
+            canvas[bottom + i] = src[-1] * (1 - t) + canvas[bottom + i] * t
+    return Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
+
+
 def prepare_backgrounds() -> dict[str, Image.Image]:
     cafe = paint_chalkboard(Image.open(ASSETS / "r12-cafe-order-r12b.jpg").convert("RGB"))
     cafe_store = extend_top_sky(cafe, 400)
     bus = paint_bus_sign(Image.open(ASSETS / "r12-bus-stop-sunny.jpg").convert("RGB"))
     walk = Image.open(ASSETS / "r12-walk-speak-low.jpg").convert("RGB")
     train = Image.open(ASSETS / "store-train-commute.jpg").convert("RGB")
-    tablet_src = Image.open(ASSETS / "r12-tablet-close.jpg").convert("RGB")
-    tablet_en = extend_top_columns(paint_tablet(tablet_src, "en-GB"), 340)
-    tablet_es = extend_top_columns(paint_tablet(tablet_src, "es-ES"), 340)
+    tablet_src = Image.open(ASSETS / "r12-tablet-older-man.jpg").convert("RGB")
+    tablet_en = place_tablet_photo(paint_tablet(tablet_src, "en-GB"))
+    tablet_es = place_tablet_photo(paint_tablet(tablet_src, "es-ES"))
     debug = OUT / "r12-debug"
     debug.mkdir(parents=True, exist_ok=True)
     cafe.save(debug / "cafe-board.jpg", quality=92)
@@ -620,18 +661,18 @@ def main() -> None:
     def read_en(canvas):
         underlined_sentence(
             canvas,
-            "DONNA MIMMA  ·  ITALIAN",
-            [("ma", False), ("c'è", True), ("pure", True), ("la", False), ("luna,", False), ("di", False), ("notte,", True), ("le", False), ("stelle.", True)],
-            "But there is also the moon, at night, the stars.",
+            "O TESOURO  ·  PORTUGUESE",
+            TESOURO_ACTIVE,
+            TESOURO_EN,
             "New words stay underlined",
         )
 
     def read_es(canvas):
         underlined_sentence(
             canvas,
-            "DONNA MIMMA  ·  ITALIANO",
-            [("ma", False), ("c'è", True), ("pure", True), ("la", False), ("luna,", False), ("di", False), ("notte,", True), ("le", False), ("stelle.", True)],
-            "También está la luna, de noche, las estrellas.",
+            "O TESOURO  ·  PORTUGUÊS",
+            TESOURO_ACTIVE,
+            TESOURO_ES,
             "Las palabras nuevas quedan subrayadas",
         )
 
