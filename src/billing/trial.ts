@@ -30,7 +30,7 @@ export function parseInstant(value: string | null | undefined): number | null {
   return time;
 }
 
-export function earliestInstant(values: Array<string | null | undefined>, now = Date.now()): string | null {
+export function earliestInstant(values: (string | null | undefined)[], now = Date.now()): string | null {
   const times = values
     .map((value) => parseInstant(value))
     .filter((value): value is number => value != null && value <= now + DAY_MS);

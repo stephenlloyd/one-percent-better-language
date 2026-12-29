@@ -1,10 +1,10 @@
-# Release 1.1.0 (build 2)
+# Release 1.1.0 (build 3)
 
-1% Better Language is prepared for store submission. Version 1.1.0, iOS build 2, Android versionCode 2.
+1% Better Language is prepared for store submission. Version 1.1.0, iOS build 3, Android versionCode 3.
 
 ## Built here
 
-- Signed Android App Bundle: `android/app/build/outputs/bundle/release/app-release.aab`, signed with the existing upload key. The bundle ships the 64 Sounds clips and the current lesson data.
+- Signed Android App Bundle: `android/app/build/outputs/bundle/release/app-release.aab`, signed with the existing upload key. Build it with `scripts/build-release-aab.sh`, which passes the RevenueCat public SDK keys as `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` and `EXPO_PUBLIC_REVENUECAT_IOS_KEY`. The bundle ships the 64 Sounds clips and the current lesson data. Billing client 9.1.0 is included, and the merged manifest blocks `com.google.android.gms.permission.AD_ID`.
 - iOS project: `ios/1Better.xcodeproj`, bundle id `com.onepercentbetter.language`, version 1.1.0, build 2. Archive it on a Mac after `pod install` in `ios/`. This Linux environment cannot produce the `.ipa`.
 - Store copy: `store/metadata/` for en-GB, pt-PT, es-ES, fr-FR, ja-JP, it-IT, and de-DE.
 - Store screenshots and the Play feature graphic are in the launch artifacts.

@@ -21,7 +21,7 @@ export default function LearnScreen() {
   const insets = useSafeAreaInsets();
   const meta = languageMeta(store.language);
   const lessons = lessonsFor(store.language, store.level);
-  const playable = playableLessons(store.language, store.level);
+  const playable = useMemo(() => playableLessons(store.language, store.level), [store.language, store.level]);
   const [notice, setNotice] = useState<string | null>(null);
 
   const passedCount = playable.filter((lesson) => store.progress[progressKey(store.language, store.level, lesson.n)]?.passed).length;

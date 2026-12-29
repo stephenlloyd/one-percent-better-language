@@ -27,7 +27,13 @@ export function AccessProvider({ children }: { children: React.ReactNode }) {
   const [priceString, setPriceString] = useState(FALLBACK_PRICE);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
   const qa = useMemo(() => readQaOverride(), []);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (!store.ready) return;
@@ -68,7 +74,7 @@ export function AccessProvider({ children }: { children: React.ReactNode }) {
 
   const lifetime = qa.lifetime || nativeLifetime || store.lifetimeUnlocked;
   const startedAt = store.trialStartedAt ?? new Date().toISOString();
-  const snapshot = trialSnapshot(startedAt, lifetime, Date.now(), qa.trialDay);
+  const snapshot = trialSnapshot(startedAt, lifetime, now, qa.trialDay);
   const stats = useMemo(
     () =>
       collectProgressStats({

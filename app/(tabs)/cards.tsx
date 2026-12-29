@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { playClip } from '../../src/audio/player';
@@ -39,13 +39,17 @@ export default function CardsScreen() {
   const [jaDeck, setJaDeck] = useState<JaDeck>('phrases');
   const [level, setLevel] = useState(store.level);
   const [session, setSession] = useState<{ title: string; cards: FlashCard[]; due: boolean } | null>(null);
+  const [seenLanguage, setSeenLanguage] = useState(store.language);
+  const [seenStoreLevel, setSeenStoreLevel] = useState(store.level);
 
-  useEffect(() => {
+  if (seenLanguage !== store.language || seenStoreLevel !== store.level) {
+    setSeenLanguage(store.language);
+    setSeenStoreLevel(store.level);
     setLevel(store.level);
     setSession(null);
     setJaDeck('phrases');
     setMode('lesson');
-  }, [store.language, store.level]);
+  }
 
   const bookCards = store.bookCards.filter((card) => card.lang === store.language);
   const dueCards = useMemo(() => {

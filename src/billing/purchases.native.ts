@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import Purchases, { LOG_LEVEL, PACKAGE_TYPE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 import { fallbackPriceFor, FALLBACK_PRICE, LIFETIME_ENTITLEMENT, LIFETIME_PACKAGE, LIFETIME_PRODUCT } from './trial';
@@ -28,14 +29,20 @@ export type BillingSnapshot = {
   firstSeen: string | null;
 };
 
-const IOS_KEY = 'appl_PlTUsftIqqSbJPDAvxACtZwwner';
-const ANDROID_KEY = 'goog_MSNofiiKOstEELBWFbazGqEtNOI';
-
 let configured = false;
 let lifetimePackage: PurchasesPackage | null = null;
 
+function extraKey(name: 'revenueCatIosKey' | 'revenueCatAndroidKey'): string {
+  const extra = Constants.expoConfig?.extra as Record<string, unknown> | undefined;
+  const value = extra?.[name];
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 function apiKey(): string {
-  return Platform.OS === 'ios' ? IOS_KEY : ANDROID_KEY;
+  if (Platform.OS === 'ios') {
+    return (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || extraKey('revenueCatIosKey')).trim();
+  }
+  return (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY || extraKey('revenueCatAndroidKey')).trim();
 }
 
 function snapshotFrom(info: CustomerInfo | null, priceString = localFallback()): BillingSnapshot {
