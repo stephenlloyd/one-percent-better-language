@@ -13,13 +13,13 @@ import UnlockScreen from './unlock';
 
 function ReadyGate({ children }: { children: React.ReactNode }) {
   const store = useStore();
-  if (!store.ready) return <View style={{ flex: 1, backgroundColor: colors.white }} />;
+  if (!store.ready) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
   return <>{children}</>;
 }
 
 function AccessGate({ children }: { children: React.ReactNode }) {
   const access = useAccess();
-  if (!access.ready) return <View style={{ flex: 1, backgroundColor: colors.white }} />;
+  if (!access.ready) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
   if (access.locked) return <UnlockScreen />;
   return <>{children}</>;
 }
@@ -40,7 +40,7 @@ export default function RootLayout() {
   }, [loaded]);
 
   if (!loaded) {
-    return <View style={{ flex: 1, backgroundColor: colors.white }} />;
+    return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
   }
 
   return (
