@@ -259,17 +259,20 @@ def moment(bg: Path, parts, dest: Path, ink, painter, focus=(0.5, 0.4), dark_sha
     canvas.save(dest, "PNG")
 
 
-def feature() -> None:
+def feature(locale: str, line: str, accent: str) -> None:
     photo = cover(ASSETS / "store-cafe-order.jpg", (640, 500), (0.9, 0.36))
     canvas = Image.new("RGB", (1024, 500), (243, 239, 232))
     canvas.paste(photo, (384, 0))
     draw = ImageDraw.Draw(canvas)
     draw.text((40, 168), "1% Better", font=font(DISPLAY, 58), fill=INK)
-    draw.text((40, 250), "Speak 6 languages,", font=font(SANS, 28), fill=MUTED)
-    draw.text((40, 292), "1% a day", font=font(DISPLAY_ITALIC, 34), fill=ACCENT)
-    canvas.save(OUT / "feature-graphic.png", "PNG")
-    (STORE / "en-GB").mkdir(parents=True, exist_ok=True)
-    canvas.save(STORE / "en-GB" / "feature-graphic.png", "PNG")
+    draw.text((40, 250), line, font=font(SANS, 28), fill=MUTED)
+    draw.text((40, 292), accent, font=font(DISPLAY_ITALIC, 34), fill=ACCENT)
+    dest_dir = STORE / locale
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    canvas.save(dest_dir / "feature-graphic.png", "PNG")
+    canvas.save(OUT / f"{locale}-feature-graphic.png", "PNG")
+    if locale == "en-GB":
+        canvas.save(OUT / "feature-graphic.png", "PNG")
 
 
 def save_locale(locale: str, name: str, image_path: Path) -> None:
@@ -401,7 +404,8 @@ def main() -> None:
     for index in range(1, 6):
         Image.open(OUT / f"en-GB-store-shot-{index}.png").save(OUT / f"store-shot-{index}.png", "PNG")
 
-    feature()
+    feature("en-GB", "Speak 6 languages,", "1% a day")
+    feature("es-ES", "Habla 6 idiomas,", "1% al día")
     print("store assets written")
 
 
