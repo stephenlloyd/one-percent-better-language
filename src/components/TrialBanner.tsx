@@ -23,14 +23,14 @@ export function TrialBanner() {
 
 const styles = StyleSheet.create({
   banner: {
-    backgroundColor: '#FFF8E1',
-    borderBottomWidth: 2,
-    borderBottomColor: '#F3E2A8',
+    backgroundColor: colors.accentSoft,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
     paddingHorizontal: 16,
     paddingVertical: 10,
     gap: 8,
   },
-  text: { fontFamily: 'Nunito_700Bold', fontSize: 14, color: colors.ink },
+  text: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 14, color: colors.ink },
   button: {
     alignSelf: 'flex-start',
     backgroundColor: colors.gold,
@@ -38,5 +38,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
-  buttonText: { fontFamily: 'Nunito_800ExtraBold', fontSize: 13, color: colors.ink },
+  buttonText: { fontFamily: 'SourceSans3_700Bold', fontSize: 13, color: colors.paper },
 });

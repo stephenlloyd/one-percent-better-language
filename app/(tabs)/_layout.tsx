@@ -3,7 +3,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TrialBanner } from '../../src/components/TrialBanner';
-import { colors } from '../../src/theme';
+import { colors, fonts } from '../../src/theme';
 
 function TabBar({ state, descriptors }: any) {
   const insets = useSafeAreaInsets();
@@ -60,8 +60,8 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
-    backgroundColor: colors.white,
-    borderTopWidth: 2,
+    backgroundColor: colors.paper,
+    borderTopWidth: 1,
     borderTopColor: colors.line,
     paddingTop: 8,
     paddingHorizontal: 8,
@@ -79,14 +79,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   pillOn: {
-    backgroundColor: '#EAF9D8',
+    backgroundColor: colors.accentSoft,
   },
   label: {
-    fontFamily: 'Nunito_800ExtraBold',
+    fontFamily: fonts.sansSemi,
     fontSize: 12,
     color: colors.muted,
   },
   labelOn: {
-    color: colors.greenShadow,
+    color: colors.accent,
   },
 });

@@ -5,7 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { coveragePercent, fullCurriculumKnown, highlightSentence, knownLemmas } from '../src/books/coverage.ts';
 import { upsertBookCard } from '../src/books/deck.ts';
-import { foldLemma, isPunctuationToken, tokenDisplay } from '../src/books/text.ts';
+import { foldLemma, isPunctuationToken, joinTokens, tokenDisplay } from '../src/books/text.ts';
 import { cardsFromLesson } from '../src/srs/cards.ts';
 import { schedule } from '../src/srs/sm2.ts';
 
@@ -116,6 +116,21 @@ test('marking a lemma known flips every matching token and dedupes flashcards', 
 
   const learning = highlightSentence(sentence, new Set([lemma]), {}, 'all', new Set([lemma])).filter((item) => foldLemma(item.token.l) === lemma);
   assert.ok(learning.every((item) => item.mark === 'new'));
+});
+
+test('reader text joins punctuation and elisions without stray spaces', () => {
+  const tokens = [
+    { t: 'Di', l: 'di', p: 'ADP' },
+    { t: 'settembre', l: 'settembre', p: 'NOUN' },
+    { t: ',', l: ',', p: 'PUNCT', k: 1 },
+    { t: 'su', l: 'su', p: 'ADP' },
+    { t: "quell'", l: 'quello', p: 'DET' },
+    { t: 'altipiano', l: 'altipiano', p: 'NOUN' },
+    { t: "d'", l: 'di', p: 'ADP' },
+    { t: 'aride', l: 'arido', p: 'ADJ' },
+    { t: '.', l: '.', p: 'PUNCT', k: 1 },
+  ];
+  assert.equal(joinTokens(tokens), "Di settembre, su quell'altipiano d'aride.");
 });
 
 test('Japanese reader renders all four script modes', () => {

@@ -38,10 +38,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#EAF9D8',
-    borderWidth: 2,
+    backgroundColor: '#F6E7DF',
+    borderWidth: 1,
     borderColor: colors.green,
   },
   compact: { minHeight: 32, paddingHorizontal: 8 },
-  text: { fontFamily: 'Nunito_800ExtraBold', color: colors.greenShadow, fontSize: 12 },
+  text: { fontFamily: 'SourceSans3_700Bold', color: colors.greenShadow, fontSize: 12 },
 });

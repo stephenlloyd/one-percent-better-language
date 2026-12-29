@@ -8,9 +8,9 @@
     "userInterfaceStyle": "light",
     "scheme": "onepercentbetter",
     "splash": {
-      "image": "./assets/mascot/quokka-happy.png",
+      "image": "./assets/splash-mark.png",
       "resizeMode": "contain",
-      "backgroundColor": "#FFFFFF"
+      "backgroundColor": "#F3EFE8"
     },
     "ios": {
       "supportsTablet": true,
@@ -28,7 +28,7 @@
       "version": "1.1.0",
       "adaptiveIcon": {
         "foregroundImage": "./assets/app-icon.png",
-        "backgroundColor": "#16A34A"
+        "backgroundColor": "#F3EFE8"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -51,8 +51,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFFFF",
-          "image": "./assets/mascot/quokka-happy.png",
+          "backgroundColor": "#F3EFE8",
+          "image": "./assets/splash-mark.png",
           "imageWidth": 180
         }
       ]

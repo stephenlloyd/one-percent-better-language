@@ -188,7 +188,7 @@ async function main() {
     await vis(page, 'tab-learn').click();
     await vis(page, 'home-learn').waitFor();
     const badge = await vis(page, 'language-badge').innerText();
-    assert(badge.trim() === (lang.id === 'it-IT' ? 'IT' : 'DE'), `${lang.id} home badge was ${badge}`);
+    assert(badge.trim() === lang.label, `${lang.id} home badge was ${badge}`);
     await vis(page, 'lesson-1').waitFor();
     assert(!(await overflow(page)), `${lang.id} learn screen overflowed`);
     await vis(page, 'lesson-1').click();

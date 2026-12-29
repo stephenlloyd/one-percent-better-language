@@ -27,4 +27,4 @@ Phonetic clips for the Sounds guide are bundled. Lesson lines use the on-device 
 
 ## Android
 
-The standalone Android build embeds the JavaScript bundle, mascot images, sound clips, and the app icon.
+The standalone Android build embeds the JavaScript bundle, sound clips, and the app icon.

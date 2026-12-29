@@ -11,16 +11,16 @@
 
 ## Privacy and support
 
-These pages are in `docs/` and are ready for GitHub Pages from the `/docs` folder on `main`:
+The personal GitHub repository `stephenlloyd/one-percent-better-language` is still unavailable, so the privacy and support pages ship as static files:
 
-- Privacy: https://stephenlloyd.github.io/one-percent-better-language/privacy.html
-- Support: https://stephenlloyd.github.io/one-percent-better-language/support.html
+- App copies: `public/privacy.html` and `public/support.html`
+- Standalone copies: `docs/privacy.html` and `docs/support.html`
 
-They are not live until the private GitHub repository exists and Pages is enabled for `docs/`.
+The published app serves them at `/privacy.html` and `/support.html`.
 
 ## Remaining store steps
 
-1. Create the private GitHub repository `stephenlloyd/one-percent-better-language` on Stephen Lloyd's personal account, push `main`, and enable GitHub Pages from `/docs`.
+1. Paste the live privacy and support URLs from the published app into both store listings. The personal GitHub repository is not required for these pages.
 2. Google Play closed test for app `4975167288999907309`: recruit 12 testers and keep the closed test running for 14 days. Use the Testers Community credit for this.
 3. Create the lifetime in-app product in App Store Connect for app `6852468598` and in Play Console for app `4975167288999907309`.
    - Product id: `onepercentbetter_lifetime_unlock`

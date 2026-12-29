@@ -8,7 +8,7 @@ import { bookMeta, bridgeLessonsFor, bridgeProgressKey } from '../src/data/books
 import { loadBook } from '../src/data/books/loadBook';
 import { coveragePercent, highlightSentence } from '../src/books/coverage';
 import { cardIdFor, knownSetFor } from '../src/books/known';
-import { foldLemma, isPunctuationToken, tokenDisplay } from '../src/books/text';
+import { foldLemma, isPunctuationToken, joinTokens, spaceBeforeToken, tokenDisplay } from '../src/books/text';
 import type { BookSentence, BookToken, ReaderFont, ReaderScript } from '../src/books/types';
 import { cardsForLanguage } from '../src/srs/deck';
 import { useStore } from '../src/state/store';
@@ -30,12 +30,7 @@ function phraseText(sentence: BookSentence, spanId: string | null): string | nul
   if (!spanId) return null;
   const span = sentence.knownPhraseSpans.find((item) => `${sentence.id}:${item[0]}-${item[1]}` === spanId);
   if (!span) return null;
-  return sentence.tokens
-    .slice(span[0], span[1] + 1)
-    .filter((token) => !isPunctuationToken(token))
-    .map((token) => token.t)
-    .join(' ')
-    .trim();
+  return joinTokens(sentence.tokens.slice(span[0], span[1] + 1).filter((token) => !isPunctuationToken(token)));
 }
 
 export default function BookScreen() {
@@ -327,9 +322,10 @@ function BookRoute() {
               style={[styles.sentence, index === sentenceIndex && styles.sentenceActive]}
             >
               <View style={styles.tokenRow}>
-                {marks.map((item) => {
+                {marks.map((item, markIndex) => {
                   const display = store.language === 'ja-JP' ? tokenDisplay(item.token, script) : { main: item.token.t, ruby: '', sub: '' };
                   const punct = isPunctuationToken(item.token);
+                  const previous = markIndex > 0 ? marks[markIndex - 1].token : null;
                   return (
                     <Pressable
                       key={`${sentence.id}-${item.index}`}
@@ -340,6 +336,7 @@ function BookRoute() {
                       onPress={() => openToken(item.token, item.spanId, sentence.id)}
                       style={[
                         styles.token,
+                        spaceBeforeToken(previous, item.token) && styles.tokenGap,
                         item.mark === 'known' && styles.known,
                         item.mark === 'new' && styles.fresh,
                       ]}
@@ -479,70 +476,71 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     backgroundColor: colors.white,
-    borderBottomWidth: 2,
+    borderBottomWidth: 1,
     borderBottomColor: colors.line,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
   back: { paddingHorizontal: 8, paddingVertical: 8 },
-  backText: { fontFamily: 'Nunito_800ExtraBold', color: colors.greenShadow, fontSize: 14 },
-  headerTitle: { fontFamily: 'Nunito_800ExtraBold', fontSize: 18, color: colors.ink },
-  headerSub: { fontFamily: 'Nunito_700Bold', fontSize: 12, color: colors.muted, marginTop: 2 },
+  backText: { fontFamily: 'SourceSans3_700Bold', color: colors.greenShadow, fontSize: 14 },
+  headerTitle: { fontFamily: 'Fraunces_600SemiBold', fontSize: 22, letterSpacing: -0.4, color: colors.ink },
+  headerSub: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 12, color: colors.muted, marginTop: 2 },
   toolbarScroll: { flexGrow: 0, flexShrink: 0 },
   readerScroll: { flex: 1 },
   toolbar: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
   pill: {
     borderRadius: 14,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.line,
     backgroundColor: colors.white,
     paddingHorizontal: 10,
     paddingVertical: 8,
   },
   pillOn: { backgroundColor: colors.green, borderColor: colors.green },
-  pillText: { fontFamily: 'Nunito_800ExtraBold', fontSize: 12, color: colors.ink },
+  pillText: { fontFamily: 'SourceSans3_700Bold', fontSize: 12, color: colors.ink },
   pillTextOn: { color: colors.white },
   drawer: {
     maxHeight: 220,
     flexGrow: 0,
     flexShrink: 0,
     backgroundColor: colors.white,
-    borderBottomWidth: 2,
+    borderBottomWidth: 1,
     borderBottomColor: colors.line,
   },
   drawerBody: { paddingHorizontal: 12 },
   chapterRow: { paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.line },
-  chapterOn: { backgroundColor: '#EAF9D8' },
-  chapterText: { fontFamily: 'Nunito_700Bold', fontSize: 14, color: colors.ink },
+  chapterOn: { backgroundColor: '#F6E7DF' },
+  chapterText: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 14, color: colors.ink },
   readerBody: { padding: 16, gap: 12 },
   sentence: {
     backgroundColor: colors.white,
     borderRadius: radius.md,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.line,
     padding: 12,
     gap: 6,
   },
-  sentenceActive: { borderColor: colors.gold, backgroundColor: '#FFFDF4' },
-  tokenRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 4 },
-  token: { borderRadius: 8, paddingHorizontal: 3, paddingVertical: 2, alignItems: 'center' },
+  sentenceActive: { borderColor: colors.gold, backgroundColor: '#FBF6F1' },
+  tokenRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' },
+  token: { borderRadius: 8, paddingHorizontal: 1, paddingVertical: 2, alignItems: 'center' },
+  tokenGap: { marginLeft: 5 },
   known: { backgroundColor: '#D7FFB8' },
   fresh: { borderBottomWidth: 3, borderBottomColor: '#E0A100', borderRadius: 0 },
-  tokenText: { fontFamily: 'Nunito_700Bold', color: colors.ink },
-  ruby: { fontFamily: 'Nunito_700Bold', fontSize: 10, color: colors.greenShadow },
-  romaji: { fontFamily: 'Nunito_700Bold', fontSize: 11, color: colors.muted },
+  tokenText: { fontFamily: 'SourceSans3_600SemiBold', color: colors.ink },
+  ruby: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 10, color: colors.greenShadow },
+  romaji: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 11, color: colors.muted },
   speaker: { paddingHorizontal: 6, paddingVertical: 4 },
-  speakerText: { fontFamily: 'Nunito_800ExtraBold', color: colors.blueShadow, fontSize: 14 },
-  translateHint: { fontFamily: 'Nunito_700Bold', fontSize: 12, color: colors.muted },
-  translation: { fontFamily: 'Nunito_700Bold', fontSize: 14, lineHeight: 20, color: colors.ink },
+  speakerText: { fontFamily: 'SourceSans3_700Bold', color: colors.blueShadow, fontSize: 14 },
+  translateHint: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 12, color: colors.muted },
+  translation: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 14, lineHeight: 20, color: colors.ink },
   player: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
     backgroundColor: colors.white,
-    borderTopWidth: 2,
+    borderTopWidth: 1,
     borderTopColor: colors.line,
     paddingHorizontal: 12,
     paddingTop: 8,
@@ -558,9 +556,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   playerPlay: { backgroundColor: colors.green },
-  playerBtnText: { fontFamily: 'Nunito_800ExtraBold', color: colors.ink, fontSize: 14 },
-  playerPlayText: { fontFamily: 'Nunito_800ExtraBold', color: colors.white, fontSize: 14 },
-  playerMeta: { fontFamily: 'Nunito_700Bold', fontSize: 12, color: colors.muted, textAlign: 'center' },
+  playerBtnText: { fontFamily: 'SourceSans3_700Bold', color: colors.ink, fontSize: 14 },
+  playerPlayText: { fontFamily: 'SourceSans3_700Bold', color: colors.white, fontSize: 14 },
+  playerMeta: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 12, color: colors.muted, textAlign: 'center' },
   sheetWrap: { ...StyleSheet.absoluteFill, justifyContent: 'flex-end', zIndex: 4 },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.28)' },
   sheet: {
@@ -570,24 +568,24 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 8,
   },
-  sheetKicker: { fontFamily: 'Nunito_800ExtraBold', fontSize: 12, color: colors.greenShadow },
-  sheetWord: { fontFamily: 'Nunito_800ExtraBold', fontSize: 28, color: colors.ink },
-  sheetLine: { fontFamily: 'Nunito_700Bold', fontSize: 14, color: colors.muted },
-  sheetGloss: { fontFamily: 'Nunito_800ExtraBold', fontSize: 16, color: colors.ink },
+  sheetKicker: { fontFamily: 'SourceSans3_700Bold', fontSize: 12, color: colors.greenShadow },
+  sheetWord: { fontFamily: 'SourceSans3_700Bold', fontSize: 28, color: colors.ink },
+  sheetLine: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 14, color: colors.muted },
+  sheetGloss: { fontFamily: 'SourceSans3_700Bold', fontSize: 16, color: colors.ink },
   body: { padding: 16, gap: 12, paddingBottom: 32 },
-  intro: { fontFamily: 'Nunito_700Bold', fontSize: 15, lineHeight: 22, color: colors.muted },
+  intro: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 15, lineHeight: 22, color: colors.muted },
   bridgeRow: {
     backgroundColor: colors.white,
     borderRadius: radius.md,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.line,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  bridgeTitle: { fontFamily: 'Nunito_800ExtraBold', fontSize: 16, color: colors.ink },
-  bridgeMeta: { fontFamily: 'Nunito_700Bold', fontSize: 13, color: colors.muted, marginTop: 2 },
-  bridgeState: { fontFamily: 'Nunito_800ExtraBold', color: colors.greenShadow, fontSize: 13 },
-  title: { fontFamily: 'Nunito_800ExtraBold', fontSize: 20, color: colors.ink, padding: 16 },
+  bridgeTitle: { fontFamily: 'SourceSans3_700Bold', fontSize: 16, color: colors.ink },
+  bridgeMeta: { fontFamily: 'SourceSans3_600SemiBold', fontSize: 13, color: colors.muted, marginTop: 2 },
+  bridgeState: { fontFamily: 'SourceSans3_700Bold', color: colors.greenShadow, fontSize: 13 },
+  title: { fontFamily: 'SourceSans3_700Bold', fontSize: 20, color: colors.ink, padding: 16 },
 });

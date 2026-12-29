@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { playClip } from '../src/audio/player';
 import { AudioButtons } from '../src/components/AudioButtons';
@@ -198,7 +198,6 @@ export default function LessonScreen() {
   if (!lesson || steps.length === 0) {
     return (
       <View style={[styles.screen, styles.complete, { paddingTop: insets.top }]} testID="lesson-unavailable">
-        <Image source={require('../assets/mascot/quokka-encourage.png')} style={styles.completeMascot} />
         <Text style={styles.completeTitle}>Lesson unavailable</Text>
         <Text style={styles.completeSub}>This lesson is not part of the current course.</Text>
         <Chiclet testID="complete-continue" label="BACK" tone="green" onPress={() => router.replace(exitHref)} />
@@ -213,11 +212,7 @@ export default function LessonScreen() {
     return (
       <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom }]} testID="lesson-complete">
         <View style={styles.complete}>
-          <Image
-            source={passed ? require('../assets/mascot/quokka-celebrate.png') : require('../assets/mascot/quokka-encourage.png')}
-            style={styles.completeMascot}
-          />
-          <Text style={styles.completeTitle}>{passed ? 'Lesson complete!' : 'Keep going'}</Text>
+          <Text style={styles.completeTitle}>{passed ? 'Lesson complete' : 'Keep going'}</Text>
           <Text style={styles.completeSub} testID="accuracy-value">
             Accuracy {accuracy}%
           </Text>
@@ -314,7 +309,7 @@ export default function LessonScreen() {
           <View testID="progress-bar" style={[styles.fill, { width: `${Math.round(progressValue * 100)}%` }]} />
         </View>
         <Text style={styles.hearts} testID="lesson-hearts">
-          ❤️ {hearts}
+          {hearts}
         </Text>
       </View>
       {store.language === 'ja-JP' ? (
@@ -330,7 +325,6 @@ export default function LessonScreen() {
 
         {(step.type === 'listen-pick' || step.type === 'recall' || step.type === 'read') && (
           <View style={styles.promptRow}>
-            <Image source={require('../assets/mascot/quokka-happy.png')} style={styles.mascot} />
             <View style={styles.speech}>
               <Text style={styles.prompt}>
                 {step.type === 'listen-pick'
@@ -500,7 +494,7 @@ export default function LessonScreen() {
             },
           ]}
         >
-          <Text style={[styles.bannerText, { color: feedback.ok ? '#2B6B00' : '#9B1C1C' }]}>{feedback.text}</Text>
+          <Text style={[styles.bannerText, { color: feedback.ok ? colors.accent : colors.red }]}>{feedback.text}</Text>
           <Chiclet testID="continue-button" label="CONTINUE" tone={feedback.ok ? 'green' : 'red'} onPress={onContinue} />
         </View>
       ) : null}
@@ -518,58 +512,57 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   close: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
-  closeText: { fontSize: 20, color: colors.muted, fontFamily: 'Nunito_800ExtraBold' },
-  track: { flex: 1, height: 16, borderRadius: 8, backgroundColor: colors.gray, overflow: 'hidden' },
-  fill: { height: 16, backgroundColor: colors.green, borderRadius: 8 },
-  hearts: { fontFamily: 'Nunito_800ExtraBold', color: colors.red, fontSize: 16, minWidth: 48, textAlign: 'right' },
+  closeText: { fontSize: 20, color: colors.muted, fontFamily: 'SourceSans3_700Bold' },
+  track: { flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.line, overflow: 'hidden' },
+  fill: { height: 4, backgroundColor: colors.accent, borderRadius: 2 },
+  hearts: { position: 'absolute', opacity: 0, width: 1, height: 1 },
   scriptRow: { paddingHorizontal: 16, paddingBottom: 4, alignItems: 'flex-end' },
   body: { padding: 16, paddingBottom: 140, gap: 16 },
-  masteryTag: { fontFamily: 'Nunito_800ExtraBold', color: colors.muted, fontSize: 13, textTransform: 'uppercase' },
+  masteryTag: { fontFamily: 'SourceSans3_700Bold', color: colors.muted, fontSize: 13, textTransform: 'uppercase' },
   promptRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  mascot: { width: 84, height: 84 },
   speech: {
     flex: 1,
     backgroundColor: colors.white,
     borderRadius: radius.md,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.line,
     padding: 12,
   },
-  prompt: { fontFamily: 'Nunito_800ExtraBold', fontSize: 20, color: colors.ink, lineHeight: 26 },
-  readLine: { fontFamily: 'Nunito_800ExtraBold', fontSize: 22, color: colors.ink, marginTop: 8, lineHeight: 30 },
-  romaji: { fontFamily: 'Nunito_800ExtraBold', fontSize: 16, color: colors.ink, marginTop: 6, lineHeight: 22 },
+  prompt: { fontFamily: 'Fraunces_600SemiBold', fontSize: 24, color: colors.ink, lineHeight: 30, letterSpacing: -0.4 },
+  readLine: { fontFamily: 'SourceSans3_700Bold', fontSize: 22, color: colors.ink, marginTop: 8, lineHeight: 30 },
+  romaji: { fontFamily: 'SourceSans3_700Bold', fontSize: 16, color: colors.ink, marginTop: 6, lineHeight: 22 },
   choices: { gap: 8 },
   tray: {
     minHeight: 88,
     borderRadius: radius.md,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.line,
     backgroundColor: colors.white,
     padding: 12,
   },
-  trayHint: { fontFamily: 'Nunito_700Bold', color: colors.grayText, fontSize: 14 },
+  trayHint: { fontFamily: 'SourceSans3_600SemiBold', color: colors.grayText, fontSize: 14 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tile: {
     backgroundColor: colors.white,
     borderRadius: 12,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.line,
-    borderBottomWidth: 4,
+    borderBottomWidth: 1,
     borderBottomColor: '#D0D5DD',
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
-  tileText: { fontFamily: 'Nunito_800ExtraBold', fontSize: 16, color: colors.ink },
-  cloze: { fontFamily: 'Nunito_800ExtraBold', fontSize: 22, color: colors.ink, lineHeight: 32 },
+  tileText: { fontFamily: 'SourceSans3_700Bold', fontSize: 16, color: colors.ink },
+  cloze: { fontFamily: 'SourceSans3_700Bold', fontSize: 22, color: colors.ink, lineHeight: 32 },
   blank: { color: colors.blue, textDecorationLine: 'underline' },
   matchRow: { flexDirection: 'row', gap: 8 },
   matchCol: { flex: 1, gap: 8 },
   matchCell: {
     minHeight: 64,
     borderRadius: 12,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.line,
-    borderBottomWidth: 4,
+    borderBottomWidth: 1,
     borderBottomColor: '#D0D5DD',
     backgroundColor: colors.white,
     alignItems: 'center',
@@ -578,7 +571,7 @@ const styles = StyleSheet.create({
   },
   matchOn: { borderColor: colors.blue, backgroundColor: colors.blueSoft },
   matchLocked: { borderColor: colors.green, backgroundColor: colors.greenSoft, borderBottomColor: colors.greenShadow },
-  matchText: { fontFamily: 'Nunito_800ExtraBold', fontSize: 14, color: colors.ink, textAlign: 'center' },
+  matchText: { fontFamily: 'SourceSans3_700Bold', fontSize: 14, color: colors.ink, textAlign: 'center' },
   footer: {
     position: 'absolute',
     left: 0,
@@ -597,12 +590,12 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
-  bannerText: { fontFamily: 'Nunito_800ExtraBold', fontSize: 18, lineHeight: 24 },
+  bannerText: { fontFamily: 'SourceSans3_700Bold', fontSize: 18, lineHeight: 24 },
   complete: { flex: 1, padding: 24, alignItems: 'center', justifyContent: 'center', gap: 12 },
   completeMascot: { width: 180, height: 180 },
-  completeTitle: { fontFamily: 'Nunito_800ExtraBold', fontSize: 28, color: colors.ink, textAlign: 'center' },
-  completeSub: { fontFamily: 'Nunito_800ExtraBold', fontSize: 18, color: colors.ink, textAlign: 'center' },
-  gate: { fontFamily: 'Nunito_800ExtraBold', fontSize: 16, textAlign: 'center', marginBottom: 8 },
+  completeTitle: { fontFamily: 'Fraunces_600SemiBold', fontSize: 32, letterSpacing: -0.6, color: colors.ink, textAlign: 'center' },
+  completeSub: { fontFamily: 'SourceSans3_700Bold', fontSize: 18, color: colors.ink, textAlign: 'center' },
+  gate: { fontFamily: 'SourceSans3_700Bold', fontSize: 16, textAlign: 'center', marginBottom: 8 },
   pass: { color: colors.greenShadow },
   retry: { color: colors.red },
 });

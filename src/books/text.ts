@@ -15,6 +15,25 @@ export function isPunctuationToken(token: BookToken): boolean {
   return !/[\p{L}\p{N}]/u.test(token.t);
 }
 
+export function spaceBeforeToken(previous: BookToken | null | undefined, token: BookToken): boolean {
+  if (!previous) return false;
+  if (isPunctuationToken(token)) return false;
+  if (/['’]$/.test(previous.t) || /^['’]/.test(token.t)) return false;
+  if (/^[-–—]/.test(token.t) || /[-–—]$/.test(previous.t)) return false;
+  return true;
+}
+
+export function joinTokens(tokens: BookToken[]): string {
+  let text = '';
+  let previous: BookToken | null = null;
+  for (const token of tokens) {
+    if (spaceBeforeToken(previous, token)) text += ' ';
+    text += token.t;
+    previous = token;
+  }
+  return text.trim();
+}
+
 export function tokenForms(token: BookToken): string[] {
   return [token.l, token.t, token.r].filter((value): value is string => Boolean(value && value.trim())).map(foldLemma);
 }
