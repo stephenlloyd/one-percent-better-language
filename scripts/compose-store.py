@@ -3,32 +3,48 @@
 
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path("/agent/repos/tmp-12c9c30eea686889")
 OUT = Path("/opt/cursor/artifacts")
-ASSETS = OUT / "assets"
+R12 = Path("/cursor/stores/self/artifacts/r12")
+ASSETS = ROOT / "store" / "assets"
 STORE = ROOT / "store" / "screenshots"
 W, H = 1290, 2796
 INK = (31, 26, 23)
 PAPER = (251, 250, 247)
+CREAM = (243, 239, 232)
 ACCENT = (154, 74, 50)
+ACCENT_ON_DARK = (255, 198, 158)
 MUTED = (110, 103, 95)
 WHITE = (255, 255, 255)
+GOLD = (224, 161, 0)
+SKY = (198, 225, 246)
+LINE = (227, 220, 210)
+LISTEN = (61, 130, 68)
 
 DISPLAY = str(ROOT / "node_modules/@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf")
 DISPLAY_ITALIC = str(ROOT / "node_modules/@expo-google-fonts/fraunces/600SemiBold_Italic/Fraunces_600SemiBold_Italic.ttf")
 SANS = str(ROOT / "node_modules/@expo-google-fonts/source-sans-3/400Regular/SourceSans3_400Regular.ttf")
 SANS_SEMI = str(ROOT / "node_modules/@expo-google-fonts/source-sans-3/600SemiBold/SourceSans3_600SemiBold.ttf")
 SANS_BOLD = str(ROOT / "node_modules/@expo-google-fonts/source-sans-3/700Bold/SourceSans3_700Bold.ttf")
+CHALK = str(ROOT / "store/fonts/Caveat-Regular.ttf")
+
+# Inner chalkboard on r12-cafe-order-r12b.jpg, clockwise from top-left.
+BOARD_QUAD = [(448, 78), (688, 66), (678, 448), (442, 458)]
+# Inner tablet screen on r12-tablet-close.jpg, clockwise from top-left.
+TABLET_QUAD = [(100, 616), (454, 646), (476, 948), (112, 910)]
+HEADLINE_WIDTH = 1096  # ~85% of 1290
+HEADLINE_X = 72
 
 
 def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
 
-def cover(path: Path, size: tuple[int, int], focus=(0.5, 0.45)) -> Image.Image:
-    image = Image.open(path).convert("RGB")
+def cover(path: Path | Image.Image, size: tuple[int, int], focus=(0.5, 0.45)) -> Image.Image:
+    image = path.convert("RGB") if isinstance(path, Image.Image) else Image.open(path).convert("RGB")
     target_w, target_h = size
     scale = max(target_w / image.width, target_h / image.height)
     resized = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
@@ -39,14 +55,69 @@ def cover(path: Path, size: tuple[int, int], focus=(0.5, 0.45)) -> Image.Image:
     return resized.crop((left, top, left + target_w, top + target_h))
 
 
+def extend_top(photo: Image.Image, pad: int, color: tuple[int, int, int]) -> Image.Image:
+    out = Image.new("RGB", (photo.width, photo.height + pad), color)
+    out.paste(photo, (0, pad))
+    return out
+
+
+def sample_sky(photo: Image.Image) -> tuple[int, int, int]:
+    patch = np.asarray(photo)[90:140, 280:420]
+    median = np.median(patch.reshape(-1, 3), axis=0)
+    return tuple(int(value) for value in median)
+
+
+def extend_top_sky(photo: Image.Image, pad: int, fade: int = 56) -> Image.Image:
+    color = sample_sky(photo)
+    out = extend_top(photo, pad, color)
+    arr = np.array(out).astype(np.float32)
+    sky = np.array(color, dtype=np.float32)
+    for i in range(fade):
+        t = i / max(fade - 1, 1)
+        row = arr[pad + i]
+        sky_like = (row[:, 2] > row[:, 0] + 8) & (row[:, 2] > 170)
+        mix = np.where(sky_like, (1 - t) ** 1.35, 0.22 * (1 - t))[:, None]
+        arr[pad + i] = row * (1 - mix) + sky * mix
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+
+
+def extend_top_columns(photo: Image.Image, pad: int, fade: int = 64) -> Image.Image:
+    arr = np.asarray(photo).astype(np.float32)
+    sample = arr[:14].mean(axis=0)
+    kernel = np.ones(9, dtype=np.float32) / 9
+    for channel in range(3):
+        padded = np.pad(sample[:, channel], (4, 4), mode="edge")
+        sample[:, channel] = np.convolve(padded, kernel, mode="valid")
+    out = np.zeros((photo.height + pad, photo.width, 3), dtype=np.float32)
+    out[:pad] = sample
+    out[pad:] = arr
+    for i in range(fade):
+        t = i / max(fade - 1, 1)
+        out[pad + i] = sample * (1 - t) + arr[min(i, photo.height - 1)] * t
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 def shade_top(canvas: Image.Image, dark: bool) -> Image.Image:
     shade = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(shade)
-    for i in range(620):
-        alpha = int((150 if dark else 70) * (1 - i / 620))
-        color = (18, 14, 12, alpha) if dark else (243, 239, 232, alpha)
+    height = 900 if dark else 820
+    for i in range(height):
+        t = 1 - i / height
+        alpha = int((228 if dark else 118) * (t * t))
+        color = (12, 10, 8, alpha) if dark else (243, 239, 232, alpha)
         draw.line((0, i, canvas.size[0], i), fill=color)
     return Image.alpha_composite(canvas.convert("RGBA"), shade).convert("RGB")
+
+
+def shade_train_window(canvas: Image.Image) -> Image.Image:
+    arr = np.array(canvas).astype(np.float32)
+    height, width = arr.shape[:2]
+    band = 760
+    vertical = np.linspace(1.0, 0.0, band, dtype=np.float32)[:, None] ** 1.25
+    horizontal = np.linspace(0.25, 1.0, width, dtype=np.float32)[None, :]
+    alpha = np.clip(vertical * horizontal * 0.62, 0, 0.72)
+    arr[:band] *= 1 - alpha[..., None]
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
 
 def text_width(draw: ImageDraw.ImageDraw, text: str, face: ImageFont.FreeTypeFont, tracking: float) -> float:
@@ -67,81 +138,45 @@ def draw_tracked(draw: ImageDraw.ImageDraw, xy: tuple[float, float], text: str, 
         x += draw.textlength(char, font=face) + tracking
 
 
-def headline_lines(parts: list[tuple[str, str]], max_width: int, size: int) -> list[list[tuple[str, str]]]:
-    """Wrap styled headline parts. parts are (text, role) where role is roman|accent."""
-    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    roman = font(DISPLAY, size)
-    italic = font(DISPLAY_ITALIC, size)
-    tracking = -size * 0.03
-
-    words: list[tuple[str, str]] = []
-    for text, role in parts:
-        chunks = text.split(" ")
-        for index, chunk in enumerate(chunks):
-            if chunk:
-                words.append((chunk, role))
-            if index < len(chunks) - 1:
-                words.append((" ", role))
-
-    lines: list[list[tuple[str, str]]] = [[]]
-    width = 0.0
-    for word, role in words:
-        face = italic if role == "accent" else roman
-        piece = text_width(probe, word, face, tracking if word != " " else 0)
-        if word == " ":
-            if lines[-1]:
-                lines[-1].append((word, role))
-                width += probe.textlength(" ", font=roman)
-            continue
-        if lines[-1] and width + piece > max_width:
-            if lines[-1] and lines[-1][-1][0] == " ":
-                lines[-1].pop()
-            lines.append([(word, role)])
-            width = piece
-        else:
-            lines[-1].append((word, role))
-            width += piece
-    if lines and lines[-1] and lines[-1][-1][0] == " ":
-        lines[-1].pop()
-    # Never leave a single short word alone on the last line.
-    if len(lines) > 1:
-        last_words = [item[0] for item in lines[-1] if item[0] != " "]
-        if len(last_words) == 1:
-            prev_words = [item for item in lines[-2] if item[0] != " "]
-            if len(prev_words) >= 2:
-                moved = prev_words[-1]
-                # rebuild simply by joining last two lines and splitting nearer the middle
-                combined = lines[-2] + [(" ", "roman")] + lines[-1]
-                lines = lines[:-2] + [combined]
-    return lines
-
-
-def draw_headline(canvas: Image.Image, parts: list[tuple[str, str]], y: int, fill, size: int = 92) -> int:
-    draw = ImageDraw.Draw(canvas)
-    max_width = W - 140
-    while size >= 64:
-        lines = headline_lines(parts, max_width, size)
-        last_words = [item[0] for item in lines[-1] if item[0].strip()]
-        if len(lines) == 1 or len(last_words) > 1:
-            break
-        size -= 4
+def line_width(draw: ImageDraw.ImageDraw, parts: list[tuple[str, str]], size: int) -> float:
     roman = font(DISPLAY, size)
     italic = font(DISPLAY_ITALIC, size)
     tracking = -size * 0.028
+    width = 0.0
+    for text, role in parts:
+        face = italic if role == "accent" else roman
+        width += text_width(draw, text, face, tracking)
+    return width
+
+
+def headline_size(lines: list[list[tuple[str, str]]]) -> int:
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    size = 320
+    while size > 96:
+        widest = max(line_width(probe, line, size) for line in lines)
+        if widest <= HEADLINE_WIDTH:
+            break
+        size -= 2
+    return size
+
+
+def draw_headline(canvas: Image.Image, lines: list[list[tuple[str, str]]], y: int, fill, shadow: bool = False) -> int:
+    draw = ImageDraw.Draw(canvas)
+    size = headline_size(lines)
+    roman = font(DISPLAY, size)
+    italic = font(DISPLAY_ITALIC, size)
+    tracking = -size * 0.028
+    accent = ACCENT_ON_DARK if fill == WHITE else ACCENT
     for line in lines:
-        widths = []
+        x = HEADLINE_X
         for text, role in line:
             face = italic if role == "accent" else roman
-            widths.append(text_width(draw, text, face, tracking if text != " " else 0) if text != " " else draw.textlength(" ", font=roman))
-        total = sum(widths)
-        x = 70
-        for (text, role), width in zip(line, widths):
-            face = italic if role == "accent" else roman
-            color = ACCENT if role == "accent" else fill
-            if text != " ":
-                draw_tracked(draw, (x, y), text, face, color, tracking)
-            x += width
-        y += size + 8
+            color = accent if role == "accent" else fill
+            if shadow:
+                draw_tracked(draw, (x + 3, y + 4), text, face, (8, 7, 6), tracking)
+            draw_tracked(draw, (x, y), text, face, color, tracking)
+            x += text_width(draw, text, face, tracking)
+        y += int(size * 0.96)
     return y
 
 
@@ -196,28 +231,33 @@ def packed_card(canvas: Image.Image, phrase: str, translation: str, meta: str, p
     draw.text((x0 + 44, y0 + 118), translation, font=font(SANS, 34), fill=MUTED)
     play_button(draw, x0 + 84, y0 + 230)
     waveform(draw, x0 + 140, y0 + 188, x1 - x0 - 200, 84)
-    draw.line((x0 + 44, y1 - 108, x1 - 44, y1 - 108), fill=(227, 220, 210), width=2)
+    draw.line((x0 + 44, y1 - 108, x1 - 44, y1 - 108), fill=LINE, width=2)
     draw.text((x0 + 44, y1 - 78), meta, font=font(SANS_SEMI, 28), fill=ACCENT)
     draw.text((x1 - 44, y1 - 78), progress, font=font(SANS, 28), fill=MUTED, anchor="ra")
 
 
-def lifestyle(bg: Path, parts, dest: Path, ink, card, focus=(0.5, 0.42), dark_shade=False) -> None:
-    canvas = cover(bg, (W, H), focus)
-    canvas = shade_top(canvas, dark_shade)
-    draw_headline(canvas, parts, 84, ink, 96)
-    packed_card(canvas, *card)
-    canvas.save(dest, "PNG")
+def listening_pill(draw: ImageDraw.ImageDraw, x: int, y: int, label: str) -> None:
+    face = font(SANS_BOLD, 24)
+    text_w = draw.textlength(label, font=face)
+    width = int(text_w + 52)
+    height = 40
+    draw.rounded_rectangle((x, y, x + width, y + height), radius=20, fill=(232, 242, 230))
+    draw.ellipse((x + 14, y + 14, x + 26, y + 26), fill=LISTEN)
+    draw.text((x + 34, y + 6), label, font=face, fill=LISTEN)
 
 
-def overlay_card(canvas: Image.Image, kicker: str, title: str, lines: list[str], footer: str) -> None:
-    box = card_box(500)
+def overlay_card(canvas: Image.Image, kicker: str, title: str, lines: list[str], footer: str, listening: str | None = None) -> None:
+    box = card_box(520 if listening else 500)
     frosted_card(canvas, box, radius=36)
     draw = ImageDraw.Draw(canvas)
     x0, y0, x1, y1 = box
     draw.text((x0 + 40, y0 + 32), kicker, font=font(SANS_SEMI, 26), fill=ACCENT)
+    if listening:
+        pill_w = int(draw.textlength(listening, font=font(SANS_BOLD, 24)) + 52)
+        listening_pill(draw, x1 - 40 - pill_w, y0 + 26, listening)
     title_font = fit_font(draw, title, DISPLAY, 50, x1 - x0 - 80)
-    draw.text((x0 + 40, y0 + 78), title, font=title_font, fill=INK)
-    y = y0 + 156
+    draw.text((x0 + 40, y0 + 86), title, font=title_font, fill=INK)
+    y = y0 + 164
     for line in lines:
         draw.text((x0 + 40, y), line, font=font(SANS, 32), fill=INK)
         y += 46
@@ -243,7 +283,7 @@ def underlined_sentence(canvas: Image.Image, kicker: str, words: list[tuple[str,
             y += 68
         draw.text((x, y), word, font=face, fill=INK)
         if fresh:
-            draw.line((x, y + 56, x + width, y + 56), fill=(224, 161, 0), width=5)
+            draw.line((x, y + 56, x + width, y + 56), fill=GOLD, width=5)
         x += width + 14
     draw.text((x0 + 40, y + 84), gloss, font=font(SANS, 30), fill=MUTED)
     play_button(draw, x0 + 80, y + 188)
@@ -251,17 +291,214 @@ def underlined_sentence(canvas: Image.Image, kicker: str, words: list[tuple[str,
     draw.text((x0 + 40, y1 - 62), footer, font=font(SANS_SEMI, 26), fill=ACCENT)
 
 
-def moment(bg: Path, parts, dest: Path, ink, painter, focus=(0.5, 0.4), dark_shade=False) -> None:
+def perspective_coeffs(dest_quad, src_quad):
+    matrix = []
+    targets = []
+    for (x, y), (u, v) in zip(dest_quad, src_quad):
+        matrix.append([x, y, 1, 0, 0, 0, -u * x, -u * y])
+        matrix.append([0, 0, 0, x, y, 1, -v * x, -v * y])
+        targets.extend([u, v])
+    solved = np.linalg.solve(np.asarray(matrix, dtype=np.float64), np.asarray(targets, dtype=np.float64))
+    return solved.tolist()
+
+
+def warp_onto(src: Image.Image, dest_size: tuple[int, int], dest_quad) -> Image.Image:
+    src_quad = [(0, 0), (src.width, 0), (src.width, src.height), (0, src.height)]
+    coeffs = perspective_coeffs(dest_quad, src_quad)
+    return src.transform(dest_size, Image.Transform.PERSPECTIVE, coeffs, Image.Resampling.BICUBIC)
+
+
+def polygon_mask(size: tuple[int, int], quad, blur: float = 0.8) -> Image.Image:
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).polygon(quad, fill=255)
+    if blur:
+        mask = mask.filter(ImageFilter.GaussianBlur(blur))
+    return mask
+
+
+def paint_chalkboard(photo: Image.Image) -> Image.Image:
+    overlay = Image.new("RGBA", (520, 760), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    chalk = font(CHALK, 124)
+    lines = ["Galão", "Bica", "Água", "Tosta"]
+    y = 36
+    for line in lines:
+        draw.text((42, y), line, font=chalk, fill=(236, 232, 220, 236))
+        y += 128
+    overlay = overlay.filter(ImageFilter.GaussianBlur(0.45))
+    warped = warp_onto(overlay, photo.size, BOARD_QUAD)
+    original = np.array(photo)
+    lum = original.mean(axis=2)
+    warm = original[:, :, 0].astype(np.int16) - original[:, :, 2].astype(np.int16)
+    board = (lum < 48) & (warm < 16)
+    poly = np.array(polygon_mask(photo.size, BOARD_QUAD, blur=0.6))
+    alpha = np.array(warped.split()[-1])
+    mask = np.where(board, np.minimum(poly, alpha), 0).astype(np.uint8)
+    out = photo.convert("RGBA")
+    chalk_rgb = warped.convert("RGBA")
+    out.paste(chalk_rgb, (0, 0), Image.fromarray(mask))
+    return out.convert("RGB")
+
+
+def reader_screen(locale: str) -> Image.Image:
+    canvas = Image.new("RGB", (1170, 980), CREAM)
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((0, 0, 1170, 148), fill=PAPER)
+    draw.line((0, 148, 1170, 148), fill=LINE, width=2)
+    draw.text((36, 22), "Books", font=font(SANS_BOLD, 30), fill=ACCENT)
+    draw.text((36, 62), "Donna Mimma", font=font(DISPLAY, 52), fill=INK)
+    known = "8% known" if locale == "en-GB" else "8% conocido"
+    draw.text((1134, 86), known, font=font(SANS_SEMI, 28), fill=MUTED, anchor="ra")
+
+    pills = [
+        ("Show known" if locale == "en-GB" else "Mostrar conocidas", False),
+        ("Chapters" if locale == "en-GB" else "Capítulos", False),
+        ("M", True),
+        ("English" if locale == "en-GB" else "Español", False),
+    ]
+    x = 28
+    y = 168
+    for label, on in pills:
+        face = font(SANS_BOLD, 26)
+        tw = draw.textlength(label, font=face)
+        box = (x, y, x + tw + 32, y + 48)
+        draw.rounded_rectangle(box, radius=16, fill=ACCENT if on else PAPER, outline=ACCENT if on else LINE, width=2)
+        draw.text((x + 16, y + 8), label, font=face, fill=WHITE if on else INK)
+        x += tw + 44
+
+    def sentence_card(top: int, height: int, words: list[tuple[str, bool]], gloss: str, active: bool, size: int) -> None:
+        fill = (251, 246, 241) if active else PAPER
+        draw.rounded_rectangle((28, top, 1142, top + height), radius=24, fill=fill, outline=GOLD if active else LINE, width=4 if active else 2)
+        face = font(SANS_SEMI, size)
+        x = 56
+        y = top + 28
+        line_h = int(size * 1.35)
+        for word, fresh in words:
+            width = draw.textlength(word, font=face)
+            if x + width > 1110:
+                x = 56
+                y += line_h
+            draw.text((x, y), word, font=face, fill=INK)
+            if fresh:
+                draw.line((x, y + size + 6, x + width, y + size + 6), fill=GOLD, width=7)
+            x += width + 16
+        hint = "Show English" if locale == "en-GB" else "Mostrar español"
+        hint_y = top + height - (92 if active else 56)
+        draw.text((56, hint_y), hint, font=font(SANS_SEMI, 28), fill=MUTED)
+        if active:
+            draw.text((56, hint_y + 38), gloss, font=font(SANS_SEMI, 30), fill=INK)
+
+    sentence_card(
+        236,
+        340,
+        [("ma", False), ("c'è", True), ("pure", True), ("la", False), ("luna,", False), ("di", False), ("notte,", True), ("le", False), ("stelle.", True)],
+        "But there is also the moon, at night, the stars." if locale == "en-GB" else "También está la luna, de noche, las estrellas.",
+        True,
+        58,
+    )
+    sentence_card(
+        596,
+        200,
+        [("Il", False), ("pranzo", False), ("di", False), ("nozze,", True), ("preparato", True)],
+        "",
+        False,
+        48,
+    )
+
+    draw.rectangle((0, 820, 1170, 980), fill=PAPER)
+    draw.line((0, 820, 1170, 820), fill=LINE, width=2)
+    draw.rounded_rectangle((36, 856, 230, 940), radius=22, fill=CREAM, outline=LINE, width=2)
+    draw.text((133, 898), "Prev", font=font(SANS_BOLD, 32), fill=INK, anchor="mm")
+    draw.rounded_rectangle((420, 850, 750, 946), radius=30, fill=ACCENT)
+    draw.text((585, 898), "Play", font=font(SANS_BOLD, 36), fill=WHITE, anchor="mm")
+    draw.rounded_rectangle((940, 856, 1134, 940), radius=22, fill=CREAM, outline=LINE, width=2)
+    draw.text((1037, 898), "Next", font=font(SANS_BOLD, 32), fill=INK, anchor="mm")
+    return canvas
+
+
+def paint_tablet(photo: Image.Image, locale: str) -> Image.Image:
+    screen = reader_screen(locale).convert("RGBA")
+    warped = warp_onto(screen, photo.size, TABLET_QUAD)
+    original = np.array(photo)
+    red = original[:, :, 0].astype(np.int16)
+    green = original[:, :, 1].astype(np.int16)
+    blue = original[:, :, 2].astype(np.int16)
+    cream = (
+        (red > 200)
+        & (green > 186)
+        & (blue > 164)
+        & (red < 252)
+        & (np.abs(red - green) < 30)
+        & ((red - blue) < 52)
+    )
+    poly = np.array(polygon_mask(photo.size, TABLET_QUAD, blur=0.7))
+    mask = Image.fromarray(np.where(cream, poly, 0).astype(np.uint8))
+    out = photo.copy()
+    out.paste(warped.convert("RGB"), (0, 0), mask)
+    return out
+
+
+def paint_bus_sign(photo: Image.Image) -> Image.Image:
+    out = photo.copy()
+    draw = ImageDraw.Draw(out)
+    draw.rounded_rectangle((70, 652, 200, 680), radius=3, fill=(16, 26, 34))
+    draw.text((78, 655), "28", font=font(SANS_BOLD, 16), fill=(236, 96, 46))
+    draw.text((108, 657), "CENTRO", font=font(SANS_BOLD, 13), fill=(236, 96, 46))
+    box = (66, 648, 204, 684)
+    softened = out.crop(box).filter(ImageFilter.GaussianBlur(0.7))
+    out.paste(softened, box)
+    return out
+
+
+def prepare_backgrounds() -> dict[str, Image.Image]:
+    cafe = paint_chalkboard(Image.open(ASSETS / "r12-cafe-order-r12b.jpg").convert("RGB"))
+    cafe_store = extend_top_sky(cafe, 400)
+    bus = paint_bus_sign(Image.open(ASSETS / "r12-bus-stop-sunny.jpg").convert("RGB"))
+    walk = Image.open(ASSETS / "r12-walk-speak-low.jpg").convert("RGB")
+    train = Image.open(ASSETS / "store-train-commute.jpg").convert("RGB")
+    tablet_src = Image.open(ASSETS / "r12-tablet-close.jpg").convert("RGB")
+    tablet_en = extend_top_columns(paint_tablet(tablet_src, "en-GB"), 340)
+    tablet_es = extend_top_columns(paint_tablet(tablet_src, "es-ES"), 340)
+    debug = OUT / "r12-debug"
+    debug.mkdir(parents=True, exist_ok=True)
+    cafe.save(debug / "cafe-board.jpg", quality=92)
+    cafe_store.save(debug / "cafe-padded.jpg", quality=92)
+    bus.save(debug / "bus-sign.jpg", quality=92)
+    tablet_en.save(debug / "tablet-en.jpg", quality=92)
+    tablet_es.save(debug / "tablet-es.jpg", quality=92)
+    reader_screen("en-GB").save(debug / "reader-en.png")
+    return {
+        "cafe": cafe,
+        "cafe-store": cafe_store,
+        "bus": bus,
+        "walk": walk,
+        "train": train,
+        "tablet-en": tablet_en,
+        "tablet-es": tablet_es,
+    }
+
+
+def lifestyle(bg: Image.Image, lines, dest: Path, ink, card, focus=(0.5, 0.42), dark_shade=False) -> None:
     canvas = cover(bg, (W, H), focus)
     canvas = shade_top(canvas, dark_shade)
-    draw_headline(canvas, parts, 84, ink, 92)
+    if dark_shade:
+        canvas = shade_train_window(canvas)
+    draw_headline(canvas, lines, 86, ink, shadow=dark_shade)
+    packed_card(canvas, *card)
+    canvas.save(dest, "PNG")
+
+
+def moment(bg: Image.Image, lines, dest: Path, ink, painter, focus=(0.5, 0.4), dark_shade=False) -> None:
+    canvas = cover(bg, (W, H), focus)
+    canvas = shade_top(canvas, dark_shade)
+    draw_headline(canvas, lines, 86, ink)
     painter(canvas)
     canvas.save(dest, "PNG")
 
 
-def feature(locale: str, line: str, accent: str) -> None:
-    photo = cover(ASSETS / "store-cafe-order.jpg", (640, 500), (0.9, 0.36))
-    canvas = Image.new("RGB", (1024, 500), (243, 239, 232))
+def feature(locale: str, line: str, accent: str, cafe: Image.Image) -> None:
+    photo = cover(cafe, (640, 500), (0.84, 0.16))
+    canvas = Image.new("RGB", (1024, 500), CREAM)
     canvas.paste(photo, (384, 0))
     draw = ImageDraw.Draw(canvas)
     draw.text((40, 168), "1% Better", font=font(DISPLAY, 58), fill=INK)
@@ -271,66 +508,75 @@ def feature(locale: str, line: str, accent: str) -> None:
     dest_dir.mkdir(parents=True, exist_ok=True)
     canvas.save(dest_dir / "feature-graphic.png", "PNG")
     canvas.save(OUT / f"{locale}-feature-graphic.png", "PNG")
+    r12_dir = R12 / locale
+    r12_dir.mkdir(parents=True, exist_ok=True)
+    canvas.save(r12_dir / "feature-graphic.png", "PNG")
     if locale == "en-GB":
         canvas.save(OUT / "feature-graphic.png", "PNG")
 
 
 def save_locale(locale: str, name: str, image_path: Path) -> None:
+    image = Image.open(image_path)
     dest_dir = STORE / locale
     dest_dir.mkdir(parents=True, exist_ok=True)
-    Image.open(image_path).save(dest_dir / name, "PNG")
-    Image.open(image_path).save(OUT / f"{locale}-{name}", "PNG")
+    image.save(dest_dir / name, "PNG")
+    image.save(OUT / f"{locale}-{name}", "PNG")
+    r12_dir = R12 / locale
+    r12_dir.mkdir(parents=True, exist_ok=True)
+    image.save(r12_dir / name, "PNG")
 
 
 def main() -> None:
+    R12.mkdir(parents=True, exist_ok=True)
+    backgrounds = prepare_backgrounds()
+
     shots = {
         "en-GB": [
             (
                 "store-shot-1.png",
-                ASSETS / "store-cafe-order.jpg",
-                [("Order like a ", "roman"), ("local", "accent")],
+                backgrounds["cafe-store"],
+                [[("Order like", "roman")], [("a ", "roman"), ("local", "accent")]],
                 INK,
                 ("Queria um galão, por favor.", "A milky coffee, please.", "Lesson 5  ·  At the café", "4 of 12"),
-                (0.42, 0.38),
+                (0.50, 0.00),
                 False,
             ),
             (
                 "store-shot-2.png",
-                ASSETS / "store-train-commute.jpg",
-                [("Portuguese on the ", "roman"), ("train", "accent")],
+                backgrounds["train"],
+                [[("Portuguese", "roman")], [("on the ", "roman"), ("train", "accent")]],
                 WHITE,
                 ("Bom dia. Um bilhete, por favor.", "Good morning. One ticket, please.", "Lesson 4  ·  Tickets", "3 of 12"),
-                (0.45, 0.4),
+                (0.48, 0.28),
                 True,
             ),
         ],
         "es-ES": [
             (
                 "store-shot-1.png",
-                ASSETS / "store-cafe-order.jpg",
-                [("Pide como un ", "roman"), ("local", "accent")],
+                backgrounds["cafe-store"],
+                [[("Pide como", "roman")], [("un ", "roman"), ("local", "accent")]],
                 INK,
                 ("Queria um galão, por favor.", "Quería un café con leche, por favor.", "Lección 5  ·  En el café", "4 de 12"),
-                (0.42, 0.38),
+                (0.50, 0.00),
                 False,
             ),
             (
                 "store-shot-2.png",
-                ASSETS / "store-train-commute.jpg",
-                [("Portugués en el ", "roman"), ("tren", "accent")],
+                backgrounds["train"],
+                [[("Portugués", "roman")], [("en el ", "roman"), ("tren", "accent")]],
                 WHITE,
                 ("Bom dia. Um bilhete, por favor.", "Buenos días. Un billete, por favor.", "Lección 4  ·  Billetes", "3 de 12"),
-
-                (0.45, 0.4),
+                (0.48, 0.28),
                 True,
             ),
         ],
     }
 
     for locale, items in shots.items():
-        for name, bg, parts, ink, card, focus, dark in items:
+        for name, bg, lines, ink, card, focus, dark in items:
             dest = OUT / f"{locale}-{name}"
-            lifestyle(bg, parts, dest, ink, card, focus, dark)
+            lifestyle(bg, lines, dest, ink, card, focus, dark)
             save_locale(locale, name, dest)
 
     def lesson_en(canvas):
@@ -358,6 +604,7 @@ def main() -> None:
             "Gosto de ir à paragem.",
             ["I like going to the stop.", "Hear the model, then say it."],
             "Lesson 12  ·  spoken practice",
+            listening="Listening…",
         )
 
     def speak_es(canvas):
@@ -367,6 +614,7 @@ def main() -> None:
             "Gosto de ir à paragem.",
             ["Me gusta ir a la parada.", "Escucha el modelo y dilo."],
             "Lección 12  ·  práctica oral",
+            listening="Escuchando…",
         )
 
     def read_en(canvas):
@@ -388,24 +636,23 @@ def main() -> None:
         )
 
     moments = [
-        ("en-GB", "store-shot-3.png", ASSETS / "store-table-lesson.jpg", [("A short daily ", "roman"), ("lesson", "accent")], INK, lesson_en, (0.48, 0.42), False),
-        ("en-GB", "store-shot-4.png", ASSETS / "store-walk-speak-v3.jpg", [("Speak the phrase ", "roman"), ("aloud", "accent")], WHITE, speak_en, (0.5, 0.22), True),
-        ("en-GB", "store-shot-5.png", ASSETS / "store-sofa-read.jpg", [("See the ", "roman"), ("new", "accent"), (" words", "roman")], INK, read_en, (0.5, 0.42), False),
-        ("es-ES", "store-shot-3.png", ASSETS / "store-table-lesson.jpg", [("Una lección ", "roman"), ("breve", "accent")], INK, lesson_es, (0.48, 0.42), False),
-        ("es-ES", "store-shot-4.png", ASSETS / "store-walk-speak-v3.jpg", [("Dilo en voz ", "roman"), ("alta", "accent")], WHITE, speak_es, (0.5, 0.22), True),
-        ("es-ES", "store-shot-5.png", ASSETS / "store-sofa-read.jpg", [("Mira las palabras ", "roman"), ("nuevas", "accent")], INK, read_es, (0.5, 0.42), False),
+        ("en-GB", "store-shot-3.png", backgrounds["bus"], [[("A short", "roman")], [("daily ", "roman"), ("lesson", "accent")]], INK, lesson_en, (0.52, 0.20), False),
+        ("en-GB", "store-shot-4.png", backgrounds["walk"], [[("Speak the", "roman")], [("phrase ", "roman"), ("aloud", "accent")]], INK, speak_en, (0.50, 0.12), False),
+        ("en-GB", "store-shot-5.png", backgrounds["tablet-en"], [[("See the", "roman")], [("new", "accent"), (" words", "roman")]], INK, read_en, (0.50, 0.00), False),
+        ("es-ES", "store-shot-3.png", backgrounds["bus"], [[("Una lección", "roman")], [("breve ", "accent"), ("diaria", "roman")]], INK, lesson_es, (0.52, 0.20), False),
+        ("es-ES", "store-shot-4.png", backgrounds["walk"], [[("Di la frase", "roman")], [("en voz ", "roman"), ("alta", "accent")]], INK, speak_es, (0.50, 0.12), False),
+        ("es-ES", "store-shot-5.png", backgrounds["tablet-es"], [[("Mira las", "roman")], [("palabras ", "roman"), ("nuevas", "accent")]], INK, read_es, (0.50, 0.00), False),
     ]
-    for locale, name, bg, parts, ink, painter, focus, dark in moments:
+    for locale, name, bg, lines, ink, painter, focus, dark in moments:
         dest = OUT / f"{locale}-{name}"
-        moment(bg, parts, dest, ink, painter, focus, dark)
+        moment(bg, lines, dest, ink, painter, focus, dark)
         save_locale(locale, name, dest)
 
-    # Keep the previous en-GB filenames in artifacts for the launch set.
     for index in range(1, 6):
         Image.open(OUT / f"en-GB-store-shot-{index}.png").save(OUT / f"store-shot-{index}.png", "PNG")
 
-    feature("en-GB", "Speak 6 languages,", "1% a day")
-    feature("es-ES", "Habla 6 idiomas,", "1% al día")
+    feature("en-GB", "Speak 6 languages,", "1% a day", backgrounds["cafe"])
+    feature("es-ES", "Habla 6 idiomas,", "1% al día", backgrounds["cafe"])
     print("store assets written")
 
 
